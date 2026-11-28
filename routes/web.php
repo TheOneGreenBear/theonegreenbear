@@ -47,6 +47,7 @@ Route::get('blog/{post}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('feed', FeedController::class)->name('feed');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
+Volt::route('contact', 'pages.contact')->name('contact');
 Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
 
 Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {

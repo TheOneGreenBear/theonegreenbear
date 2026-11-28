@@ -1,12 +1,15 @@
 <?php
 
+use App\Mail\NewContactMessage;
 use App\Models\AnimeEntry;
 use App\Models\Comment;
+use App\Models\ContactMessage;
 use App\Models\GuestbookEntry;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Volt\Volt;
 
 /*
@@ -166,4 +169,51 @@ test('a pending recommendation can be withdrawn by its sender only', function ()
     expect(fn () => Volt::actingAs(User::factory()->create())->test('pages.recommend')->call('withdraw', $rec->id))
         ->toThrow(Illuminate\Database\Eloquent\ModelNotFoundException::class);
     expect(Recommendation::count())->toBe(1);
+});
+
+/*
+| Contact
+*/
+test('a contact message is stored and emailed to the owner', function () {
+    Mail::fake();
+    config(['site.contact_email' => 'owner@example.com']);
+
+    Volt::test('pages.contact')
+        ->set('name', 'Test Sender')
+        ->set('email', 'sender@example.com')
+        ->set('subject', 'Hello there')
+        ->set('body', 'Just wanted to say hello.')
+        ->call('send')
+        ->assertHasNoErrors()
+        ->assertSet('sent', true);
+
+    expect(ContactMessage::sole())->subject->toBe('Hello there')->read_at->toBeNull();
+    Mail::assertSent(NewContactMessage::class, fn ($mail) => $mail->hasTo('owner@example.com') && $mail->hasReplyTo('sender@example.com'));
+});
+
+test('the contact honeypot drops bot messages', function () {
+    Volt::test('pages.contact')
+        ->set('name', 'Bot')
+        ->set('email', 'bot@example.com')
+        ->set('subject', 'Buy now')
+        ->set('body', 'Totally legit offer.')
+        ->set('website', 'https://example.com')
+        ->call('send')
+        ->assertSet('sent', true);
+
+    expect(ContactMessage::count())->toBe(0);
+});
+
+test('contact messages are rate limited', function () {
+    foreach (range(1, 6) as $i) {
+        $component = Volt::test('pages.contact')
+            ->set('name', 'Test Sender')
+            ->set('email', 'sender@example.com')
+            ->set('subject', "Message $i")
+            ->set('body', 'Just wanted to say hello.')
+            ->call('send');
+    }
+
+    $component->assertHasErrors('body');
+    expect(ContactMessage::count())->toBe(5);
 });

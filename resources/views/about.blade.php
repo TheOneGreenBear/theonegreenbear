@@ -71,6 +71,7 @@
 
                 <div class="flex flex-col gap-2 text-xs uppercase tracking-[0.2em]">
                     <a href="{{ route('uses') }}" class="flex items-center justify-between border border-ink/20 px-3 py-2 text-ink transition hover:bg-ink hover:text-paper">{{ __('What I use') }} <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('contact') }}" class="flex items-center justify-between bg-azuki px-3 py-2 text-paper transition hover:bg-azuki-dark">{{ __('Get in touch') }} <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </aside>
         </div>

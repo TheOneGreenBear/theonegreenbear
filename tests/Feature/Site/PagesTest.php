@@ -10,7 +10,7 @@ use App\Models\Workout;
 
 test('every public page loads for guests', function (string $route) {
     $this->get(route($route))->assertOk();
-})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'uses', 'blog.index', 'guestbook']);
+})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'uses', 'blog.index', 'contact', 'guestbook']);
 
 test('now redirects to the now section of the about page', function () {
     $this->get('/now')->assertRedirect('/about#now');
