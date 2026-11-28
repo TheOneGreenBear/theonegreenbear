@@ -8,4 +8,45 @@ return [
     */
     'owner_email' => env('SITE_OWNER_EMAIL'),
 
+    /*
+    | Where new contact-form messages are emailed. Messages are always kept in
+    | the admin inbox; leave empty to skip the email.
+    */
+    'contact_email' => env('SITE_CONTACT_EMAIL', env('SITE_OWNER_EMAIL')),
+
+    /*
+    | Starting copy for the editable pages. Everything here can be changed from
+    | Admin > Site settings; these values only show until something is saved.
+    */
+    'defaults' => [
+        'about.tagline' => 'Developer. Gamer. Anime enjoyer. Gym regular.',
+        'about.body' => "I build things for the web, mostly with Laravel and Livewire.\n\nWhen I'm not writing code I'm usually in a game, halfway through a series, or at the gym. This site pulls all of that together in one place.",
+        'about.location' => 'United Kingdom',
+        'about.role' => 'Web developer',
+        'about.skills' => 'PHP, Laravel, Livewire, Tailwind CSS, JavaScript, MySQL',
+        'now.body' => "- Finishing this website\n- Working through my backlog on Steam\n- Training four days a week",
+        'now.updated_on' => null,
+        'socials' => [],
+        'maintenance.enabled' => false,
+        'maintenance.message' => 'The site is getting some work done. Back soon.',
+        'registration.enabled' => true,
+        'guestbook.enabled' => true,
+        'comments.enabled' => true,
+        'recommendations.enabled' => true,
+    ],
+
+    /* Social networks the settings page offers, in display order. */
+    'social_networks' => [
+        'github' => 'GitHub',
+        'steam' => 'Steam',
+        'myanimelist' => 'MyAnimeList',
+        'spotify' => 'Spotify',
+        'x' => 'X',
+        'instagram' => 'Instagram',
+        'linkedin' => 'LinkedIn',
+        'youtube' => 'YouTube',
+        'twitch' => 'Twitch',
+        'discord' => 'Discord',
+    ],
+
 ];

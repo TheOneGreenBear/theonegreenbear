@@ -20,11 +20,6 @@ beforeEach(function () {
     ]);
 });
 
-function siteOwner(): User
-{
-    return User::factory()->create(['email' => 'owner@example.com']);
-}
-
 test('guests are redirected to the login page', function () {
     $this->get(route('dashboard'))->assertRedirect(route('login'));
 });

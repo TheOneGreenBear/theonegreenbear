@@ -1,5 +1,7 @@
 @props([
     'title' => null,
+    // Meta description for search results and link previews; the About tagline when not given.
+    'description' => null,
     // Centre the content vertically (single forms like login). Content pages align to the top, so their
     // heading and tabs stay put when the content below changes height.
     'centered' => false,
@@ -8,7 +10,8 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        @include('partials.head', ['forceDark' => true])
+        @include('partials.head', ['forceDark' => true, 'description' => $description])
+        @stack('head')
     </head>
     {{-- Same framed look as the home page: a fog-paper window over the drifting fog, navbar on top, grain over everything. --}}
     <body class="theme-greenbear grain relative h-screen w-full overflow-hidden bg-sand text-ink antialiased">
@@ -22,6 +25,15 @@
                 <div class="sticky top-0 z-40">
                     <x-navbar />
                 </div>
+
+                @if (session('favourite_status'))
+                    {{-- One-line status from a plain form post (e.g. saving a favourite). Plain markup, since
+                         not every page loads Alpine. --}}
+                    <p role="status" class="mx-4 mt-4 flex items-center gap-3 bg-ink px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-paper md:mx-10">
+                        <span class="size-1.5 bg-azuki" aria-hidden="true"></span>
+                        {{ session('favourite_status') }}
+                    </p>
+                @endif
 
                 <main class="flex flex-1 justify-center p-4 md:p-10 {{ $centered ? 'items-center' : 'items-start' }}">
                     {{ $slot }}
