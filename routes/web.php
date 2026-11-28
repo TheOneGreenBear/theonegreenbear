@@ -1,14 +1,17 @@
 <?php
 
 use App\Actions\Sync\SiteSync;
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
+use App\Http\Controllers\GymController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
+use App\Http\Controllers\UsesController;
 use App\Models\AnimeEntry;
 use App\Models\GithubRepo;
 use App\Models\ProviderSnapshot;
@@ -28,10 +31,14 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+Route::get('about', AboutController::class)->name('about');
+Route::redirect('now', '/about#now')->name('now');
 Route::get('projects', ProjectsController::class)->name('projects');
 Route::get('games', GamesController::class)->name('games');
 Route::get('anime', AnimeController::class)->name('anime');
 Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
+Route::get('gym', GymController::class)->name('gym');
+Route::get('uses', UsesController::class)->name('uses');
 
 Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');

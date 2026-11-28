@@ -7,7 +7,7 @@ use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
-    private const PAGES = ['home', 'projects', 'games', 'anime', 'spotify', 'blog.index'];
+    private const PAGES = ['home', 'about', 'projects', 'games', 'anime', 'spotify', 'gym', 'uses', 'blog.index'];
 
     public function __invoke(): Response
     {
