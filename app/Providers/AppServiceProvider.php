@@ -2,12 +2,20 @@
 
 namespace App\Providers;
 
+use App\Models\AnimeEntry;
+use App\Models\GithubRepo;
+use App\Models\Post;
+use App\Models\SteamGame;
 use App\Models\User;
 use App\Services\GitHub\GitHubClient;
 use App\Services\MyAnimeList\MyAnimeListClient;
 use App\Services\Spotify\SpotifyClient;
 use App\Services\Steam\SteamClient;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,5 +43,17 @@ class AppServiceProvider extends ServiceProvider
 
             return filled($owner) && strcasecmp($user->email, $owner) === 0;
         });
+
+        // Short names in the database for things visitors can favourite, react to or comment on,
+        // so renaming a class never orphans those rows.
+        Relation::morphMap([
+            'post' => Post::class,
+            'project' => GithubRepo::class,
+            'game' => SteamGame::class,
+            'anime' => AnimeEntry::class,
+        ]);
+
+        RateLimiter::for('contact', fn (Request $request) => Limit::perHour(5)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('community', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
     }
 }

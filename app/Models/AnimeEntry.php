@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Curatable;
+use App\Models\Concerns\HasFavourites;
+use App\Models\Concerns\HasReactions;
 use Illuminate\Database\Eloquent\Model;
 
 class AnimeEntry extends Model
 {
+    use Curatable, HasFavourites, HasReactions;
+
     /** List statuses in display order => label. */
     public const STATUSES = [
         'watching' => 'Watching',
@@ -55,5 +60,15 @@ class AnimeEntry extends Model
         }
 
         return min(100, round($this->episodes_watched / $this->num_episodes * 100, 1));
+    }
+
+    public function favouriteLabel(): string
+    {
+        return $this->title;
+    }
+
+    public function favouriteUrl(): string
+    {
+        return $this->malUrl();
     }
 }

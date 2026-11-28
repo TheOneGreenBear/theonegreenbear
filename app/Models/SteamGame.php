@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Curatable;
+use App\Models\Concerns\HasFavourites;
+use App\Models\Concerns\HasReactions;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class SteamGame extends Model
 {
+    use Curatable, HasFavourites, HasReactions;
+
     protected $fillable = [
         'appid',
         'name',
@@ -44,5 +49,15 @@ class SteamGame extends Model
     public static function hours(?int $minutes): string
     {
         return number_format(($minutes ?? 0) / 60, 1);
+    }
+
+    public function favouriteLabel(): string
+    {
+        return $this->name;
+    }
+
+    public function favouriteUrl(): string
+    {
+        return $this->storeUrl();
     }
 }
