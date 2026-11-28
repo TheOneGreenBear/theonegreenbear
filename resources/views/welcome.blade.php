@@ -4,6 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ config('app.name') }}</title>
+        <meta name="description" content="{{ $about['tagline'] }}">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('feed') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|bodoni-moda:500,700" rel="stylesheet" />
@@ -62,17 +67,7 @@
                     Steam, MyAnimeList, Spotify and GitHub.
                 </p>
 
-                <div class="mt-8 flex items-center gap-3">
-                    <a href="https://discord.com" target="_blank" rel="noopener" aria-label="Discord" class="bg-ink p-2.5 transition hover:bg-azuki">
-                        <img src="{{ asset('img/DiscordLogo.png') }}" alt="" class="size-6">
-                    </a>
-                    <a href="#" target="_blank" rel="noopener" aria-label="Steam" class="bg-ink p-2.5 transition hover:bg-azuki">
-                        <img src="{{ asset('img/SteamLogo.png') }}" alt="" class="size-6">
-                    </a>
-                    <a href="#" target="_blank" rel="noopener" aria-label="Twitch" class="bg-ink p-2.5 transition hover:bg-azuki">
-                        <img src="{{ asset('img/TwitchLogo.png') }}" alt="" class="size-6">
-                    </a>
-                </div>
+                <x-social-links :socials="$socials" class="mt-8" />
             </div>
 
             <!-- The bear: blurred grey ghost behind, the green bear in front, corner brackets around it. -->
@@ -133,24 +128,18 @@
                 </x-slot:icon>
             </x-bento-tile>
 
-            <x-bento-tile number="05" label="Gym" status="Progress coming soon" class="col-span-2 md:col-span-1">
+            <x-bento-tile number="05" label="Gym" :href="route('gym')" class="col-span-2 md:col-span-1"
+                :status="$lastWorkout ? 'Last session: '.$lastWorkout->title.' · '.$lastWorkout->performed_on->diffForHumans() : 'Training log'">
                 <x-slot:icon>
                     <svg class="size-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="3" height="10" rx="1"/><rect x="17" y="7" width="3" height="10" rx="1"/><path d="M7 12h10M2 10v4M22 10v4M2 12h2M20 12h2"/></svg>
                 </x-slot:icon>
             </x-bento-tile>
 
-            <x-bento-tile number="06" label="Connect" accent class="col-span-2 md:col-span-1">
-                <div class="relative mt-4 flex gap-3">
-                    <a href="#" target="_blank" rel="noopener" aria-label="X" class="rounded-sm bg-paper/15 p-2 transition hover:bg-paper hover:text-azuki">
-                        <svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
-                    <a href="#" target="_blank" rel="noopener" aria-label="TikTok" class="rounded-sm bg-paper/15 p-2 transition hover:bg-paper hover:text-azuki">
-                        <svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                    </a>
-                    <a href="#" target="_blank" rel="noopener" aria-label="Instagram" class="rounded-sm bg-paper/15 p-2 transition hover:bg-paper hover:text-azuki">
-                        <svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                </div>
+            <x-bento-tile number="06" label="Connect" :href="route('contact')" accent class="col-span-2 md:col-span-1"
+                status="Send a message, sign the guestbook">
+                <x-slot:icon>
+                    <svg class="size-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+                </x-slot:icon>
             </x-bento-tile>
         </div>
 
@@ -158,25 +147,66 @@
         <x-scrolldown-arrow />
     </section>
 
-     <section data-snap class="relative h-full w-full box-border flex items-center justify-center p-8 md:p-24 snap-start bg-sand" style="scroll-snap-align: start; scroll-snap-stop: normal;">
-        <div class="max-w-3xl text-center">
-            <h2 class="font-display text-3xl md:text-5xl mb-8 uppercase leading-none text-ink">About me <span class="text-azuki">//</span></h2>
-            <p class="text-ink/90 font-mono text-lg leading-relaxed">
-                Coming soon from <span class="text-azuki">TheOneGreenBear</span>.
-            </p>
+    <!-- About + latest from the blog -->
+    <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center border-t border-ink/10 bg-sand px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+        <div class="grid w-full max-w-6xl gap-12 md:grid-cols-2">
+            <div>
+                <h2 class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">About me <span class="text-azuki">//</span></h2>
+                <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60">{{ $about['tagline'] }}</p>
+                <p class="mt-8 max-w-md whitespace-pre-line font-mono text-sm leading-relaxed text-ink/80">{{ Str::limit(strip_tags($about['body']), 320) }}</p>
+                <div class="mt-8 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-[0.2em]">
+                    <a href="{{ route('about') }}" class="bg-ink px-4 py-2 text-paper transition hover:bg-azuki">{{ __('Read the file') }} &rarr;</a>
+                    <a href="{{ route('uses') }}" class="border border-ink/20 px-4 py-2 text-ink transition hover:bg-ink hover:text-paper">{{ __('What I use') }}</a>
+                </div>
+            </div>
+
+            <div>
+                <p class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/70">
+                    <span class="bg-ink px-1.5 py-0.5 text-paper">07</span> {{ __('Latest from the blog') }}
+                </p>
+                @if ($latestPost)
+                    <a href="{{ route('blog.show', $latestPost) }}" class="group mt-6 block border border-ink/15 bg-paper p-6 transition hover:border-azuki">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">{{ $latestPost->published_at->format('j M Y') }} &middot; {{ $latestPost->readingMinutes() }} {{ __('min read') }}</p>
+                        <h3 class="mt-3 font-display text-3xl uppercase leading-none text-ink group-hover:text-azuki">{{ $latestPost->title }}</h3>
+                        <p class="mt-4 line-clamp-3 font-mono text-xs leading-relaxed text-ink/70">{{ $latestPost->summary() }}</p>
+                    </a>
+                    <a href="{{ route('blog.index') }}" class="mt-4 inline-block font-mono text-xs uppercase tracking-[0.2em] text-azuki underline underline-offset-4">{{ __('All posts') }} &rarr;</a>
+                @else
+                    <p class="mt-6 font-mono text-sm text-ink/60">{{ __('The first post is on its way.') }}</p>
+                @endif
+            </div>
         </div>
 
-         <!-- scroll down arrow -->
+        <!-- scroll down arrow -->
         <x-scrolldown-arrow />
     </section>
 
-    <section data-snap class="relative h-full w-full box-border flex items-center justify-center p-8 md:p-24 snap-start bg-paper" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+    <!-- Contact -->
+    <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center bg-paper px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
         <div class="max-w-3xl text-center">
-            <h2 class="font-display text-3xl md:text-5xl mb-8 uppercase leading-none text-ink">Contact <span class="text-azuki">//</span></h2>
-            <p class="text-ink/90 font-mono text-lg leading-relaxed">
-                Coming soon.
+            <p class="flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/70">
+                <span class="bg-ink px-1.5 py-0.5 text-paper">06</span> {{ __('Open channel') }}
+                <span class="hud-blink inline-block size-1.5 bg-azuki" aria-hidden="true"></span>
             </p>
+            <h2 class="mt-6 font-display text-4xl uppercase leading-none text-ink md:text-6xl">Contact <span class="text-azuki">//</span></h2>
+            <p class="mx-auto mt-6 max-w-md font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-ink/60">
+                {{ __('Got a question, an idea or a recommendation? Get in touch, or leave a note in the guestbook.') }}
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-2 font-mono text-xs uppercase tracking-[0.2em]">
+                <a href="{{ route('contact') }}" class="bg-azuki px-6 py-3 text-paper transition hover:bg-azuki-dark">{{ __('Send a message') }}</a>
+                <a href="{{ route('guestbook') }}" class="border border-ink/20 px-6 py-3 text-ink transition hover:bg-ink hover:text-paper">{{ __('Sign the guestbook') }}</a>
+            </div>
+            <x-social-links :socials="$socials" class="mt-10 flex justify-center" />
         </div>
+
+        <footer class="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-6 py-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40 md:px-16">
+            <span>&copy; {{ now()->year }} {{ config('app.name') }}</span>
+            <span class="flex gap-4">
+                <a href="{{ route('feed') }}" class="hover:text-ink">RSS</a>
+                <a href="{{ route('uses') }}" class="hover:text-ink">{{ __('Uses') }}</a>
+                <a href="{{ route('guestbook') }}" class="hover:text-ink">{{ __('Guestbook') }}</a>
+            </span>
+        </footer>
     </section>
 
     </div>

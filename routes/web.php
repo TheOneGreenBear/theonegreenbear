@@ -10,29 +10,19 @@ use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
 use App\Http\Controllers\GymController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
 use App\Http\Controllers\UsesController;
-use App\Models\AnimeEntry;
-use App\Models\GithubRepo;
-use App\Models\ProviderSnapshot;
-use App\Models\SteamGame;
-use App\Services\Spotify\Listening;
-use App\Services\Spotify\SpotifyClient;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 
-Route::get('/', function () {
-    return view('welcome', [
-        'lastPlayed' => SteamGame::whereNotNull('last_played_at')->latest('last_played_at')->first(),
-        'nowWatching' => AnimeEntry::where('status', 'watching')->latest('list_updated_at')->first(),
-        'listening' => Listening::current(ProviderSnapshot::for(SpotifyClient::PROVIDER)),
-        'latestProject' => GithubRepo::latest('pushed_at')->first(),
-    ]);
-})->name('home');
-
+/*
+| Public pages
+*/
+Route::get('/', HomeController::class)->name('home');
 Route::get('about', AboutController::class)->name('about');
 Route::redirect('now', '/about#now')->name('now');
 Route::get('projects', ProjectsController::class)->name('projects');
@@ -51,15 +41,11 @@ Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 Volt::route('contact', 'pages.contact')->name('contact');
 Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
 
-Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
-    Route::get('connect', [SpotifyController::class, 'connect'])->name('connect');
-    Route::get('callback', [SpotifyController::class, 'callback'])->name('callback');
-    Route::post('disconnect', [SpotifyController::class, 'disconnect'])->name('disconnect');
-});
-
+/*
+| Logged-in visitors
+*/
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
-
     Volt::route('recommend', 'pages.recommend')->name('recommend');
 
     Route::post('favourites/{type}/{id}', FavouriteController::class)
@@ -86,6 +72,15 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+});
+
+/*
+| Owner-only
+*/
+Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
+    Route::get('connect', [SpotifyController::class, 'connect'])->name('connect');
+    Route::get('callback', [SpotifyController::class, 'callback'])->name('callback');
+    Route::post('disconnect', [SpotifyController::class, 'disconnect'])->name('disconnect');
 });
 
 Route::middleware(['auth', 'verified', 'can:site-owner'])->prefix('admin')->name('admin.')->group(function () {

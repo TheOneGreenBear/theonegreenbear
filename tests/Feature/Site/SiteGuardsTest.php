@@ -18,7 +18,7 @@ test('maintenance mode shows the holding page to visitors', function () {
     Setting::putMany(['maintenance.enabled' => true, 'maintenance.message' => 'Polishing the bear.']);
 
     $this->get(route('home'))->assertStatus(503)->assertSee('Polishing the bear.');
-    $this->actingAs(User::factory()->create())->get(route('projects'))->assertStatus(503);
+    $this->actingAs(User::factory()->create())->get(route('blog.index'))->assertStatus(503);
 });
 
 test('the owner and the login page still work in maintenance mode', function () {
@@ -40,4 +40,5 @@ test('registration can be closed', function () {
     ])->assertRedirect(route('login'));
 
     expect(User::where('email', 'new@example.com')->exists())->toBeFalse();
+    $this->get(route('home'))->assertDontSee('>Register<', escape: false);
 });

@@ -38,6 +38,12 @@ test('about copy escapes raw html', function () {
     $this->get(route('about'))->assertDontSee('<script>alert(1)</script>', escape: false);
 });
 
+test('social links from settings show on the home page', function () {
+    Setting::put('socials', ['github' => 'https://github.com/example']);
+
+    $this->get(route('home'))->assertSee('https://github.com/example');
+});
+
 test('the uses page groups items by category', function () {
     UsesItem::create(['category' => 'Desk', 'name' => 'Test Keyboard']);
     UsesItem::create(['category' => 'Software', 'name' => 'Test Editor', 'url' => 'https://example.com/editor']);
