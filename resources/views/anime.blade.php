@@ -45,7 +45,11 @@
                         @else
                             <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                                 @foreach ($entries as $entry)
-                                    <a href="{{ $entry->malUrl() }}" target="_blank" rel="noopener" style="--i: {{ min($loop->index, 15) }}" class="card-lift group flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand">
+                                    <div class="group/card relative flex">
+                                    @auth
+                                        <x-favourite-toggle :item="$entry" :saved="$savedIds->contains($entry->id)" />
+                                    @endauth
+                                    <a href="{{ $entry->malUrl() }}" target="_blank" rel="noopener" style="--i: {{ min($loop->index, 15) }}" @if ($entry->owner_note) title="{{ $entry->owner_note }}" @endif class="card-lift group flex w-full flex-col overflow-hidden rounded-md border {{ $entry->is_pinned ? 'border-azuki/60' : 'border-ink/10' }} bg-sand">
                                         <div class="dither relative aspect-[225/320] bg-ink/5">
                                             @if ($entry->image_url)
                                                 <img src="{{ $entry->image_url }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
@@ -57,7 +61,10 @@
                                         </div>
 
                                         <div class="flex flex-1 flex-col gap-1 p-3 font-mono">
-                                            <p class="line-clamp-2 text-xs text-ink">{{ $entry->title }}</p>
+                                            <p class="line-clamp-2 text-xs text-ink">@if ($entry->is_pinned)<span class="text-azuki" title="{{ __('Pinned') }}">&#9670;</span> @endif{{ $entry->title }}</p>
+                                            @if ($entry->owner_note)
+                                                <p class="line-clamp-2 text-[10px] italic text-ink/60">&ldquo;{{ $entry->owner_note }}&rdquo;</p>
+                                            @endif
 
                                             @if (in_array($entry->status, ['watching', 'on_hold', 'dropped']))
                                                 <p class="mt-auto text-[10px] text-ink/50">
@@ -75,6 +82,7 @@
                                             @endif
                                         </div>
                                     </a>
+                                    </div>
                                 @endforeach
                             </div>
                         @endif

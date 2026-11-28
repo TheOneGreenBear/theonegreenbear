@@ -18,6 +18,34 @@
                 <p class="mt-2 text-xs text-ink/50">{{ __('Games will appear here after the next sync.') }}</p>
             </div>
         @else
+            @if ($pinned->isNotEmpty())
+                <!-- Pinned: the owner's picks, with their notes -->
+                <section class="mb-10">
+                    <h2 class="mb-4 font-mono text-sm uppercase tracking-wider text-ink">{{ __('All-time favourites') }}</h2>
+                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($pinned as $game)
+                            <div class="group/card relative flex">
+                            @auth
+                                <x-favourite-toggle :item="$game" :saved="$savedIds->contains($game->id)" />
+                            @endauth
+                            <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="card-lift group w-full overflow-hidden rounded-md border border-azuki/40 bg-sand">
+                                <div class="dither aspect-[460/215] w-full bg-sand-dark">
+                                    <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.style.visibility='hidden'">
+                                </div>
+                                <div class="p-3 font-mono">
+                                    <p class="truncate text-sm text-ink">{{ $game->name }}</p>
+                                    <p class="mt-1 text-xs text-ink/50">{{ SteamGame::hours($game->playtime_forever) }} {{ __('h total') }}</p>
+                                    @if ($game->owner_note)
+                                        <p class="mt-2 border-l-2 border-azuki pl-2 text-[11px] italic text-ink/70">{{ $game->owner_note }}</p>
+                                    @endif
+                                </div>
+                            </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+
             <!-- Recently played -->
             <section>
                 <h2 class="mb-4 font-mono text-sm uppercase tracking-wider text-ink">{{ __('Last two weeks') }}</h2>
@@ -27,7 +55,11 @@
                 @else
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($recent as $game)
-                            <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="card-lift group overflow-hidden rounded-md border border-ink/10 bg-sand">
+                            <div class="group/card relative flex">
+                            @auth
+                                <x-favourite-toggle :item="$game" :saved="$savedIds->contains($game->id)" />
+                            @endauth
+                            <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="card-lift group w-full overflow-hidden rounded-md border border-ink/10 bg-sand">
                                 {{-- Sand placeholder keeps the card shape when Steam has no header image. --}}
                                 <div class="dither aspect-[460/215] w-full bg-sand-dark">
                                     <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.style.visibility='hidden'">
@@ -38,6 +70,7 @@
                                     <p class="text-xs text-ink/50">{{ SteamGame::hours($game->playtime_forever) }} {{ __('h total') }}</p>
                                 </div>
                             </a>
+                            </div>
                         @endforeach
                     </div>
                 @endif

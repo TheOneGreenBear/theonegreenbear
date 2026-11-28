@@ -1,13 +1,16 @@
 <?php
 
+use App\Models\AnimeEntry;
+use App\Models\GithubRepo;
 use App\Models\Post;
 use App\Models\Setting;
+use App\Models\SteamGame;
 use App\Models\UsesItem;
 use App\Models\Workout;
 
 test('every public page loads for guests', function (string $route) {
     $this->get(route($route))->assertOk();
-})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'uses', 'blog.index']);
+})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'uses', 'blog.index', 'guestbook']);
 
 test('now redirects to the now section of the about page', function () {
     $this->get('/now')->assertRedirect('/about#now');
@@ -55,6 +58,23 @@ test('the gym page shows sessions and personal bests', function () {
         ->assertSee('Push day')
         ->assertSee('Personal bests')
         ->assertSee('100');
+});
+
+test('hidden synced items stay off the public pages', function () {
+    GithubRepo::create(['github_id' => 1, 'name' => 'Visible-Repo', 'full_name' => 'example/Visible-Repo', 'html_url' => 'https://github.com/example/a', 'topics' => []]);
+    GithubRepo::create(['github_id' => 2, 'name' => 'Secret-Repo', 'full_name' => 'example/Secret-Repo', 'html_url' => 'https://github.com/example/b', 'topics' => [], 'is_hidden' => true]);
+    SteamGame::create(['appid' => 1, 'name' => 'Hidden Game', 'playtime_forever' => 600, 'is_hidden' => true]);
+    AnimeEntry::create(['mal_id' => 1, 'title' => 'Hidden Anime', 'status' => 'completed', 'is_hidden' => true]);
+
+    $this->get(route('projects'))->assertSee('Visible Repo')->assertDontSee('Secret Repo');
+    $this->get(route('games'))->assertDontSee('Hidden Game');
+    $this->get(route('anime'))->assertDontSee('Hidden Anime');
+});
+
+test('pinned projects lead with the owner note', function () {
+    GithubRepo::create(['github_id' => 1, 'name' => 'Pinned-Repo', 'full_name' => 'example/Pinned-Repo', 'html_url' => 'https://github.com/example/a', 'topics' => [], 'is_pinned' => true, 'owner_note' => 'My favourite build']);
+
+    $this->get(route('projects'))->assertSee('Featured')->assertSee('My favourite build');
 });
 
 test('the sitemap lists pages and published posts only', function () {

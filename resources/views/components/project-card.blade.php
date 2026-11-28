@@ -25,6 +25,10 @@
             {{ $repo->description ?: __('No description yet.') }}
         </p>
 
+        @if ($repo->owner_note)
+            <p class="border-l-2 border-azuki pl-2 text-[11px] italic leading-relaxed text-ink/70">{{ $repo->owner_note }}</p>
+        @endif
+
         @if ($repo->displayTopics())
             <ul class="flex flex-wrap gap-1.5">
                 @foreach ($repo->displayTopics() as $topic)
@@ -53,6 +57,7 @@
             @if ($repo->homepage)
                 <a href="{{ $repo->homepage }}" target="_blank" rel="noopener" class="rounded-sm bg-azuki px-2 py-1 text-paper transition hover:bg-azuki/80">{{ __('Live site') }}</a>
             @endif
+            <span class="ml-auto"><livewire:favourite-button :item="$repo" compact :key="'fav-repo-'.$repo->id" /></span>
         </div>
     </div>
 </article>

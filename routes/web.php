@@ -5,6 +5,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
 use App\Http\Controllers\GymController;
@@ -46,6 +47,8 @@ Route::get('blog/{post}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('feed', FeedController::class)->name('feed');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
+Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
+
 Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
     Route::get('connect', [SpotifyController::class, 'connect'])->name('connect');
     Route::get('callback', [SpotifyController::class, 'callback'])->name('callback');
@@ -59,6 +62,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('can:site-owner')
         ->whereIn('provider', SiteSync::providers())
         ->name('dashboard.sync');
+
+    Volt::route('recommend', 'pages.recommend')->name('recommend');
+
+    Route::post('favourites/{type}/{id}', FavouriteController::class)
+        ->whereIn('type', ['post', 'project', 'game', 'anime'])
+        ->whereNumber('id')
+        ->middleware('throttle:community')
+        ->name('favourites.toggle');
 });
 
 Route::middleware(['auth'])->group(function () {

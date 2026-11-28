@@ -50,6 +50,12 @@
                 <span></span>
             @endif
 
+            @if ($post->isPublished())
+                <div class="flex flex-wrap items-center gap-3">
+                    <livewire:reactions :item="$post" />
+                    <livewire:favourite-button :item="$post" />
+                </div>
+            @endif
         </div>
 
         @if ($newer || $older)
@@ -71,5 +77,10 @@
             </nav>
         @endif
 
+        @if ($post->isPublished())
+            <div class="mt-12">
+                <livewire:comments :item="$post" />
+            </div>
+        @endif
     </x-glass-panel>
 </x-layouts.site>
