@@ -10,7 +10,8 @@ class ProjectsController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $repos = GithubRepo::orderByDesc('pushed_at')->get();
+        // Hidden repositories never show; pinned ones lead.
+        $repos = GithubRepo::visible()->orderByDesc('is_pinned')->orderByDesc('pushed_at')->get();
 
         // Language => number of repositories, most used first.
         $languages = $repos->whereNotNull('language')->countBy('language')->sortDesc();
@@ -23,8 +24,8 @@ class ProjectsController extends Controller
         // Every filter is rendered up front so the language tabs can switch instantly in the browser.
         return view('projects', [
             'repos' => $repos,
-            'featured' => $repos->filter->isFeatured()->values(),
-            'others' => $repos->reject->isFeatured()->values(),
+            'featured' => $repos->filter(fn (GithubRepo $repo) => $repo->isFeatured() || $repo->is_pinned)->values(),
+            'others' => $repos->reject(fn (GithubRepo $repo) => $repo->isFeatured() || $repo->is_pinned)->values(),
             'languages' => $languages,
             'language' => $language,
             'total' => $repos->count(),

@@ -60,3 +60,13 @@ function visibleTabPanels(string $html): array
         array_filter($matches, fn (array $match) => empty($match[2])),
     ));
 }
+
+/**
+ * The site owner's account. Tests that use it set config('site.owner_email') to owner@example.com.
+ */
+function siteOwner(array $attributes = []): App\Models\User
+{
+    config(['site.owner_email' => 'owner@example.com']);
+
+    return App\Models\User::factory()->create(['email' => 'owner@example.com'] + $attributes);
+}

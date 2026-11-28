@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\HasFavourites;
+use App\Models\Concerns\HasReactions;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
+
+class Post extends Model
+{
+    /** @use HasFactory<\Database\Factories\PostFactory> */
+    use HasFactory, HasFavourites, HasReactions;
+
+    protected $fillable = ['title', 'slug', 'excerpt', 'body', 'cover_url', 'published_at'];
+
+    protected function casts(): array
+    {
+        return ['published_at' => 'datetime', 'views' => 'integer'];
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Post $post) {
+            $post->slug = Str::slug($post->slug ?: $post->title);
+        });
+
+        // Polymorphic rows have no foreign key to cascade, so clear them up here.
+        static::deleting(function (Post $post) {
+            $post->comments()->delete();
+            $post->favourites()->delete();
+            $post->reactions()->delete();
+        });
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, 'commentable');
+    }
+
+    /** Live posts: published and not scheduled for later. */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->whereNotNull('published_at')->where('published_at', '<=', now());
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->published_at !== null && $this->published_at->isPast();
+    }
+
+    public function status(): string
+    {
+        return match (true) {
+            $this->published_at === null => 'draft',
+            $this->published_at->isFuture() => 'scheduled',
+            default => 'published',
+        };
+    }
+
+    /** Body rendered from markdown; raw HTML is escaped and unsafe links dropped. */
+    public function html(): HtmlString
+    {
+        return new HtmlString(Str::markdown($this->body, [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+        ]));
+    }
+
+    public function summary(): string
+    {
+        return $this->excerpt ?: Str::limit(trim(strip_tags($this->html())), 180);
+    }
+
+    public function readingMinutes(): int
+    {
+        return max(1, (int) ceil(str_word_count(strip_tags($this->body)) / 220));
+    }
+
+    public function favouriteLabel(): string
+    {
+        return $this->title;
+    }
+
+    public function favouriteUrl(): string
+    {
+        return route('blog.show', $this);
+    }
+}

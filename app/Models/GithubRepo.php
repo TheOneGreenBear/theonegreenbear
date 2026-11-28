@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Curatable;
+use App\Models\Concerns\HasFavourites;
+use App\Models\Concerns\HasReactions;
 use Illuminate\Database\Eloquent\Model;
 
 class GithubRepo extends Model
 {
+    use Curatable, HasFavourites, HasReactions;
+
     /** Adding this topic to a repository on GitHub puts it in the Featured section. */
     public const FEATURED_TOPIC = 'featured';
 
@@ -82,5 +87,15 @@ class GithubRepo extends Model
     public function languageColor(): string
     {
         return self::LANGUAGE_COLORS[$this->language] ?? '#8b949e';
+    }
+
+    public function favouriteLabel(): string
+    {
+        return $this->displayName();
+    }
+
+    public function favouriteUrl(): string
+    {
+        return $this->html_url;
     }
 }

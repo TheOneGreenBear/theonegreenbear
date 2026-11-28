@@ -10,7 +10,7 @@ class AnimeController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $all = AnimeEntry::all();
+        $all = AnimeEntry::visible()->get();
 
         // Every status is rendered up front so the tabs can switch instantly in the browser.
         $groups = collect(AnimeEntry::STATUSES)->map(function (string $label, string $status) use ($all) {
@@ -18,8 +18,8 @@ class AnimeController extends Controller
 
             // Completed shows my favourites first; other tabs show what I touched most recently.
             return ($status === 'completed'
-                ? $entries->sortBy([['score', 'desc'], ['title', 'asc']])
-                : $entries->sortByDesc('list_updated_at')
+                ? $entries->sortBy([['is_pinned', 'desc'], ['score', 'desc'], ['title', 'asc']])
+                : $entries->sortBy([['is_pinned', 'desc'], ['list_updated_at', 'desc']])
             )->values();
         });
 
@@ -38,6 +38,7 @@ class AnimeController extends Controller
             'episodesWatched' => (int) $all->sum('episodes_watched'),
             'averageScore' => $all->where('score', '>', 0)->avg('score'),
             'lastSynced' => $all->max('updated_at'),
+            'savedIds' => $request->user()?->favourites()->where('favouritable_type', 'anime')->pluck('favouritable_id') ?? collect(),
         ]);
     }
 }

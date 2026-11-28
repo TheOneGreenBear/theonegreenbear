@@ -20,24 +20,19 @@ beforeEach(function () {
     ]);
 });
 
-function siteOwner(): User
-{
-    return User::factory()->create(['email' => 'owner@example.com']);
-}
-
 test('guests are redirected to the login page', function () {
-    $this->get(route('dashboard'))->assertRedirect(route('login'));
+    $this->get(route('admin.integrations'))->assertRedirect(route('login'));
 });
 
-test('other users are sent to the home page', function () {
+test('other users are forbidden', function () {
     $this->actingAs(User::factory()->create(['email' => 'visitor@example.com']))
-        ->get(route('dashboard'))
-        ->assertRedirect(route('home'));
+        ->get(route('admin.integrations'))
+        ->assertForbidden();
 });
 
 test('the owner sees a card for each provider', function () {
     $this->actingAs(siteOwner())
-        ->get(route('dashboard'))
+        ->get(route('admin.integrations'))
         ->assertOk()
         ->assertSee(['data-provider="steam"', 'data-provider="mal"', 'data-provider="spotify"', 'data-provider="github"'], escape: false)
         ->assertSee(['Never synced', 'Not set up', 'Not connected', 'Connect Spotify']);
@@ -48,7 +43,7 @@ test('the owner sees the last run status, item count and error', function () {
     SyncRun::create(['provider' => 'steam', 'status' => SyncRun::FAILED, 'error' => 'HTTP request returned status code 500', 'duration_ms' => 10]);
 
     $this->actingAs(siteOwner())
-        ->get(route('dashboard'))
+        ->get(route('admin.integrations'))
         ->assertOk()
         ->assertSee(['Failed', '1,234', 'HTTP request returned status code 500']);
 });
@@ -62,7 +57,7 @@ test('a connected spotify account is not asked to connect again', function () {
     ]);
 
     $this->actingAs(siteOwner())
-        ->get(route('dashboard'))
+        ->get(route('admin.integrations'))
         ->assertDontSee('Not connected')
         ->assertDontSee('Connect Spotify');
 });
@@ -76,8 +71,8 @@ test('the owner can run a sync straight away', function () {
     ]);
 
     $this->actingAs(siteOwner())
-        ->post(route('dashboard.sync', 'steam'))
-        ->assertRedirect(route('dashboard'))
+        ->post(route('admin.integrations.sync', 'steam'))
+        ->assertRedirect(route('admin.integrations'))
         ->assertSessionHas('sync_status', 'Steam synced 1 item.');
 
     expect(SyncRun::sole())
@@ -85,12 +80,12 @@ test('the owner can run a sync straight away', function () {
         ->status->toBe(SyncRun::SUCCEEDED);
 });
 
-test('a failed sync from the dashboard shows the error', function () {
+test('a failed sync shows the error', function () {
     Http::fake(['api.steampowered.com/*' => Http::response('Server error', 500)]);
 
     $this->actingAs(siteOwner())
-        ->post(route('dashboard.sync', 'steam'))
-        ->assertRedirect(route('dashboard'))
+        ->post(route('admin.integrations.sync', 'steam'))
+        ->assertRedirect(route('admin.integrations'))
         ->assertSessionHas('sync_error', fn (string $message) => str_starts_with($message, 'Steam sync failed:'));
 
     expect(SyncRun::sole()->status)->toBe(SyncRun::FAILED);
@@ -98,7 +93,7 @@ test('a failed sync from the dashboard shows the error', function () {
 
 test('only the owner can run a sync', function () {
     $this->actingAs(User::factory()->create(['email' => 'visitor@example.com']))
-        ->post(route('dashboard.sync', 'steam'))
+        ->post(route('admin.integrations.sync', 'steam'))
         ->assertForbidden();
 
     expect(SyncRun::count())->toBe(0);
@@ -106,6 +101,6 @@ test('only the owner can run a sync', function () {
 
 test('unknown providers are not routed', function () {
     $this->actingAs(siteOwner())
-        ->post('/dashboard/sync/nope')
+        ->post('/admin/integrations/sync/nope')
         ->assertNotFound();
 });
