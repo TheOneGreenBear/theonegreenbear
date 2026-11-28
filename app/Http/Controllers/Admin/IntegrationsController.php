@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
 use App\Actions\Sync\SiteSync;
+use App\Http\Controllers\Controller;
 use App\Models\SyncRun;
 use App\Services\GitHub\GitHubClient;
 use App\Services\MyAnimeList\MyAnimeListClient;
 use App\Services\Spotify\SpotifyClient;
 use App\Services\Steam\SteamClient;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
-class DashboardController extends Controller
+class IntegrationsController extends Controller
 {
     /** Provider name => [label, client used to check its config]. */
     private const PROVIDERS = [
@@ -23,13 +23,8 @@ class DashboardController extends Controller
         'github' => ['GitHub', GitHubClient::class],
     ];
 
-    public function show(Request $request): View|RedirectResponse
+    public function show(): View
     {
-        // Fortify sends everyone here after login, but only the owner has anything to manage.
-        if ($request->user()->cannot('site-owner')) {
-            return to_route('home');
-        }
-
         $providers = collect(SiteSync::providers())->map(fn (string $name) => [
             'name' => $name,
             'label' => self::PROVIDERS[$name][0],
@@ -38,7 +33,7 @@ class DashboardController extends Controller
             'lastSuccess' => SyncRun::latestFor($name, SyncRun::SUCCEEDED),
         ]);
 
-        return view('dashboard', [
+        return view('admin.integrations', [
             'providers' => $providers,
             'spotifyConnected' => app(SpotifyClient::class)->isConnected(),
         ]);
@@ -50,7 +45,7 @@ class DashboardController extends Controller
         $run = $sync->run($provider);
         $label = self::PROVIDERS[$provider][0];
 
-        return to_route('dashboard')->with(...match ($run->status) {
+        return to_route('admin.integrations')->with(...match ($run->status) {
             SyncRun::SUCCEEDED => ['sync_status', __(':provider synced :count :items.', [
                 'provider' => $label,
                 'count' => number_format($run->items),

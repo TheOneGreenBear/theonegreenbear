@@ -2,9 +2,9 @@
 
 use App\Actions\Sync\SiteSync;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\IntegrationsController;
 use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
@@ -56,12 +56,8 @@ Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', [DashboardController::class, 'show'])->name('dashboard');
-
-    Route::post('dashboard/sync/{provider}', [DashboardController::class, 'sync'])
-        ->middleware('can:site-owner')
-        ->whereIn('provider', SiteSync::providers())
-        ->name('dashboard.sync');
+    // The owner's home is the admin area; visitors have nothing of their own here yet.
+    Route::get('dashboard', fn () => to_route(request()->user()->isOwner() ? 'admin.overview' : 'home'))->name('dashboard');
 
     Volt::route('recommend', 'pages.recommend')->name('recommend');
 
@@ -89,4 +85,27 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+});
+
+Route::middleware(['auth', 'verified', 'can:site-owner'])->prefix('admin')->name('admin.')->group(function () {
+    Volt::route('/', 'admin.overview')->name('overview');
+
+    Volt::route('posts', 'admin.posts.index')->name('posts.index');
+    Volt::route('posts/create', 'admin.posts.edit')->name('posts.create');
+    Volt::route('posts/{post}/edit', 'admin.posts.edit')->name('posts.edit');
+
+    Volt::route('moderation', 'admin.moderation')->name('moderation');
+    Volt::route('recommendations', 'admin.recommendations')->name('recommendations');
+    Volt::route('messages', 'admin.messages')->name('messages');
+    Volt::route('users', 'admin.users')->name('users');
+
+    Volt::route('curation', 'admin.curation')->name('curation');
+    Volt::route('gym', 'admin.gym')->name('gym');
+    Volt::route('uses', 'admin.uses')->name('uses');
+    Volt::route('settings', 'admin.settings')->name('settings');
+
+    Route::get('integrations', [IntegrationsController::class, 'show'])->name('integrations');
+    Route::post('integrations/sync/{provider}', [IntegrationsController::class, 'sync'])
+        ->whereIn('provider', SiteSync::providers())
+        ->name('integrations.sync');
 });

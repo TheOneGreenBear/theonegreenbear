@@ -1,7 +1,7 @@
-<x-layouts.app :title="__('Dashboard')">
+<x-layouts.app :title="__('Integrations')">
     <div class="flex w-full flex-col gap-6">
         <div>
-            <flux:heading size="xl" level="1">{{ __('Dashboard') }}</flux:heading>
+            <flux:heading size="xl" level="1">{{ __('Integrations') }}</flux:heading>
             <flux:text class="mt-1">{{ __('Data syncs run on a schedule. Use Sync now to pull the latest straight away.') }}</flux:text>
         </div>
 
@@ -70,7 +70,7 @@
                         @if ($needsConnect)
                             <flux:button size="sm" variant="primary" :href="route('spotify.connect')">{{ __('Connect Spotify') }}</flux:button>
                         @elseif ($provider['configured'])
-                            <form method="POST" action="{{ route('dashboard.sync', $provider['name']) }}">
+                            <form method="POST" action="{{ route('admin.integrations.sync', $provider['name']) }}">
                                 @csrf
                                 <flux:button size="sm" variant="primary" type="submit" icon="arrow-path">{{ __('Sync now') }}</flux:button>
                             </form>
