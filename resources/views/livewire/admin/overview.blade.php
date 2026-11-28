@@ -37,7 +37,26 @@ new #[Layout('components.layouts.app')] #[Title('Admin')] class extends Componen
             'newUsers' => User::latest()->limit(5)->get(),
             'messages' => ContactMessage::latest()->limit(5)->get(),
             'maintenance' => (bool) Setting::get('maintenance.enabled'),
+            'checks' => $this->securityChecks(),
         ];
+    }
+
+    /**
+     * Things that leave the site or its visitors' data exposed, worded as what to do.
+     *
+     * @return list<array{label: string, href: ?string}>
+     */
+    private function securityChecks(): array
+    {
+        $live = app()->isProduction();
+
+        return array_values(array_filter([
+            $live && config('app.debug') ? ['label' => __('Debug mode is on. Set APP_DEBUG=false on the live site: error pages can show your configuration.'), 'href' => null] : null,
+            $live && ! str_starts_with((string) config('app.url'), 'https://') ? ['label' => __('APP_URL is not https://. Serve the site over HTTPS and update APP_URL.'), 'href' => null] : null,
+            \Laravel\Fortify\Features::canManageTwoFactorAuthentication() && ! auth()->user()->two_factor_confirmed_at
+                ? ['label' => __('Turn on two-factor authentication for your account. It guards everyone\'s data.'), 'href' => route('two-factor.show')] : null,
+            blank(Setting::get('privacy.controller')) ? ['label' => __('Fill in the privacy notice: who runs the site.'), 'href' => route('admin.settings')] : null,
+        ]));
     }
 }; ?>
 
@@ -58,6 +77,24 @@ new #[Layout('components.layouts.app')] #[Title('Admin')] class extends Componen
             <x-slot name="actions">
                 <flux:button size="sm" :href="route('admin.settings')" wire:navigate>{{ __('Site settings') }}</flux:button>
             </x-slot>
+        </flux:callout>
+    @endif
+
+    @if ($checks)
+        <flux:callout variant="danger" icon="shield-exclamation" :heading="__('Security & privacy')">
+            <flux:callout.text>
+                <ul class="mt-1 list-disc space-y-1 ps-5">
+                    @foreach ($checks as $check)
+                        <li>
+                            @if ($check['href'])
+                                <a href="{{ $check['href'] }}" wire:navigate class="underline underline-offset-2">{{ $check['label'] }}</a>
+                            @else
+                                {{ $check['label'] }}
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </flux:callout.text>
         </flux:callout>
     @endif
 

@@ -15,6 +15,17 @@ return [
     'contact_email' => env('SITE_CONTACT_EMAIL', env('SITE_OWNER_EMAIL')),
 
     /*
+    | How long personal data is kept (UK GDPR storage limitation). The privacy
+    | notice quotes these numbers, so change them here rather than in the copy.
+    */
+    'retention' => [
+        // Contact-form messages are deleted this many months after they arrive.
+        'contact_messages_months' => (int) env('SITE_KEEP_CONTACT_MESSAGES_MONTHS', 12),
+        // The sender's IP address (kept only to deal with abuse) is wiped sooner.
+        'ip_address_days' => (int) env('SITE_KEEP_IP_ADDRESSES_DAYS', 30),
+    ],
+
+    /*
     | Starting copy for the editable pages. Everything here can be changed from
     | Admin > Site settings; these values only show until something is saved.
     */
@@ -27,6 +38,13 @@ return [
         'now.body' => "- Finishing this website\n- Working through my backlog on Steam\n- Training four days a week",
         'now.updated_on' => null,
         'socials' => [],
+        // Who runs the site, for the privacy notice (UK GDPR requires the controller to be named).
+        'privacy.controller' => null,
+        // Optional address for privacy requests; the contact form is offered either way.
+        'privacy.email' => null,
+        // Extra Markdown for the privacy notice's "Who else handles it" section.
+        'privacy.notes' => null,
+        'privacy.reviewed_on' => null,
         'maintenance.enabled' => false,
         'maintenance.message' => 'The site is getting some work done. Back soon.',
         'registration.enabled' => true,

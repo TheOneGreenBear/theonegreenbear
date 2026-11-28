@@ -14,6 +14,7 @@
       'gym' => ['Gym', 'gym'],
       'uses' => ['Uses', 'uses'],
       'guestbook' => ['Guestbook', 'guestbook'],
+      'privacy' => ['Privacy', 'privacy'],
   ];
   $moreActive = collect($more)->contains(fn ($link) => request()->routeIs($link[1]));
 

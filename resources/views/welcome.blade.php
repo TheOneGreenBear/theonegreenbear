@@ -205,6 +205,7 @@
                 <a href="{{ route('feed') }}" class="hover:text-ink">RSS</a>
                 <a href="{{ route('uses') }}" class="hover:text-ink">{{ __('Uses') }}</a>
                 <a href="{{ route('guestbook') }}" class="hover:text-ink">{{ __('Guestbook') }}</a>
+                <a href="{{ route('privacy') }}" class="hover:text-ink">{{ __('Privacy') }}</a>
             </span>
         </footer>
     </section>

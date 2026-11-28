@@ -6,11 +6,13 @@ use App\Http\Controllers\Admin\IntegrationsController;
 use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
 use App\Http\Controllers\GymController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
@@ -31,6 +33,7 @@ Route::get('anime', AnimeController::class)->name('anime');
 Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
 Route::get('gym', GymController::class)->name('gym');
 Route::get('uses', UsesController::class)->name('uses');
+Route::get('privacy', PrivacyController::class)->name('privacy');
 
 Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
@@ -61,6 +64,8 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('profile.edit');
     Volt::route('settings/password', 'settings.password')->name('user-password.edit');
     Volt::route('settings/appearance', 'settings.appearance')->name('appearance.edit');
+    Volt::route('settings/data', 'settings.data')->name('data.edit');
+    Route::get('settings/data/download', DataExportController::class)->middleware('throttle:6,1')->name('data.export');
 
     Volt::route('settings/two-factor', 'settings.two-factor')
         ->middleware(

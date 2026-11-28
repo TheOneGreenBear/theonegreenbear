@@ -127,7 +127,7 @@ new #[Layout('components.layouts.app')] #[Title('Recommendations')] class extend
 
                     <div class="flex shrink-0 flex-wrap gap-1">
                         @if ($rec->status === 'pending')
-                            <flux:button size="sm" wire:click="setStatus({{ $rec->id }}, 'considering')">{{ __('Add to list') }}</flux:button>
+                            <flux:button size="sm" wire:click="setStatus({{ $rec->id }}, 'considering')">{{ __('Consider it') }}</flux:button>
                         @endif
                         <flux:button size="sm" variant="ghost" icon="chat-bubble-left" wire:click="edit({{ $rec->id }})">{{ __('Reply') }}</flux:button>
                         <flux:button size="sm" variant="ghost" icon="trash" wire:click="delete({{ $rec->id }})" wire:confirm="{{ __('Delete this recommendation?') }}" :tooltip="__('Delete')" />

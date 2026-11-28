@@ -42,8 +42,31 @@ Comments and guestbook notes wait for approval before they are public.
 - **Messages**: contact-form inbox
 - **Users**: search, verify, suspend, remove content or delete accounts
 - **Integrations**: sync status per provider and "Sync now"
-- **Site settings**: About and Now copy, social links, and switches for registration, comments,
-  guestbook, recommendations and maintenance mode
+- **Site settings**: About and Now copy, social links, privacy notice details, and switches for
+  registration, comments, guestbook, recommendations and maintenance mode
+
+## Privacy and security
+
+The site is set up for UK GDPR:
+
+- **Privacy notice** at `/privacy`, linked from the navbar, home footer, registration and contact
+  forms. It describes what the site actually does and quotes the retention periods from config. Fill
+  in who runs the site (and optionally hosting and email providers) in Admin > Site settings.
+- **Access and portability**: Settings > Your data downloads everything linked to an account as JSON.
+- **Erasure**: deleting an account removes its comments, guestbook notes, favourites, reactions,
+  recommendations and contact messages.
+- **Retention**: contact messages are deleted after `SITE_KEEP_CONTACT_MESSAGES_MONTHS` (12) and their
+  IP addresses wiped after `SITE_KEEP_IP_ADDRESSES_DAYS` (30), both by the daily scheduler.
+- **No tracking**: only strictly necessary cookies, so no cookie banner.
+
+Security: security headers on every page (HSTS on an `https://` production site), secure session
+cookies when `APP_URL` is `https://`, 10+ character passwords checked against known breaches in
+production, rate-limited log-in, contact and community actions, and escaped Markdown. The admin
+overview warns about debug mode on the live site, a non-HTTPS `APP_URL`, the owner not using
+two-factor authentication, and an unfinished privacy notice.
+
+For the live site, set `APP_ENV=production` and `APP_DEBUG=false`, and turn on two-factor
+authentication for the owner account.
 
 ## Setup
 
