@@ -12,6 +12,7 @@ use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
 use App\Http\Controllers\GymController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
@@ -32,6 +33,7 @@ Route::get('anime', AnimeController::class)->name('anime');
 Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
 Route::get('gym', GymController::class)->name('gym');
 Route::get('uses', UsesController::class)->name('uses');
+Route::get('privacy', PrivacyController::class)->name('privacy');
 
 Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');

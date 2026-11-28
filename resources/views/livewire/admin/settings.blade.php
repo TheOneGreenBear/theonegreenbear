@@ -18,6 +18,10 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     /** @var array<string, string> */
     public array $socials = [];
 
+    public string $privacyController = '';
+    public string $privacyEmail = '';
+    public string $privacyNotes = '';
+
     public bool $registration = true;
     public bool $guestbook = true;
     public bool $comments = true;
@@ -36,6 +40,10 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
 
         $saved = Setting::get('socials', []);
         $this->socials = collect(config('site.social_networks'))->mapWithKeys(fn ($label, $key) => [$key => (string) ($saved[$key] ?? '')])->all();
+
+        $this->privacyController = (string) Setting::get('privacy.controller');
+        $this->privacyEmail = (string) Setting::get('privacy.email');
+        $this->privacyNotes = (string) Setting::get('privacy.notes');
 
         $this->registration = (bool) Setting::get('registration.enabled');
         $this->guestbook = (bool) Setting::get('guestbook.enabled');
@@ -84,6 +92,24 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
         $this->dispatch('socials-saved');
     }
 
+    public function savePrivacy(): void
+    {
+        $this->validate([
+            'privacyController' => ['required', 'string', 'max:120'],
+            'privacyEmail' => ['nullable', 'email', 'max:255'],
+            'privacyNotes' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        Setting::putMany([
+            'privacy.controller' => $this->privacyController,
+            'privacy.email' => $this->privacyEmail,
+            'privacy.notes' => $this->privacyNotes,
+            'privacy.reviewed_on' => now()->toDateString(),
+        ]);
+
+        $this->dispatch('privacy-saved');
+    }
+
     public function saveSwitches(): void
     {
         $this->validate(['maintenanceMessage' => ['required', 'string', 'max:255']]);
@@ -104,7 +130,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
 <div class="flex w-full max-w-4xl flex-col gap-8">
     <div>
         <flux:heading size="xl" level="1">{{ __('Site settings') }}</flux:heading>
-        <flux:text class="mt-1">{{ __('Copy for the About and Now pages, your social links, and site-wide switches.') }}</flux:text>
+        <flux:text class="mt-1">{{ __('Copy for the About and Now pages, your social links, the privacy notice and site-wide switches.') }}</flux:text>
     </div>
 
     <!-- Profile -->
@@ -147,6 +173,20 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
         <div class="flex items-center gap-3">
             <flux:button type="submit" variant="primary">{{ __('Save') }}</flux:button>
             <x-action-message on="socials-saved" class="text-sm">{{ __('Saved.') }}</x-action-message>
+        </div>
+    </form>
+
+    <!-- Privacy -->
+    <form wire:submit="savePrivacy" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+        <flux:heading size="lg" level="2">{{ __('Privacy notice') }}</flux:heading>
+        <flux:text>{{ __('The notice describes what the site actually does and quotes the retention periods from config. Fill in who runs the site, then save: saving stamps today\'s date as "last reviewed".') }}</flux:text>
+        <flux:input wire:model="privacyController" :label="__('Who runs the site')" :description="__('Your name or trading name. UK GDPR requires the data controller to be named.')" />
+        <flux:input wire:model="privacyEmail" type="email" :label="__('Email for privacy requests (optional)')" :description="__('Shown on the notice. The contact form is always offered.')" />
+        <flux:textarea wire:model="privacyNotes" :label="__('Extra notes (Markdown, optional)')" :description="__('Added under \'Who else handles it\'. Name your hosting and email providers here, e.g. \'Hosting: Wasmer\'.')" rows="4" class="font-mono text-sm" />
+        <div class="flex items-center gap-3">
+            <flux:button type="submit" variant="primary">{{ __('Save') }}</flux:button>
+            <x-action-message on="privacy-saved" class="text-sm">{{ __('Saved.') }}</x-action-message>
+            <flux:button variant="ghost" size="sm" :href="route('privacy')" target="_blank" icon="arrow-top-right-on-square">{{ __('View') }}</flux:button>
         </div>
     </form>
 

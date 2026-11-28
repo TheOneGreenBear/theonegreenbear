@@ -38,6 +38,13 @@ return [
         'now.body' => "- Finishing this website\n- Working through my backlog on Steam\n- Training four days a week",
         'now.updated_on' => null,
         'socials' => [],
+        // Who runs the site, for the privacy notice (UK GDPR requires the controller to be named).
+        'privacy.controller' => null,
+        // Optional address for privacy requests; the contact form is offered either way.
+        'privacy.email' => null,
+        // Extra Markdown for the privacy notice's "Who else handles it" section.
+        'privacy.notes' => null,
+        'privacy.reviewed_on' => null,
         'maintenance.enabled' => false,
         'maintenance.message' => 'The site is getting some work done. Back soon.',
         'registration.enabled' => true,

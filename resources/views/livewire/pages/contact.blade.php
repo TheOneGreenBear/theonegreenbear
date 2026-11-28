@@ -126,6 +126,11 @@ new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Compo
                     <span wire:loading.remove wire:target="send">{{ __('Send message') }}</span>
                     <span wire:loading wire:target="send">{{ __('Sending...') }}</span>
                 </button>
+
+                <p class="text-[11px] leading-relaxed text-ink/60">
+                    {{ trans_choice('Your message is only used to reply to you and is deleted after :count month.|Your message is only used to reply to you and is deleted after :count months.', config('site.retention.contact_messages_months'), ['count' => config('site.retention.contact_messages_months')]) }}
+                    <a href="{{ route('privacy') }}" class="underline underline-offset-4 hover:text-azuki">{{ __('Privacy notice') }}</a>
+                </p>
             </form>
         @endif
 

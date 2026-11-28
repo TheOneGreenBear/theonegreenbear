@@ -56,6 +56,11 @@
             <flux:button type="submit" variant="primary" class="w-full font-mono uppercase tracking-wider" data-test="register-user-button">
                 {{ __('Create account') }}
             </flux:button>
+
+            <p class="text-center font-mono text-[11px] leading-relaxed text-ink/60">
+                {{ __('Your name and email are only used to run your account. See the') }}
+                <a href="{{ route('privacy') }}" class="underline underline-offset-4 hover:text-azuki">{{ __('privacy notice') }}</a>.
+            </p>
         </form>
 
         <div class="space-x-1 text-center font-mono text-xs text-ink/60 rtl:space-x-reverse">

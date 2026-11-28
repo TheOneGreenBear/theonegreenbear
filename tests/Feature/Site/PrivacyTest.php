@@ -2,8 +2,10 @@
 
 use App\Models\ContactMessage;
 use App\Models\Post;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
+use Livewire\Volt\Volt;
 
 function contactMessage(array $attributes = []): ContactMessage
 {
@@ -15,6 +17,42 @@ function contactMessage(array $attributes = []): ContactMessage
         'ip_address' => '192.0.2.10',
     ]);
 }
+
+/*
+| Privacy notice
+*/
+test('the privacy notice quotes the retention periods and names the controller', function () {
+    config(['site.retention.contact_messages_months' => 6, 'site.retention.ip_address_days' => 14]);
+    Setting::putMany(['privacy.controller' => 'Example Person', 'privacy.notes' => 'Hosting: **Example Host**']);
+
+    $this->get(route('privacy'))
+        ->assertOk()
+        ->assertSee('Example Person')
+        ->assertSee('deleted automatically after 6 months')
+        ->assertSee('wiped after 14 days')
+        ->assertSee('<strong>Example Host</strong>', escape: false)
+        ->assertSee('ico.org.uk');
+});
+
+test('the privacy notice falls back to the site name before it is filled in', function () {
+    $this->get(route('privacy'))->assertOk()->assertSee('the owner of '.config('app.name'));
+});
+
+test('the register and contact forms link to the privacy notice', function () {
+    $this->get(route('register'))->assertSee(route('privacy'));
+    $this->get(route('contact'))->assertSee(route('privacy'));
+});
+
+test('the owner can fill in the privacy notice', function () {
+    Volt::actingAs(siteOwner())->test('admin.settings')
+        ->set('privacyController', 'Example Person')
+        ->set('privacyEmail', 'privacy@example.com')
+        ->call('savePrivacy')
+        ->assertHasNoErrors();
+
+    expect(Setting::get('privacy.controller'))->toBe('Example Person')
+        ->and(Setting::get('privacy.reviewed_on'))->toBe(now()->toDateString());
+});
 
 /*
 | Access and erasure

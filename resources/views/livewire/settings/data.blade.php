@@ -39,6 +39,10 @@ new #[Layout('components.layouts.site')] #[Title('Your data')] class extends Com
         <div class="mt-6 space-y-3 font-mono">
             <p class="text-xs leading-relaxed text-ink/60">{{ __('The download is a JSON file with your account details and everything above. It can be opened in any text editor or imported elsewhere.') }}</p>
             <a href="{{ route('data.export') }}" class="inline-block bg-azuki px-5 py-3 text-xs uppercase tracking-[0.25em] text-paper transition hover:bg-azuki-dark" data-test="download-data-button">{{ __('Download my data') }}</a>
+            <p class="text-xs text-ink/60">
+                {{ __('How your data is used is explained in the') }}
+                <a href="{{ route('privacy') }}" class="underline underline-offset-4 hover:text-azuki">{{ __('privacy notice') }}</a>.
+            </p>
         </div>
 
         <livewire:settings.delete-user-form />
