@@ -5,6 +5,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\IntegrationsController;
 use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
@@ -57,8 +58,7 @@ Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    // The owner's home is the admin area; visitors have nothing of their own here yet.
-    Route::get('dashboard', fn () => to_route(request()->user()->isOwner() ? 'admin.overview' : 'home'))->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Volt::route('recommend', 'pages.recommend')->name('recommend');
 
