@@ -52,6 +52,18 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted(): void
+    {
+        // Comments, favourites and the rest go with the account through the database. Contact
+        // messages only lose their link there, so they are erased here too (right to erasure).
+        static::deleting(fn (User $user) => $user->contactMessages()->delete());
+    }
+
+    public function contactMessages(): HasMany
+    {
+        return $this->hasMany(ContactMessage::class);
+    }
+
     public function isOwner(): bool
     {
         return $this->can('site-owner');

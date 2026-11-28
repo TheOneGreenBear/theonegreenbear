@@ -7,6 +7,8 @@
     if (Laravel\Fortify\Features::canManageTwoFactorAuthentication()) {
         $links[] = ['route' => 'two-factor.show', 'label' => __('Two-Factor Auth')];
     }
+
+    $links[] = ['route' => 'data.edit', 'label' => __('Your data')];
 @endphp
 
 <div class="flex items-start gap-10 max-md:flex-col max-md:gap-6">
