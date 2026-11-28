@@ -505,3 +505,176 @@ a:focus-visible .dither::after {
     animation: float 8s ease-in-out infinite;
     will-change: transform;
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Long-form text (blog posts, About, Now): markdown rendered in the intel-file style. Mono for
+ * structure (headings, lists, code), sans for reading, red only for links and markers.
+ * ------------------------------------------------------------------------------------------- */
+.file-prose {
+    color: rgb(20 20 20 / 0.85);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.file-prose > * + * {
+    margin-top: 1.25em;
+}
+
+.file-prose h1,
+.file-prose h2,
+.file-prose h3,
+.file-prose h4 {
+    margin-top: 2em;
+    color: var(--color-ink);
+    line-height: 1.2;
+}
+
+.file-prose h1,
+.file-prose h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    text-transform: uppercase;
+}
+
+.file-prose h3,
+.file-prose h4 {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.file-prose a {
+    color: var(--color-azuki);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.file-prose a:hover {
+    color: var(--color-azuki-dark);
+}
+
+.file-prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.file-prose ul,
+.file-prose ol {
+    padding-left: 1.5em;
+}
+
+.file-prose ul {
+    list-style: none;
+}
+
+.file-prose ul > li {
+    position: relative;
+}
+
+.file-prose ul > li::before {
+    content: '';
+    position: absolute;
+    left: -1.1em;
+    top: 0.75em;
+    width: 0.35em;
+    height: 0.35em;
+    background: var(--color-azuki);
+}
+
+.file-prose ol {
+    list-style: decimal-leading-zero;
+}
+
+.file-prose ol > li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    color: rgb(20 20 20 / 0.5);
+}
+
+.file-prose li + li {
+    margin-top: 0.4em;
+}
+
+.file-prose blockquote {
+    border-left: 2px solid var(--color-azuki);
+    padding-left: 1em;
+    font-style: italic;
+    color: rgb(20 20 20 / 0.7);
+}
+
+.file-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: rgb(20 20 20 / 0.07);
+    padding: 0.1em 0.35em;
+}
+
+.file-prose pre {
+    overflow-x: auto;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1em 1.25em;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.file-prose pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+}
+
+.file-prose img {
+    max-width: 100%;
+    border: 1px solid rgb(20 20 20 / 0.15);
+}
+
+.file-prose hr {
+    border: 0;
+    border-top: 1px dashed rgb(20 20 20 / 0.25);
+    margin: 2.5em 0;
+}
+
+.file-prose table {
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    border-collapse: collapse;
+}
+
+.file-prose th,
+.file-prose td {
+    border-bottom: 1px solid rgb(20 20 20 / 0.12);
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+.file-prose th {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.7rem;
+    color: rgb(20 20 20 / 0.6);
+}
+
+/* Forms on the framed pages: flat paper inputs with an ink hairline, matching the auth pages. */
+.file-input {
+    width: 100%;
+    border: 1px solid rgb(20 20 20 / 0.2);
+    background: var(--color-sand);
+    padding: 0.65rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.file-input:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-ink);
+}
+
+.file-input::placeholder {
+    color: rgb(20 20 20 / 0.4);
+}

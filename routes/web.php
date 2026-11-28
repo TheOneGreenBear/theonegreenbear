@@ -2,9 +2,12 @@
 
 use App\Actions\Sync\SiteSync;
 use App\Http\Controllers\AnimeController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
 use App\Models\AnimeEntry;
 use App\Models\GithubRepo;
@@ -29,6 +32,12 @@ Route::get('projects', ProjectsController::class)->name('projects');
 Route::get('games', GamesController::class)->name('games');
 Route::get('anime', AnimeController::class)->name('anime');
 Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
+
+Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
+Route::get('blog/{post}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('feed', FeedController::class)->name('feed');
+Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
     Route::get('connect', [SpotifyController::class, 'connect'])->name('connect');
