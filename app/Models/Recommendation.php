@@ -18,7 +18,7 @@ class Recommendation extends Model
     /** Status => [label, badge colour]. */
     public const STATUSES = [
         'pending' => ['Pending', 'zinc'],
-        'considering' => ['On the list', 'yellow'],
+        'considering' => ['Considering', 'yellow'],
         'done' => ['Checked out', 'green'],
         'declined' => ['Passed', 'red'],
     ];
