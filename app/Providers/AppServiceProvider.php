@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -37,6 +38,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Live passwords must be 10+ characters and not in a known breach (checked against
+        // Have I Been Pwned by k-anonymity: only 5 characters of the hash ever leave the server).
+        Password::defaults(fn () => $this->app->isProduction()
+            ? Password::min(10)->uncompromised()
+            : Password::min(8));
+
         // The site owner (SITE_OWNER_EMAIL) can use owner-only actions such as connecting Spotify.
         Gate::define('site-owner', function (User $user): bool {
             $owner = config('site.owner_email');

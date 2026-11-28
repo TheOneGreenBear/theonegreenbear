@@ -124,3 +124,34 @@ test('ip addresses are wiped after the retention period', function () {
     expect($old->fresh()->ip_address)->toBeNull()
         ->and($recent->fresh()->ip_address)->toBe('192.0.2.10');
 });
+
+/*
+| Security
+*/
+test('pages send security headers', function () {
+    $this->get(route('home'))
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+        ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+        ->assertHeaderMissing('Strict-Transport-Security');
+});
+
+test('the live site asks browsers to stay on https', function () {
+    app()->detectEnvironment(fn () => 'production');
+    config(['app.url' => 'https://example.com']);
+
+    $this->get(route('home'))->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+});
+
+test('the admin overview flags missing two-factor and privacy details', function () {
+    $owner = siteOwner(['two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null]);
+
+    $this->actingAs($owner)->get(route('admin.overview'))
+        ->assertSee('Turn on two-factor authentication')
+        ->assertSee('Fill in the privacy notice');
+
+    Setting::put('privacy.controller', 'Example Person');
+    $owner->forceFill(['two_factor_secret' => encrypt('secret'), 'two_factor_confirmed_at' => now()])->save();
+
+    $this->actingAs($owner)->get(route('admin.overview'))->assertDontSee('Security &amp; privacy', escape: false);
+});
