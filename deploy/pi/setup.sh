@@ -59,6 +59,11 @@ if [[ ! -d "$BASE/repo.git" ]]; then
         || echo "   Could not clone yet: add this deploy key (read-only) to the repo, then re-run: $(cat "$KEY.pub")"
 fi
 
+echo "== PHP-FPM limits"
+install -m 644 "$KIT/php-fpm-pool.conf" /etc/php/8.4/fpm/pool.d/zz-site.conf
+php-fpm8.4 -t >/dev/null 2>&1 || { echo "PHP-FPM config test failed"; php-fpm8.4 -t; exit 1; }
+systemctl restart php8.4-fpm
+
 echo "== Nginx"
 install -m 644 "$KIT/nginx.conf" /etc/nginx/sites-available/theonegreenbear
 ln -sfn /etc/nginx/sites-available/theonegreenbear /etc/nginx/sites-enabled/theonegreenbear
