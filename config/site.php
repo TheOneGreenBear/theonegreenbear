@@ -26,6 +26,19 @@ return [
     ],
 
     /*
+    | Abuse limits. Per-visitor limits stop one source; the site-wide caps stop
+    | floods spread over many addresses (botnets) from burying the inbox or
+    | getting the sending email account blocked.
+    */
+    'limits' => [
+        'registrations_per_ip_per_hour' => (int) env('SITE_REGISTRATIONS_PER_IP_PER_HOUR', 3),
+        'registrations_per_day' => (int) env('SITE_REGISTRATIONS_PER_DAY', 50),
+        'contact_messages_per_day' => (int) env('SITE_CONTACT_MESSAGES_PER_DAY', 50),
+        // Beyond this, new messages still reach the admin inbox but aren't emailed.
+        'contact_emails_per_hour' => (int) env('SITE_CONTACT_EMAILS_PER_HOUR', 5),
+    ],
+
+    /*
     | Starting copy for the editable pages. Everything here can be changed from
     | Admin > Site settings; these values only show until something is saved.
     */

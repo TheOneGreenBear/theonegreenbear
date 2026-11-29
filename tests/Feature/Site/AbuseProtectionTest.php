@@ -1,9 +1,11 @@
 <?php
 
+use App\Mail\NewContactMessage;
 use App\Models\ContactMessage;
 use App\Models\User;
 use App\Rules\Turnstile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Volt\Volt;
 
 function sendContact(int $i = 1)
@@ -81,4 +83,51 @@ test('registration needs a passing turnstile check when it is configured', funct
     ])->assertSessionHasErrors('cf-turnstile-response');
 
     expect(User::count())->toBe(0);
+});
+
+/*
+| Limits
+*/
+test('new accounts are capped per address', function () {
+    config(['site.limits.registrations_per_ip_per_hour' => 1]);
+    $register = fn (string $email) => $this->post(route('register.store'), [
+        'name' => 'Test User', 'email' => $email, 'password' => 'password', 'password_confirmation' => 'password',
+    ]);
+
+    $register('first@example.com');
+    auth()->logout();
+    $register('second@example.com')->assertSessionHasErrors('email');
+
+    expect(User::pluck('email')->all())->toBe(['first@example.com']);
+});
+
+test('a typo in the sign-up form does not use up the limit', function () {
+    config(['site.limits.registrations_per_ip_per_hour' => 1]);
+
+    $this->post(route('register.store'), ['name' => 'Test User', 'email' => 'not-an-email', 'password' => 'password', 'password_confirmation' => 'password']);
+    $this->post(route('register.store'), ['name' => 'Test User', 'email' => 'fixed@example.com', 'password' => 'password', 'password_confirmation' => 'password']);
+
+    expect(User::where('email', 'fixed@example.com')->exists())->toBeTrue();
+});
+
+test('contact messages are capped site-wide per day', function () {
+    config(['site.limits.contact_messages_per_day' => 2]);
+
+    sendContact(1)->assertHasNoErrors();
+    sendContact(2)->assertHasNoErrors();
+    sendContact(3)->assertHasErrors('body');
+
+    expect(ContactMessage::count())->toBe(2);
+});
+
+test('only a few contact messages an hour are emailed, the rest still reach the inbox', function () {
+    Mail::fake();
+    config(['site.contact_email' => 'owner@example.com', 'site.limits.contact_emails_per_hour' => 1]);
+
+    sendContact(1);
+    sendContact(2);
+
+    expect(ContactMessage::count())->toBe(2);
+    Mail::assertSentCount(1);
+    Mail::assertSent(NewContactMessage::class);
 });

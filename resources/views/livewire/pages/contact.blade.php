@@ -60,15 +60,25 @@ new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Compo
             return;
         }
 
+        // Site-wide daily cap, so a flood from many addresses can't bury the inbox.
+        if (RateLimiter::tooManyAttempts('contact:site', config('site.limits.contact_messages_per_day'))) {
+            $this->addError('body', __('The inbox is full for today. Please try again tomorrow.'));
+
+            return;
+        }
+
         RateLimiter::hit($key, 3600);
+        RateLimiter::hit('contact:site', 86400);
 
         $message = ContactMessage::create($validated + [
             'user_id' => auth()->id(),
             'ip_address' => request()->ip(),
         ]);
 
-        // The admin inbox always has the message; email is a bonus when it's set up.
-        if ($to = config('site.contact_email')) {
+        // The admin inbox always has the message; email is a bonus when it's set up, capped per
+        // hour so a burst can't flood the owner's mailbox or get the sending account blocked.
+        $emailAllowed = RateLimiter::attempt('contact:emails', config('site.limits.contact_emails_per_hour'), fn () => true, 3600);
+        if ($emailAllowed && ($to = config('site.contact_email'))) {
             try {
                 Mail::to($to)->send(new NewContactMessage($message));
             } catch (\Throwable $e) {
