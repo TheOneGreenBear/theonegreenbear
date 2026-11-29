@@ -2,6 +2,7 @@
 
 use App\Mail\NewContactMessage;
 use App\Models\ContactMessage;
+use App\Models\Post;
 use App\Models\User;
 use App\Rules\Turnstile;
 use Illuminate\Support\Facades\Http;
@@ -130,4 +131,33 @@ test('only a few contact messages an hour are emailed, the rest still reach the 
     expect(ContactMessage::count())->toBe(2);
     Mail::assertSentCount(1);
     Mail::assertSent(NewContactMessage::class);
+});
+
+/*
+| Email verification
+*/
+test('unverified accounts are asked to confirm their email before commenting', function () {
+    $user = User::factory()->unverified()->create();
+    $post = Post::factory()->create();
+
+    $this->actingAs($user)->get(route('blog.show', $post))->assertSee('Confirm your email address first');
+
+    Volt::actingAs($user)->test('comments', ['item' => $post])->set('body', 'Hello there')->call('post')->assertForbidden();
+    expect($post->comments()->count())->toBe(0);
+});
+
+test('unverified accounts are sent to verify before reacting or saving', function () {
+    $user = User::factory()->unverified()->create();
+    $post = Post::factory()->create();
+
+    Volt::actingAs($user)->test('reactions', ['item' => $post])->call('react', 'like')->assertRedirect(route('verification.notice'));
+    Volt::actingAs($user)->test('favourite-button', ['item' => $post])->call('toggle')->assertRedirect(route('verification.notice'));
+
+    expect($post->reactions()->count())->toBe(0)->and($post->favourites()->count())->toBe(0);
+});
+
+test('unverified accounts cannot sign the guestbook', function () {
+    $user = User::factory()->unverified()->create();
+
+    Volt::actingAs($user)->test('pages.guestbook')->set('body', 'Hi there')->call('sign')->assertForbidden();
 });

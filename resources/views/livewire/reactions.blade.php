@@ -36,6 +36,12 @@ new class extends Component {
             return;
         }
 
+        if (! $user->hasVerifiedEmail()) {
+            $this->redirectRoute('verification.notice');
+
+            return;
+        }
+
         $existing = $this->item->reactions()->where(['user_id' => $user->id, 'type' => $type])->first();
 
         $existing ? $existing->delete() : $this->item->reactions()->create(['user_id' => $user->id, 'type' => $type]);

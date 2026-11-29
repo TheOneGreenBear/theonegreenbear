@@ -16,7 +16,7 @@ new #[Layout('components.layouts.site')] #[Title('Guestbook')] class extends Com
     public function sign(): void
     {
         $user = auth()->user();
-        abort_unless($user && Setting::get('guestbook.enabled'), 403);
+        abort_unless($user?->hasVerifiedEmail() && Setting::get('guestbook.enabled'), 403);
 
         $this->validate(['body' => ['required', 'string', 'min:2', 'max:500']]);
 
@@ -73,6 +73,8 @@ new #[Layout('components.layouts.site')] #[Title('Guestbook')] class extends Com
 
             @if (! $enabled)
                 <p class="font-mono text-xs text-ink/50">{{ __('The guestbook is closed at the moment.') }}</p>
+            @elseif (auth()->check() && ! auth()->user()->hasVerifiedEmail())
+                @include('partials.verify-email-prompt')
             @elseif (auth()->check())
                 <form wire:submit="sign" class="space-y-3 font-mono">
                     <label for="guestbook-body" class="block text-[10px] uppercase tracking-[0.25em] text-ink/60">{{ __('Signing as :name', ['name' => auth()->user()->name]) }}</label>
