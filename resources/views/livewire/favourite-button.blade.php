@@ -31,6 +31,12 @@ new class extends Component {
             return;
         }
 
+        if (! $user->hasVerifiedEmail()) {
+            $this->redirectRoute('verification.notice');
+
+            return;
+        }
+
         $existing = $this->item->favourites()->where('user_id', $user->id)->first();
 
         if ($existing) {

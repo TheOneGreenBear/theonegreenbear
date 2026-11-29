@@ -20,7 +20,7 @@ new class extends Component {
     public function post(): void
     {
         $user = auth()->user();
-        abort_unless($user && Setting::get('comments.enabled'), 403);
+        abort_unless($user?->hasVerifiedEmail() && Setting::get('comments.enabled'), 403);
 
         $this->validate(['body' => ['required', 'string', 'min:2', 'max:2000']]);
 
@@ -94,6 +94,8 @@ new class extends Component {
 
         @if (! $enabled)
             <p class="font-mono text-xs text-ink/50">{{ __('Comments are closed at the moment.') }}</p>
+        @elseif (auth()->check() && ! auth()->user()->hasVerifiedEmail())
+            @include('partials.verify-email-prompt')
         @elseif (auth()->check())
             <form wire:submit="post" class="space-y-3">
                 <label for="comment-body" class="block font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">{{ __('Add a comment') }}</label>

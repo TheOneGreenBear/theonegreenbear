@@ -57,6 +57,13 @@ return [
         'token' => env('GITHUB_TOKEN'),
     ],
 
+    // Cloudflare Turnstile bot check on the registration and contact forms. Leave both empty to
+    // switch it off (local development, tests).
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
