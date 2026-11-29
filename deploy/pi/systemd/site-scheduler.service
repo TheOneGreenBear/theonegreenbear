@@ -1,0 +1,10 @@
+[Unit]
+Description=Laravel scheduler (syncs, retention clean-up, pruning)
+# Skip quietly until the first deploy has gone live.
+ConditionPathExists=/srv/theonegreenbear/current/artisan
+
+[Service]
+Type=oneshot
+User=www-data
+UMask=0002
+ExecStart=/usr/bin/php /srv/theonegreenbear/current/artisan schedule:run --no-interaction

@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly database backup
+
+[Service]
+Type=oneshot
+User=theonegreenbear
+ExecStart=/srv/theonegreenbear/deploy/backup.sh

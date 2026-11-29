@@ -1,0 +1,11 @@
+[Unit]
+Description=Deploy new commits of the site
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=theonegreenbear
+ExecStart=/srv/theonegreenbear/deploy/deploy.sh
+TimeoutStartSec=30min
+Nice=10
