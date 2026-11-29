@@ -74,8 +74,9 @@
             <div class="relative order-1 mx-auto md:order-2" style="width: min(380px, 62vw, 40vh);">
                 <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="" aria-hidden="true" class="bear-ghost pointer-events-none absolute inset-0 w-full translate-x-[14%] translate-y-[4%] scale-125">
 
-                <div class="parallax-logo relative">
-                    <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" id="parallax-logo" alt="" class="w-full">
+                <!-- Parallax moves this wrapper so the dust canvas (added by Disintegrate.js) moves with the bear. -->
+                <div class="parallax-logo relative" id="parallax-logo">
+                    <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="" class="block w-full">
                 </div>
 
                 <span class="absolute -top-4 -left-4 size-4 border-t border-l border-ink/60" aria-hidden="true"></span>
