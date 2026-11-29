@@ -36,6 +36,9 @@
                 <li>{{ __('The hosting provider that runs the site and its database, and the email service that delivers account and contact emails. They only process data on this site\'s behalf.') }}</li>
                 <li>{{ __('Fonts load from Bunny Fonts, and cover art and images on the Games, Anime, Spotify and Projects pages load from Steam, MyAnimeList, Spotify and GitHub. Your browser contacts those services directly, so they see your IP address, as with any website.') }}</li>
                 <li>{{ __('When you choose a password, a short, anonymous fragment of its hash may be checked against the Have I Been Pwned breach list. Your password and email are never sent.') }}</li>
+                @if (\App\Rules\Turnstile::enabled())
+                    <li>{{ __('The registration and contact forms use Cloudflare Turnstile to tell people from bots. It checks your browser and connection, does not use tracking cookies, and is used only for that check.') }}</li>
+                @endif
             </ul>
             @if ($notes)
                 {{ $notes }}

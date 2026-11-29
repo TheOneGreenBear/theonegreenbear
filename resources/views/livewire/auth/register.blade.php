@@ -53,6 +53,11 @@
                 viewable
             />
 
+            <div>
+                <x-turnstile />
+                @error('cf-turnstile-response') <p class="mt-1 font-mono text-xs text-azuki">{{ $message }}</p> @enderror
+            </div>
+
             <flux:button type="submit" variant="primary" class="w-full font-mono uppercase tracking-wider" data-test="register-user-button">
                 {{ __('Create account') }}
             </flux:button>

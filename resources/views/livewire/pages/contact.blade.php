@@ -19,6 +19,9 @@ new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Compo
     /** Honeypot: hidden from people, so anything typed here came from a bot. */
     public string $website = '';
 
+    /** Cloudflare Turnstile token, set by the widget (see x-turnstile). */
+    public string $turnstileToken = '';
+
     public bool $sent = false;
 
     public function mount(): void
@@ -45,12 +48,18 @@ new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Compo
             return;
         }
 
+        // Tokens are single use, so the widget gets a fresh one whatever happens next.
+        $this->dispatch('turnstile-reset');
+        $this->validate(['turnstileToken' => [new \App\Rules\Turnstile]], [], ['turnstileToken' => __('robot check')]);
+        $this->turnstileToken = '';
+
         $key = 'contact:'.(auth()->id() ?: request()->ip());
         if (RateLimiter::tooManyAttempts($key, 5)) {
             $this->addError('body', __('Too many messages. Please try again in :minutes minutes.', ['minutes' => ceil(RateLimiter::availableIn($key) / 60)]));
 
             return;
         }
+
         RateLimiter::hit($key, 3600);
 
         $message = ContactMessage::create($validated + [
@@ -120,6 +129,11 @@ new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Compo
                 <div class="absolute -left-[9999px]" aria-hidden="true">
                     <label for="contact-website">{{ __('Leave this empty') }}</label>
                     <input id="contact-website" type="text" wire:model="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div>
+                    <x-turnstile wire-model="turnstileToken" />
+                    @error('turnstileToken') <p class="mt-1 text-xs text-azuki">{{ $message }}</p> @enderror
                 </div>
 
                 <button type="submit" class="bg-azuki px-6 py-3 text-xs uppercase tracking-[0.25em] text-paper transition hover:bg-azuki-dark disabled:opacity-60" wire:loading.attr="disabled">
