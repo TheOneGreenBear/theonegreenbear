@@ -35,6 +35,10 @@ class SiteSync
         try {
             $items = app($action)();
             $status = $items === null ? SyncRun::SKIPPED : SyncRun::SUCCEEDED;
+        } catch (SyncSkipped $e) {
+            // Deliberately not run (e.g. Spotify asked us to wait); not an error worth reporting.
+            $status = SyncRun::SKIPPED;
+            $error = $e->getMessage();
         } catch (Throwable $e) {
             // The old data stays in place; keep the reason so it shows on the dashboard.
             report($e);

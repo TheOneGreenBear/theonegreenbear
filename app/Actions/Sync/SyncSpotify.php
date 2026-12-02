@@ -26,13 +26,20 @@ class SyncSpotify
     /**
      * Store a snapshot of what the owner is listening to.
      *
-     * @return int|null Number of items stored, or null when Spotify isn't configured or connected,
-     *                  or while Spotify has asked us to back off.
+     * @return int|null Number of items stored, or null when Spotify isn't configured or connected.
+     *
+     * @throws SyncSkipped While Spotify has asked us to back off.
      */
     public function __invoke(): ?int
     {
-        if (! $this->client->isConfigured() || ! $this->client->isConnected() || self::pausedUntil()) {
+        if (! $this->client->isConfigured() || ! $this->client->isConnected()) {
             return null;
+        }
+
+        if ($until = self::pausedUntil()) {
+            throw new SyncSkipped(__('Spotify asked us to slow down, so syncing is paused until :time UTC.', [
+                'time' => $until->format('H:i'),
+            ]));
         }
 
         try {

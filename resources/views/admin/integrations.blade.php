@@ -64,6 +64,8 @@
 
                     @if ($lastRun?->failed())
                         <p class="rounded-md bg-red-50 p-3 font-mono text-xs break-words text-red-700 dark:bg-red-500/10 dark:text-red-300">{{ $lastRun->error }}</p>
+                    @elseif ($lastRun && ! $lastRun->succeeded() && $lastRun->error)
+                        <p class="rounded-md bg-zinc-100 p-3 text-xs break-words text-zinc-700 dark:bg-zinc-500/10 dark:text-zinc-300">{{ $lastRun->error }}</p>
                     @endif
 
                     <div class="mt-auto flex flex-wrap gap-2">

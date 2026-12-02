@@ -51,7 +51,9 @@ class IntegrationsController extends Controller
                 'count' => number_format($run->items),
                 'items' => Str::plural('item', $run->items),
             ])],
-            SyncRun::SKIPPED => ['sync_error', __(':provider was skipped because it isn\'t set up yet.', ['provider' => $label])],
+            SyncRun::SKIPPED => ['sync_error', $run->error
+                ? __(':provider was skipped. :reason', ['provider' => $label, 'reason' => $run->error])
+                : __(':provider was skipped because it isn\'t set up yet.', ['provider' => $label])],
             SyncRun::FAILED => ['sync_error', __(':provider sync failed: :error', ['provider' => $label, 'error' => $run->error])],
         });
     }
