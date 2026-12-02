@@ -39,6 +39,16 @@ return [
     ],
 
     /*
+    | Finished public pages kept for logged-out visitors, so the Pi doesn't rebuild
+    | them on every visit. Any content change clears them straight away; the time
+    | limit only matters for things that change without a save (e.g. "2 hours ago").
+    */
+    'page_cache' => [
+        'enabled' => (bool) env('SITE_PAGE_CACHE', true),
+        'seconds' => (int) env('SITE_PAGE_CACHE_SECONDS', 300),
+    ],
+
+    /*
     | Starting copy for the editable pages. Everything here can be changed from
     | Admin > Site settings; these values only show until something is saved.
     */

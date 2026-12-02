@@ -3,6 +3,7 @@
 namespace App\Actions\Sync;
 
 use App\Models\SyncRun;
+use App\Support\PageCache;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Throwable;
@@ -35,6 +36,11 @@ class SiteSync
         try {
             $items = app($action)();
             $status = $items === null ? SyncRun::SKIPPED : SyncRun::SUCCEEDED;
+
+            // Syncs write in bulk (no per-model events), so clear the cached pages here.
+            if ($status === SyncRun::SUCCEEDED) {
+                PageCache::flush();
+            }
         } catch (SyncSkipped $e) {
             // Deliberately not run (e.g. Spotify asked us to wait); not an error worth reporting.
             $status = SyncRun::SKIPPED;
