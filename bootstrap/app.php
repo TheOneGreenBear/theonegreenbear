@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SiteGuards::class,
             \App\Http\Middleware\SecurityHeaders::class,
         ]);
+
+        $middleware->alias([
+            'page-cache' => \App\Http\Middleware\CachePublicPage::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

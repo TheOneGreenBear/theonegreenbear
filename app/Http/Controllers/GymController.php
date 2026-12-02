@@ -9,6 +9,9 @@ use Illuminate\View\View;
 
 class GymController extends Controller
 {
+    /** How many lifts get a progress chart. */
+    private const CHARTED_LIFTS = 6;
+
     public function __invoke(): View
     {
         $workouts = Workout::with('sets')->latest('performed_on')->latest('id')->paginate(10);
@@ -28,6 +31,12 @@ class GymController extends Controller
         return view('gym', [
             'workouts' => $workouts,
             'personalBests' => WorkoutSet::personalBests()->take(8),
+            // Progress charts: the most-trained lifts with at least two sessions to compare.
+            'progress' => WorkoutSet::progress()
+                ->filter(fn (array $lift) => $lift['points']->count() >= 2)
+                ->sortByDesc(fn (array $lift) => $lift['points']->count())
+                ->take(self::CHARTED_LIFTS)
+                ->values(),
             'weeks' => $weeks,
             'maxPerWeek' => max(1, $weeks->max('count')),
             'total' => Workout::count(),

@@ -22,24 +22,29 @@ use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 
 /*
-| Public pages
+| Public pages. Read-only ones are cached for logged-out visitors (page-cache); pages with
+| forms or Livewire components (a blog post's comments, contact, guestbook) are always built
+| fresh, as their security tokens are per visitor.
 */
-Route::get('/', HomeController::class)->name('home');
-Route::get('about', AboutController::class)->name('about');
-Route::redirect('now', '/about#now')->name('now');
-Route::get('projects', ProjectsController::class)->name('projects');
-Route::get('games', GamesController::class)->name('games');
-Route::get('anime', AnimeController::class)->name('anime');
-Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
-Route::get('gym', GymController::class)->name('gym');
-Route::get('uses', UsesController::class)->name('uses');
-Route::get('privacy', PrivacyController::class)->name('privacy');
+Route::middleware('page-cache')->group(function () {
+    Route::get('/', HomeController::class)->name('home');
+    Route::get('about', AboutController::class)->name('about');
+    Route::get('projects', ProjectsController::class)->name('projects');
+    Route::get('games', GamesController::class)->name('games');
+    Route::get('anime', AnimeController::class)->name('anime');
+    Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
+    Route::get('gym', GymController::class)->name('gym');
+    Route::get('uses', UsesController::class)->name('uses');
+    Route::get('privacy', PrivacyController::class)->name('privacy');
 
-Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
-Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
+    Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+    Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
+    Route::get('feed', FeedController::class)->name('feed');
+    Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+});
+
+Route::redirect('now', '/about#now')->name('now');
 Route::get('blog/{post}', [BlogController::class, 'show'])->name('blog.show');
-Route::get('feed', FeedController::class)->name('feed');
-Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
 Volt::route('contact', 'pages.contact')->name('contact');
 Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
