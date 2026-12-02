@@ -147,6 +147,51 @@
         <x-scrolldown-arrow />
     </section>
 
+    {{-- Activity log: one timeline across games, anime, code, gym and the blog. --}}
+    @if ($activity->isNotEmpty())
+        <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center border-t border-ink/10 bg-paper px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+            <div class="w-full max-w-4xl">
+                <h2 class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">Activity log <span class="text-azuki">//</span></h2>
+                <p class="mt-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60">
+                    {{ __('Latest entries, pulled in automatically') }}
+                    <span class="hud-blink inline-block size-1.5 bg-azuki" aria-hidden="true"></span>
+                </p>
+
+                @php
+                    $tags = ['post' => 'Blog', 'game' => 'Steam', 'anime' => 'Anime', 'code' => 'GitHub', 'gym' => 'Gym', 'record' => 'PB'];
+                @endphp
+                <ol class="mt-10 border-t border-ink/15 font-mono">
+                    @foreach ($activity as $event)
+                        <li class="group grid grid-cols-[4.5rem_1fr] items-baseline gap-x-4 border-b border-dashed border-ink/15 py-3 sm:grid-cols-[6.5rem_4.5rem_1fr]">
+                            <time datetime="{{ $event['dateOnly'] ? $event['at']->toDateString() : $event['at']->toIso8601String() }}"
+                                  title="{{ $event['dateOnly'] ? $event['at']->format('j M Y') : $event['at']->format('j M Y, H:i') }}"
+                                  class="text-[10px] uppercase tracking-[0.2em] text-ink/50">
+                                {{ $event['at']->format('j M') }}<span class="hidden sm:inline">{{ $event['dateOnly'] ? '' : ' · '.$event['at']->format('H:i') }}</span>
+                            </time>
+                            <span class="hidden sm:block">
+                                <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider {{ $event['type'] === 'record' ? 'bg-azuki text-paper' : 'bg-ink text-paper' }}">{{ $tags[$event['type']] }}</span>
+                            </span>
+                            <p class="min-w-0 text-sm text-ink/80">
+                                <span class="text-ink/50">{{ $event['verb'] }}</span>
+                                @if ($event['url'])
+                                    <a href="{{ $event['url'] }}" @if ($event['external']) target="_blank" rel="noopener" @endif class="text-ink underline-offset-4 hover:text-azuki hover:underline">{{ $event['title'] }}</a>
+                                @else
+                                    <span class="text-ink">{{ $event['title'] }}</span>
+                                @endif
+                                @if ($event['detail'])
+                                    <span class="block text-[11px] text-ink/45 sm:inline sm:before:content-['·_']">{{ $event['detail'] }}</span>
+                                @endif
+                            </p>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+
+            <!-- scroll down arrow -->
+            <x-scrolldown-arrow />
+        </section>
+    @endif
+
     <!-- About + latest from the blog -->
     <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center border-t border-ink/10 bg-sand px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
         <div class="grid w-full max-w-6xl gap-12 md:grid-cols-2">
