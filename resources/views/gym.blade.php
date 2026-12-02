@@ -38,6 +38,24 @@
                         </div>
                     </section>
 
+                    <!-- Progress: best lift over time for the most-trained exercises. -->
+                    @if ($progress->isNotEmpty())
+                        <section aria-labelledby="progress-heading" class="mt-12">
+                            <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                                <h2 id="progress-heading" class="font-mono text-sm uppercase tracking-wider text-ink">{{ __('Progress') }}</h2>
+                                <p class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-ink/50">
+                                    <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-ink/40" aria-hidden="true"></span>{{ __('Session best') }}</span>
+                                    <span class="flex items-center gap-1.5"><span class="size-2 rotate-45 bg-azuki" aria-hidden="true"></span>{{ __('New record') }}</span>
+                                </p>
+                            </div>
+                            <div class="grid gap-3 sm:grid-cols-2">
+                                @foreach ($progress as $lift)
+                                    <x-lift-chart :lift="$lift" />
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
+
                     <!-- Log -->
                     <section aria-labelledby="log-heading" class="mt-12">
                         <h2 id="log-heading" class="mb-4 font-mono text-sm uppercase tracking-wider text-ink">{{ __('Training log') }}</h2>
