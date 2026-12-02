@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Sync\SyncSpotify;
 use App\Models\ProviderSnapshot;
 use App\Models\ServiceToken;
 use App\Models\User;
@@ -140,6 +141,64 @@ test('a failed sync keeps the previous snapshot', function () {
     $this->artisan('site:sync spotify')->assertFailed();
 
     expect(ProviderSnapshot::for('spotify')->payload['recent'][0]['name'])->toBe('Kept Song');
+});
+
+test('a 429 pauses syncing for as long as spotify asks', function () {
+    connectSpotify();
+    $limited = true;
+    $calls = 0;
+    Http::fake(function ($request) use (&$limited, &$calls) {
+        $calls++;
+
+        if ($limited) {
+            return Http::response(['error' => ['status' => 429]], 429, ['Retry-After' => '1200']);
+        }
+
+        return str_contains($request->url(), 'recently-played')
+            ? Http::response(['items' => [['track' => spotifyTrack('r1', 'Recent Song')]]])
+            : Http::response(['items' => [], 'id' => 'example_user']);
+    });
+
+    $this->artisan('site:sync spotify')->assertFailed();
+    expect($calls)->toBe(1);
+
+    // Still inside the 20 minutes Spotify asked for: nothing is sent, even though it would work.
+    $limited = false;
+    $this->travel(19)->minutes();
+    $this->artisan('site:sync spotify')->expectsOutputToContain('skipped')->assertSuccessful();
+    expect($calls)->toBe(1);
+
+    $this->travel(2)->minutes();
+    $this->artisan('site:sync spotify')->assertSuccessful();
+    expect($calls)->toBeGreaterThan(1)
+        ->and(ProviderSnapshot::for('spotify')->payload['recent'][0]['name'])->toBe('Recent Song');
+});
+
+test('a 429 without a retry time still pauses for the minimum', function () {
+    connectSpotify();
+    Http::fake(['api.spotify.com/*' => Http::response(null, 429)]);
+
+    $this->artisan('site:sync spotify')->assertFailed();
+
+    expect(SyncSpotify::pausedUntil()->diffInSeconds(now(), true))->toBeGreaterThan(590);
+});
+
+test('top tracks, artists and playlists are only re-fetched every few hours', function () {
+    connectSpotify();
+    fakeSpotifyApi();
+    $topTrackCalls = fn () => count(Http::recorded(fn ($request) => str_contains($request->url(), '/me/top/tracks')));
+
+    $this->artisan('site:sync spotify')->assertSuccessful();
+    $this->travel(1)->hours();
+    $this->artisan('site:sync spotify')->assertSuccessful();
+
+    expect($topTrackCalls())->toBe(1)
+        ->and(ProviderSnapshot::for('spotify')->payload['top_tracks'][0]['name'])->toBe('Top Song');
+
+    $this->travel(6)->hours();
+    $this->artisan('site:sync spotify')->assertSuccessful();
+
+    expect($topTrackCalls())->toBe(2);
 });
 
 // --- Connecting -----------------------------------------------------------------------------------
