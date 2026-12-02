@@ -39,6 +39,15 @@ test('the owner sees a card for each provider', function () {
         ->assertSee(['data-provider="steam"', 'data-provider="mal"', 'data-provider="spotify"', 'data-provider="github"'], escape: false)
         ->assertSee(['Never synced', 'Not set up', 'Not connected', 'Connect Spotify']);
 });
+
+test('the admin sidebar shows the site name and logo, not the starter kit', function () {
+    config(['app.name' => 'TheOneGreenBear']);
+
+    $this->actingAs(siteOwner())
+        ->get(route('admin.integrations'))
+        ->assertSee(['TheOneGreenBear', 'img/TheOneGreenBearLogo.png'])
+        ->assertDontSee('Laravel Starter Kit');
+});
 test('the owner sees the last run status, item count and error', function () {
     SyncRun::create(['provider' => 'steam', 'status' => SyncRun::SUCCEEDED, 'items' => 1234, 'duration_ms' => 10]);
     SyncRun::create(['provider' => 'steam', 'status' => SyncRun::FAILED, 'error' => 'HTTP request returned status code 500', 'duration_ms' => 10]);
