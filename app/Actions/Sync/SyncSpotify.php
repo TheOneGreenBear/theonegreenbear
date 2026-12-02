@@ -4,24 +4,72 @@ namespace App\Actions\Sync;
 
 use App\Models\ProviderSnapshot;
 use App\Services\Spotify\SpotifyClient;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 class SyncSpotify
 {
+    /** Cache key holding the time Spotify told us to wait until after a 429. */
+    public const PAUSE_KEY = 'spotify:paused-until';
+
+    /** Shortest and longest pause after a 429, whatever Spotify's Retry-After says. */
+    public const MIN_PAUSE_SECONDS = 600;
+
+    public const MAX_PAUSE_SECONDS = 6 * 3600;
+
+    /** Top tracks, top artists and playlists barely change, so they are only re-fetched this often. */
+    public const SLOW_DATA_HOURS = 6;
+
     public function __construct(private readonly SpotifyClient $client) {}
 
     /**
      * Store a snapshot of what the owner is listening to.
      *
-     * @return int|null Number of items stored, or null when Spotify isn't configured or connected.
+     * @return int|null Number of items stored, or null when Spotify isn't configured or connected,
+     *                  or while Spotify has asked us to back off.
      */
     public function __invoke(): ?int
     {
-        if (! $this->client->isConfigured() || ! $this->client->isConnected()) {
+        if (! $this->client->isConfigured() || ! $this->client->isConnected() || self::pausedUntil()) {
             return null;
         }
 
+        try {
+            return $this->sync();
+        } catch (RequestException $e) {
+            if ($e->response->status() === 429) {
+                $this->pause((int) $e->response->header('Retry-After'));
+            }
+
+            throw $e;
+        }
+    }
+
+    /** When syncing may start again after a 429, or null if it isn't paused. */
+    public static function pausedUntil(): ?Carbon
+    {
+        $until = Cache::get(self::PAUSE_KEY);
+
+        return $until && now()->lt($until) ? Carbon::parse($until) : null;
+    }
+
+    private function pause(int $retryAfter): void
+    {
+        $seconds = min(max($retryAfter, self::MIN_PAUSE_SECONDS), self::MAX_PAUSE_SECONDS);
+
+        Cache::put(self::PAUSE_KEY, now()->addSeconds($seconds)->toIso8601String(), $seconds);
+    }
+
+    private function sync(): int
+    {
+        $previous = ProviderSnapshot::for(SpotifyClient::PROVIDER)?->payload ?? [];
+        $slowFresh = isset($previous['slow_synced_at'])
+            && Carbon::parse($previous['slow_synced_at'])->gt(now()->subHours(self::SLOW_DATA_HOURS));
+
         // Fetch everything first, so a failed request leaves the old snapshot intact.
         $current = $this->client->currentlyPlaying();
+        $recent = $this->client->recentlyPlayed();
 
         $payload = [
             'now_playing' => ($current['item'] ?? null) && ($current['item']['type'] ?? 'track') === 'track'
@@ -33,7 +81,28 @@ class SyncSpotify
             'recent' => array_map(fn ($item) => [
                 ...$this->track($item['track']),
                 'played_at' => $item['played_at'] ?? null,
-            ], $this->client->recentlyPlayed()),
+            ], $recent),
+            ...($slowFresh ? $this->keepSlowData($previous) : $this->fetchSlowData()),
+        ];
+
+        ProviderSnapshot::store(SpotifyClient::PROVIDER, $payload);
+
+        return count($payload['recent']) + count($payload['top_tracks']) + count($payload['top_artists']) + count($payload['playlists']);
+    }
+
+    private function keepSlowData(array $previous): array
+    {
+        return [
+            'top_tracks' => $previous['top_tracks'] ?? [],
+            'top_artists' => $previous['top_artists'] ?? [],
+            'playlists' => $previous['playlists'] ?? [],
+            'slow_synced_at' => $previous['slow_synced_at'],
+        ];
+    }
+
+    private function fetchSlowData(): array
+    {
+        return [
             'top_tracks' => array_map($this->track(...), $this->client->topTracks()),
             'top_artists' => array_map(fn ($artist) => [
                 'id' => $artist['id'],
@@ -49,11 +118,8 @@ class SyncSpotify
                 'url' => $playlist['external_urls']['spotify'] ?? null,
                 'tracks' => $playlist['tracks']['total'] ?? null,
             ], $this->client->ownPublicPlaylists()),
+            'slow_synced_at' => now()->toIso8601String(),
         ];
-
-        ProviderSnapshot::store(SpotifyClient::PROVIDER, $payload);
-
-        return count($payload['recent']) + count($payload['top_tracks']) + count($payload['top_artists']) + count($payload['playlists']);
     }
 
     private function track(array $track): array
