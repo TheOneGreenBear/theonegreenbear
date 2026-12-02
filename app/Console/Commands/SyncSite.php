@@ -30,7 +30,7 @@ class SyncSite extends Command
 
             match ($run->status) {
                 SyncRun::SUCCEEDED => $this->info("{$name}: synced {$run->items} items"),
-                SyncRun::SKIPPED => $this->warn("{$name}: skipped, not configured"),
+                SyncRun::SKIPPED => $this->warn("{$name}: skipped, ".($run->error ?: 'not configured')),
                 SyncRun::FAILED => $this->error("{$name}: sync failed ({$run->error})"),
             };
 

@@ -1,8 +1,10 @@
 <?php
 
+use App\Actions\Sync\SyncSpotify;
 use App\Models\ServiceToken;
 use App\Models\SyncRun;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
@@ -38,6 +40,14 @@ test('the owner sees a card for each provider', function () {
         ->assertSee(['Never synced', 'Not set up', 'Not connected', 'Connect Spotify']);
 });
 
+test('the admin sidebar shows the site name and logo, not the starter kit', function () {
+    config(['app.name' => 'TheOneGreenBear']);
+
+    $this->actingAs(siteOwner())
+        ->get(route('admin.integrations'))
+        ->assertSee(['TheOneGreenBear', 'img/TheOneGreenBearLogo.png'])
+        ->assertDontSee('Laravel Starter Kit');
+});
 test('the owner sees the last run status, item count and error', function () {
     SyncRun::create(['provider' => 'steam', 'status' => SyncRun::SUCCEEDED, 'items' => 1234, 'duration_ms' => 10]);
     SyncRun::create(['provider' => 'steam', 'status' => SyncRun::FAILED, 'error' => 'HTTP request returned status code 500', 'duration_ms' => 10]);
@@ -89,6 +99,28 @@ test('a failed sync shows the error', function () {
         ->assertSessionHas('sync_error', fn (string $message) => str_starts_with($message, 'Steam sync failed:'));
 
     expect(SyncRun::sole()->status)->toBe(SyncRun::FAILED);
+});
+
+test('a paused spotify sync says why it was skipped', function () {
+    ServiceToken::create([
+        'provider' => 'spotify',
+        'access_token' => 'test-access-token',
+        'refresh_token' => 'test-refresh-token',
+        'expires_at' => now()->addHour(),
+    ]);
+    $this->travelTo(now()->setTime(18, 0));
+    Cache::put(SyncSpotify::PAUSE_KEY, now()->addMinutes(70)->toIso8601String(), 4200);
+    Http::fake();
+
+    $this->actingAs(siteOwner())
+        ->post(route('admin.integrations.sync', 'spotify'))
+        ->assertSessionHas('sync_error', 'Spotify was skipped. Spotify asked us to slow down, so syncing is paused until 19:10 UTC.');
+
+    Http::assertNothingSent();
+    expect(SyncRun::sole())->status->toBe(SyncRun::SKIPPED);
+
+    $this->get(route('admin.integrations'))
+        ->assertSee(['Skipped', 'paused until 19:10 UTC']);
 });
 
 test('only the owner can run a sync', function () {
