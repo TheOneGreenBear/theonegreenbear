@@ -2,6 +2,7 @@
 
 use App\Models\Workout;
 use App\Models\WorkoutSet;
+use App\Support\ExerciseCatalogue;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
@@ -22,14 +23,17 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
     public ?int $duration_minutes = null;
     public string $notes = '';
 
-    /** @var list<array{exercise: string, sets: int|string, reps: int|string, weight_kg: float|string}> */
+    /**
+     * Strength rows use sets, reps and weight_kg; cardio rows use duration_minutes and distance_km.
+     *
+     * @var list<array{exercise: string, kind: string, sets: int|string|null, reps: int|string|null, weight_kg: float|string|null, duration_minutes: int|string|null, distance_km: float|string|null}>
+     */
     public array $rows = [];
 
     public function create(): void
     {
         $this->resetForm();
         $this->performed_on = now()->toDateString();
-        $this->rows = [$this->blankRow()];
         $this->showForm = true;
     }
 
@@ -52,14 +56,34 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
         $this->focus = $workout->focus;
         $this->duration_minutes = $workout->duration_minutes;
         $this->notes = (string) $workout->notes;
-        $this->rows = $workout->sets->map(fn (WorkoutSet $set) => $set->only('exercise', 'sets', 'reps', 'weight_kg'))->all() ?: [$this->blankRow()];
+        $this->rows = $workout->sets->map(fn (WorkoutSet $set) => $set->only(self::FIELDS))->all();
         $this->showForm = true;
     }
 
-    public function addRow(): void
+    private const FIELDS = ['exercise', 'kind', 'sets', 'reps', 'weight_kg', 'duration_minutes', 'distance_km'];
+
+    /**
+     * Add an exercise picked from the library (or typed in as a new one). Its numbers start from
+     * the last time it was logged, so a repeat session needs only the changes.
+     */
+    public function addExercise(string $name, string $kind = 'strength'): void
     {
-        $last = end($this->rows) ?: $this->blankRow();
-        $this->rows[] = ['exercise' => '', 'sets' => $last['sets'], 'reps' => $last['reps'], 'weight_kg' => 0];
+        $name = mb_substr(trim($name), 0, 100);
+        if ($name === '') {
+            return;
+        }
+
+        $kind = array_key_exists($kind, WorkoutSet::KINDS) ? $kind : 'strength';
+
+        $last = WorkoutSet::query()
+            ->whereRaw('lower(exercise) = ?', [mb_strtolower($name)])
+            ->where('kind', $kind)
+            ->latest('id')
+            ->first();
+
+        $this->rows[] = $last
+            ? ['exercise' => $name] + $last->only(self::FIELDS)
+            : $this->blankRow($name, $kind);
     }
 
     public function removeRow(int $index): void
@@ -71,7 +95,11 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
     public function save(): void
     {
         // Rows with no exercise name are ignored rather than rejected.
-        $this->rows = array_values(array_filter($this->rows, fn ($row) => trim((string) $row['exercise']) !== ''));
+        // Rows without a kind count as weights.
+        $this->rows = array_values(array_map(
+            fn ($row) => $row + ['kind' => 'strength'] + array_fill_keys(self::FIELDS, null),
+            array_filter($this->rows, fn ($row) => trim((string) ($row['exercise'] ?? '')) !== ''),
+        ));
 
         $this->validate([
             'performed_on' => ['required', 'date'],
@@ -80,9 +108,14 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
             'duration_minutes' => ['nullable', 'integer', 'min:1', 'max:600'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'rows.*.exercise' => ['required', 'string', 'max:100'],
-            'rows.*.sets' => ['required', 'integer', 'min:1', 'max:100'],
-            'rows.*.reps' => ['required', 'integer', 'min:1', 'max:1000'],
-            'rows.*.weight_kg' => ['nullable', 'numeric', 'min:0', 'max:1000'],
+            'rows.*.kind' => ['required', Rule::in(array_keys(WorkoutSet::KINDS))],
+            'rows.*.sets' => ['exclude_unless:rows.*.kind,strength', 'required', 'integer', 'min:1', 'max:100'],
+            'rows.*.reps' => ['exclude_unless:rows.*.kind,strength', 'required', 'integer', 'min:1', 'max:1000'],
+            'rows.*.weight_kg' => ['exclude_unless:rows.*.kind,strength', 'nullable', 'numeric', 'min:0', 'max:1000'],
+            'rows.*.duration_minutes' => ['exclude_unless:rows.*.kind,cardio', 'nullable', 'required_without:rows.*.distance_km', 'integer', 'min:1', 'max:1440'],
+            'rows.*.distance_km' => ['exclude_unless:rows.*.kind,cardio', 'nullable', 'numeric', 'min:0.01', 'max:1000'],
+        ], [
+            'rows.*.duration_minutes.required_without' => __('Give a cardio entry its minutes, its distance, or both.'),
         ]);
 
         DB::transaction(function () {
@@ -97,11 +130,16 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
 
             $workout->sets()->delete();
             foreach ($this->rows as $position => $row) {
+                $cardio = $row['kind'] === 'cardio';
+
                 $workout->sets()->create([
                     'exercise' => trim($row['exercise']),
-                    'sets' => (int) $row['sets'],
-                    'reps' => (int) $row['reps'],
-                    'weight_kg' => (float) ($row['weight_kg'] ?: 0),
+                    'kind' => $row['kind'],
+                    'sets' => $cardio ? null : (int) $row['sets'],
+                    'reps' => $cardio ? null : (int) $row['reps'],
+                    'weight_kg' => $cardio ? 0 : (float) ($row['weight_kg'] ?: 0),
+                    'duration_minutes' => $cardio && $row['duration_minutes'] ? (int) $row['duration_minutes'] : null,
+                    'distance_km' => $cardio && $row['distance_km'] ? (float) $row['distance_km'] : null,
                     'position' => $position,
                 ]);
             }
@@ -127,17 +165,37 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
         $this->resetValidation();
     }
 
-    private function blankRow(): array
+    private function blankRow(string $name, string $kind): array
     {
-        return ['exercise' => '', 'sets' => 3, 'reps' => 8, 'weight_kg' => 0];
+        return $kind === 'cardio'
+            ? ['exercise' => $name, 'kind' => 'cardio', 'sets' => null, 'reps' => null, 'weight_kg' => null, 'duration_minutes' => 20, 'distance_km' => null]
+            : ['exercise' => $name, 'kind' => 'strength', 'sets' => 3, 'reps' => 8, 'weight_kg' => 0, 'duration_minutes' => null, 'distance_km' => null];
+    }
+
+    /**
+     * The picker's choices: the built-in library, then exercises logged before that aren't in it
+     * (under "Yours"), so spelling stays consistent for personal bests.
+     *
+     * @return list<array{name: string, equipment: string, kind: string}>
+     */
+    private function library(): array
+    {
+        $library = ExerciseCatalogue::all();
+        $known = array_map(fn ($item) => mb_strtolower($item['name']), $library);
+
+        $logged = WorkoutSet::query()->select('exercise', 'kind')->distinct()->orderBy('exercise')->get()
+            ->reject(fn (WorkoutSet $set) => in_array(mb_strtolower(trim($set->exercise)), $known, true))
+            ->unique(fn (WorkoutSet $set) => mb_strtolower(trim($set->exercise)))
+            ->map(fn (WorkoutSet $set) => ['name' => trim($set->exercise), 'equipment' => 'yours', 'kind' => $set->kind]);
+
+        return [...$logged->values()->all(), ...$library];
     }
 
     public function with(): array
     {
         return [
             'workouts' => Workout::with('sets')->latest('performed_on')->latest('id')->paginate(15),
-            // Previously used names, offered as suggestions so spelling stays consistent for PBs.
-            'exerciseNames' => WorkoutSet::query()->distinct()->orderBy('exercise')->pluck('exercise'),
+            'library' => $this->showForm ? $this->library() : [],
         ];
     }
 }; ?>
@@ -174,29 +232,104 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
 
             <div>
                 <flux:label>{{ __('Exercises') }}</flux:label>
-                <datalist id="exercise-names">
-                    @foreach ($exerciseNames as $name)
-                        <option value="{{ $name }}"></option>
-                    @endforeach
-                </datalist>
 
-                <div class="mt-2 flex flex-col gap-2">
-                    <div class="hidden grid-cols-[1fr_5rem_5rem_6rem_2.5rem] gap-2 px-1 text-xs text-zinc-500 sm:grid">
-                        <span>{{ __('Exercise') }}</span><span>{{ __('Sets') }}</span><span>{{ __('Reps') }}</span><span>{{ __('Kg') }}</span><span></span>
+                {{-- This session's exercises. --}}
+                @if ($rows)
+                    <ol class="mt-2 flex flex-col gap-2">
+                        @foreach ($rows as $i => $row)
+                            @php $kind = $row['kind'] ?? 'strength'; $cardio = $kind === 'cardio'; @endphp
+                            <li wire:key="row-{{ $i }}" class="rounded-lg border border-zinc-200 p-3 dark:border-zinc-700">
+                                <div class="flex flex-wrap items-end gap-2">
+                                    <div class="min-w-48 flex-1">
+                                        <div class="mb-1 flex items-center gap-2 text-xs text-zinc-500">
+                                            <span>{{ $loop->iteration }}.</span>
+                                            <flux:badge size="sm" :color="$cardio ? 'sky' : 'zinc'">{{ __(WorkoutSet::KINDS[$kind] ?? $kind) }}</flux:badge>
+                                        </div>
+                                        <flux:input size="sm" wire:model="rows.{{ $i }}.exercise" :aria-label="__('Exercise')" />
+                                    </div>
+                                    @if ($cardio)
+                                        <flux:input size="sm" class="w-24" type="number" min="1" wire:model="rows.{{ $i }}.duration_minutes" :label="__('Minutes')" />
+                                        <flux:input size="sm" class="w-24" type="number" min="0" step="0.01" wire:model="rows.{{ $i }}.distance_km" :label="__('Km')" />
+                                    @else
+                                        <flux:input size="sm" class="w-20" type="number" min="1" wire:model="rows.{{ $i }}.sets" :label="__('Sets')" />
+                                        <flux:input size="sm" class="w-20" type="number" min="1" wire:model="rows.{{ $i }}.reps" :label="__('Reps')" />
+                                        <flux:input size="sm" class="w-24" type="number" min="0" step="0.25" wire:model="rows.{{ $i }}.weight_kg" :label="__('Kg')" />
+                                    @endif
+                                    <flux:button type="button" size="sm" variant="ghost" icon="x-mark" wire:click="removeRow({{ $i }})" :aria-label="__('Remove :name', ['name' => $row['exercise']])" />
+                                </div>
+                                @error("rows.$i.*") <flux:text size="sm" class="mt-1 text-red-600">{{ $message }}</flux:text> @enderror
+                            </li>
+                        @endforeach
+                    </ol>
+                    <flux:text size="sm" class="mt-1">{{ __('Leave Kg at 0 for bodyweight moves. Cardio needs minutes, distance or both.') }}</flux:text>
+                @endif
+
+                {{-- Exercise picker: browse by equipment or search. Filtering happens in the browser. --}}
+                <div
+                    x-data="{
+                        query: '',
+                        equipment: '',
+                        items: @js($library),
+                        get matches() {
+                            const q = this.query.trim().toLowerCase();
+                            return this.items.filter(i => (! this.equipment || i.equipment === this.equipment) && (! q || i.name.toLowerCase().includes(q)));
+                        },
+                        get exact() {
+                            const q = this.query.trim().toLowerCase();
+                            return this.items.some(i => i.name.toLowerCase() === q);
+                        },
+                        add(name, kind) {
+                            $wire.addExercise(name, kind);
+                            this.query = '';
+                            this.$refs.search.focus();
+                        },
+                    }"
+                    class="mt-3 rounded-lg border border-dashed border-zinc-300 p-3 dark:border-zinc-600"
+                >
+                    <flux:input
+                        size="sm" icon="magnifying-glass" x-ref="search" x-model="query"
+                        x-on:keydown.enter.prevent="matches.length ? add(matches[0].name, matches[0].kind) : (query.trim() && add(query, 'strength'))"
+                        :placeholder="__('Search exercises or equipment, e.g. row, treadmill')" :aria-label="__('Search exercises')"
+                    />
+
+                    @php
+                        $groups = (collect($library)->contains('equipment', 'yours') ? ['yours' => __('Yours')] : [])
+                            + array_map(fn ($label) => __($label), ExerciseCatalogue::EQUIPMENT);
+                    @endphp
+                    <div class="mt-2 flex flex-wrap gap-1" role="group" aria-label="{{ __('Filter by equipment') }}">
+                        <button type="button" x-on:click="equipment = ''" :aria-pressed="equipment === ''"
+                                :class="equipment === '' ? 'bg-zinc-800 text-white dark:bg-white dark:text-zinc-900' : 'bg-zinc-100 dark:bg-zinc-800'"
+                                class="rounded-full px-2.5 py-1 text-xs">{{ __('All') }}</button>
+                        @foreach ($groups as $key => $label)
+                            <button type="button" x-on:click="equipment = equipment === @js($key) ? '' : @js($key)" :aria-pressed="equipment === @js($key)"
+                                    :class="equipment === @js($key) ? 'bg-zinc-800 text-white dark:bg-white dark:text-zinc-900' : 'bg-zinc-100 dark:bg-zinc-800'"
+                                    class="rounded-full px-2.5 py-1 text-xs">{{ $label }}</button>
+                        @endforeach
                     </div>
-                    @foreach ($rows as $i => $row)
-                        <div wire:key="row-{{ $i }}" class="grid grid-cols-[1fr_4rem_4rem_5rem_2.5rem] gap-2 sm:grid-cols-[1fr_5rem_5rem_6rem_2.5rem]">
-                            <flux:input wire:model="rows.{{ $i }}.exercise" list="exercise-names" :placeholder="__('Bench press')" :aria-label="__('Exercise')" />
-                            <flux:input type="number" min="1" wire:model="rows.{{ $i }}.sets" :aria-label="__('Sets')" />
-                            <flux:input type="number" min="1" wire:model="rows.{{ $i }}.reps" :aria-label="__('Reps')" />
-                            <flux:input type="number" min="0" step="0.25" wire:model="rows.{{ $i }}.weight_kg" :aria-label="__('Weight in kg')" />
-                            <flux:button type="button" variant="ghost" icon="x-mark" wire:click="removeRow({{ $i }})" :aria-label="__('Remove row')" />
-                        </div>
-                        @error("rows.$i.*") <flux:text size="sm" class="text-red-600">{{ $message }}</flux:text> @enderror
-                    @endforeach
+
+                    <ul class="mt-3 grid max-h-64 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
+                        <template x-for="item in matches" :key="item.equipment + item.name">
+                            <li>
+                                <button type="button" x-on:click="add(item.name, item.kind)"
+                                        class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                                    <span x-text="item.name"></span>
+                                    <span class="flex items-center gap-1 text-xs text-zinc-500">
+                                        <span x-show="item.kind === 'cardio'" class="text-sky-600 dark:text-sky-400">{{ __('cardio') }}</span>
+                                        <flux:icon.plus variant="micro" />
+                                    </span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+
+                    {{-- Not in the library: add it as a new exercise of either kind. --}}
+                    <div x-show="query.trim() && ! exact" x-cloak class="mt-2 flex flex-wrap items-center gap-2 border-t border-zinc-200 pt-2 text-sm dark:border-zinc-700">
+                        <span class="text-zinc-500">{{ __('Add') }} “<span x-text="query.trim()"></span>” {{ __('as') }}</span>
+                        <flux:button type="button" size="xs" x-on:click="add(query, 'strength')">{{ __('Weights') }}</flux:button>
+                        <flux:button type="button" size="xs" x-on:click="add(query, 'cardio')">{{ __('Cardio') }}</flux:button>
+                    </div>
+                    <p x-show="! matches.length && ! query.trim()" class="mt-2 text-sm text-zinc-500">{{ __('Nothing here yet.') }}</p>
                 </div>
-                <flux:button type="button" size="sm" variant="ghost" icon="plus" wire:click="addRow" class="mt-2">{{ __('Add exercise') }}</flux:button>
-                <flux:text size="sm" class="mt-1">{{ __('Leave Kg at 0 for bodyweight moves.') }}</flux:text>
             </div>
 
             <flux:textarea wire:model="notes" :label="__('Notes')" rows="2" />
@@ -224,7 +357,7 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
                         </flux:text>
                         @if ($workout->sets->isNotEmpty())
                             <flux:text size="sm" class="mt-1">
-                                {{ $workout->sets->map(fn ($s) => $s->exercise.' '.$s->sets.'×'.$s->reps.($s->weight_kg > 0 ? ' @ '.rtrim(rtrim(number_format($s->weight_kg, 2), '0'), '.').'kg' : ''))->implode(' · ') }}
+                                {{ $workout->sets->map->summary()->implode(' · ') }}
                             </flux:text>
                         @endif
                     </div>

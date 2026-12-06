@@ -79,20 +79,30 @@
                                     @if ($workout->sets->isNotEmpty())
                                         <table class="mt-3 w-full text-xs">
                                             <thead class="sr-only">
-                                                <tr><th>{{ __('Exercise') }}</th><th>{{ __('Sets x reps') }}</th><th>{{ __('Weight') }}</th></tr>
+                                                <tr><th>{{ __('Exercise') }}</th><th>{{ __('Sets x reps or time') }}</th><th>{{ __('Weight or distance') }}</th></tr>
                                             </thead>
                                             <tbody class="divide-y divide-dashed divide-ink/10">
                                                 @foreach ($workout->sets as $set)
                                                     <tr>
                                                         <td class="py-1.5 pr-2 text-ink/80">{{ $set->exercise }}</td>
-                                                        <td class="py-1.5 pr-2 text-right text-ink/60">{{ $set->sets }} &times; {{ $set->reps }}</td>
-                                                        <td class="w-20 py-1.5 text-right text-ink">{{ $set->weight_kg > 0 ? rtrim(rtrim(number_format($set->weight_kg, 2), '0'), '.').' kg' : __('BW') }}</td>
+                                                        @if ($set->isCardio())
+                                                            <td class="py-1.5 pr-2 text-right text-ink/60">{{ $set->duration_minutes ? $set->duration_minutes.' '.__('min') : '' }}</td>
+                                                            <td class="w-20 py-1.5 text-right text-ink">{{ $set->distance_km ? \App\Models\WorkoutSet::trimNumber($set->distance_km).' km' : __('Cardio') }}</td>
+                                                        @else
+                                                            <td class="py-1.5 pr-2 text-right text-ink/60">{{ $set->sets }} &times; {{ $set->reps }}</td>
+                                                            <td class="w-20 py-1.5 text-right text-ink">{{ $set->weight_kg > 0 ? \App\Models\WorkoutSet::trimNumber($set->weight_kg).' kg' : __('BW') }}</td>
+                                                        @endif
                                                     </tr>
                                                 @endforeach
                                             </tbody>
                                         </table>
-                                        @if ($workout->volumeKg() > 0)
-                                            <p class="mt-2 text-right text-[10px] uppercase tracking-wider text-ink/40">{{ __('Volume') }} {{ number_format($workout->volumeKg()) }} kg</p>
+                                        @if ($workout->volumeKg() > 0 || $workout->cardioSummary())
+                                            <p class="mt-2 text-right text-[10px] uppercase tracking-wider text-ink/40">
+                                                {{ collect([
+                                                    $workout->volumeKg() > 0 ? __('Volume').' '.number_format($workout->volumeKg()).' kg' : null,
+                                                    $workout->cardioSummary() ? __('Cardio').' '.$workout->cardioSummary() : null,
+                                                ])->filter()->implode(' · ') }}
+                                            </p>
                                         @endif
                                     @endif
 

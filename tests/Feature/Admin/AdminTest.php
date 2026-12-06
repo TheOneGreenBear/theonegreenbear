@@ -242,6 +242,60 @@ test('the owner can log a workout with sets', function () {
         ->and($workout->volumeKg())->toBe(2500.0);
 });
 
+test('the owner can pick exercises from the library, including cardio with no reps', function () {
+    Volt::actingAs(siteOwner())->test('admin.gym')
+        ->call('create')
+        ->set('title', 'Push and run')
+        ->call('addExercise', 'Bench press', 'strength')
+        ->set('rows.0.weight_kg', 60)
+        ->call('addExercise', 'Treadmill', 'cardio')
+        ->set('rows.1.distance_km', 3.5)
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $sets = Workout::with('sets')->sole()->sets;
+    expect($sets->pluck('kind')->all())->toBe(['strength', 'cardio'])
+        ->and($sets[0]->summary())->toBe('Bench press 3×8 @ 60kg')
+        ->and($sets[1]->sets)->toBeNull()
+        ->and($sets[1]->reps)->toBeNull()
+        ->and($sets[1]->summary())->toBe('Treadmill 20 min · 3.5 km');
+});
+
+test('a cardio entry needs its minutes or its distance', function () {
+    Volt::actingAs(siteOwner())->test('admin.gym')
+        ->call('create')
+        ->set('title', 'Cardio')
+        ->call('addExercise', 'Rowing machine', 'cardio')
+        ->set('rows.0.duration_minutes', null)
+        ->call('save')
+        ->assertHasErrors('rows.0.duration_minutes');
+
+    expect(Workout::count())->toBe(0);
+});
+
+test('an added exercise starts from the numbers it was last logged with', function () {
+    $old = Workout::create(['performed_on' => '2026-01-05', 'title' => 'Old', 'focus' => 'push']);
+    $old->sets()->create(['exercise' => 'Bench press', 'sets' => 5, 'reps' => 5, 'weight_kg' => 72.5]);
+
+    Volt::actingAs(siteOwner())->test('admin.gym')
+        ->call('create')
+        ->call('addExercise', 'bench press', 'strength')
+        ->assertSet('rows.0.sets', 5)
+        ->assertSet('rows.0.weight_kg', 72.5)
+        ->assertSet('rows.0.exercise', 'bench press');
+});
+
+test('the picker offers the library plus exercises logged before', function () {
+    $old = Workout::create(['performed_on' => '2026-01-05', 'title' => 'Old', 'focus' => 'other']);
+    $old->sets()->create(['exercise' => 'Sled push', 'sets' => 4, 'reps' => 1, 'weight_kg' => 100]);
+
+    Volt::actingAs(siteOwner())->test('admin.gym')
+        ->call('create')
+        ->assertSee('Sled push')
+        ->assertSee('Rowing machine')
+        ->assertSee('Yours');
+});
+
 test('the owner can add and reorder uses items', function () {
     $component = Volt::actingAs(siteOwner())->test('admin.uses')
         ->set('category', 'Desk')->set('name', 'First')->call('save')

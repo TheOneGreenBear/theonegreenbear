@@ -38,6 +38,17 @@ class Workout extends Model
     /** Total weight moved: sets x reps x kg over every exercise. */
     public function volumeKg(): float
     {
-        return (float) $this->sets->sum(fn (WorkoutSet $set) => $set->sets * $set->reps * $set->weight_kg);
+        return (float) $this->sets->reject->isCardio()->sum(fn (WorkoutSet $set) => $set->sets * $set->reps * $set->weight_kg);
+    }
+
+    /** Cardio time and distance over every cardio entry, e.g. "35 min · 6.2 km"; empty when there's none. */
+    public function cardioSummary(): string
+    {
+        $cardio = $this->sets->filter->isCardio();
+
+        return collect([
+            ($minutes = $cardio->sum('duration_minutes')) ? $minutes.' min' : null,
+            ($km = $cardio->sum('distance_km')) ? WorkoutSet::trimNumber($km).' km' : null,
+        ])->filter()->implode(' · ');
     }
 }
