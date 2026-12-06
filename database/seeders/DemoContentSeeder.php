@@ -108,6 +108,17 @@ class DemoContentSeeder extends Seeder
                     'position' => $position,
                 ]);
             }
+
+            // A cardio finisher every other session.
+            if ($i % 2 === 0) {
+                $workout->sets()->create([
+                    'exercise' => $i % 4 === 0 ? 'Rowing machine' : 'Treadmill',
+                    'kind' => 'cardio',
+                    'duration_minutes' => 10 + ($i % 3) * 5,
+                    'distance_km' => $i % 4 === 0 ? 2 + ($i % 3) * 0.5 : null,
+                    'position' => count($sets),
+                ]);
+            }
         }
     }
 }

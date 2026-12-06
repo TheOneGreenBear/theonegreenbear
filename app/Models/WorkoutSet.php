@@ -7,19 +7,63 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
-/** One exercise in a workout, e.g. Bench press 3 x 8 @ 60 kg. */
+/**
+ * One exercise in a workout: a strength entry (Bench press 3 x 8 @ 60 kg) or a cardio entry
+ * (Rowing machine 20 min, 5 km), which has time and distance instead of sets, reps and weight.
+ */
 class WorkoutSet extends Model
 {
-    protected $fillable = ['exercise', 'sets', 'reps', 'weight_kg', 'position'];
+    public const KINDS = ['strength' => 'Weights', 'cardio' => 'Cardio'];
+
+    protected $fillable = ['exercise', 'kind', 'sets', 'reps', 'weight_kg', 'duration_minutes', 'distance_km', 'position'];
+
+    protected $attributes = ['kind' => 'strength'];
 
     protected function casts(): array
     {
-        return ['sets' => 'integer', 'reps' => 'integer', 'weight_kg' => 'float', 'position' => 'integer'];
+        return [
+            'sets' => 'integer',
+            'reps' => 'integer',
+            'weight_kg' => 'float',
+            'duration_minutes' => 'integer',
+            'distance_km' => 'float',
+            'position' => 'integer',
+        ];
     }
 
     public function workout(): BelongsTo
     {
         return $this->belongsTo(Workout::class);
+    }
+
+    public function isCardio(): bool
+    {
+        return $this->kind === 'cardio';
+    }
+
+    /** A number without trailing zeros: 62.50 -> "62.5", 60.00 -> "60". */
+    public static function trimNumber(float $number): string
+    {
+        return rtrim(rtrim(number_format($number, 2), '0'), '.');
+    }
+
+    /** One-line description, e.g. "Bench press 3×8 @ 60kg" or "Rowing machine 20 min · 5 km". */
+    public function summary(): string
+    {
+        if ($this->isCardio()) {
+            return trim($this->exercise.' '.$this->cardioDetail());
+        }
+
+        return $this->exercise.' '.$this->sets.'×'.$this->reps.($this->weight_kg > 0 ? ' @ '.self::trimNumber($this->weight_kg).'kg' : '');
+    }
+
+    /** "20 min · 5 km", either part left out when not recorded. */
+    public function cardioDetail(): string
+    {
+        return collect([
+            $this->duration_minutes ? $this->duration_minutes.' min' : null,
+            $this->distance_km ? self::trimNumber($this->distance_km).' km' : null,
+        ])->filter()->implode(' · ');
     }
 
     /** Estimated one-rep max (Epley), used to compare sets with different rep counts. */
@@ -39,6 +83,7 @@ class WorkoutSet extends Model
     {
         return static::query()
             ->join('workouts', 'workouts.id', '=', 'workout_sets.workout_id')
+            ->where('workout_sets.kind', 'strength')
             ->where('workout_sets.weight_kg', '>', 0)
             ->orderBy('workouts.performed_on')
             ->orderBy('workout_sets.id')
@@ -69,7 +114,7 @@ class WorkoutSet extends Model
      */
     public static function personalBests(): Collection
     {
-        return static::with('workout')->where('weight_kg', '>', 0)->get()
+        return static::with('workout')->where('kind', 'strength')->where('weight_kg', '>', 0)->get()
             ->groupBy(fn (WorkoutSet $set) => mb_strtolower(trim($set->exercise)))
             ->map(fn (Collection $sets) => $sets->sortBy([['weight_kg', 'desc'], ['reps', 'desc']])->first())
             ->sortByDesc('weight_kg')
