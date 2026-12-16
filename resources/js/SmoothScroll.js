@@ -13,6 +13,15 @@ import Lenis from 'lenis';
 import Snap from 'lenis/snap';
 import 'lenis/dist/lenis.css';
 
+// Feel. LERP is how much of the remaining distance each frame covers: higher stops sooner (0.15
+// settles in about half a second; 1 would be no smoothing). The snap eases onto a scene edge when
+// the scroll stops within SNAP_DISTANCE of one, after SNAP_DELAY ms, taking SNAP_DURATION seconds.
+const LERP = 0.15;
+const SNAP_DISTANCE = '15%';
+const SNAP_DELAY = 150;
+const SNAP_DURATION = 0.5;
+const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+
 const instances = new Map();
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +59,13 @@ function initScenes(wrapper, lenis) {
 
     // Snap points: where each scene starts and, for scenes taller than the window, where it ends.
     const snap = matchMedia('(pointer: fine)').matches
-        ? new Snap(lenis, { type: 'proximity', distanceThreshold: '25%', debounce: 250, duration: 0.9 })
+        ? new Snap(lenis, {
+            type: 'proximity',
+            distanceThreshold: SNAP_DISTANCE,
+            debounce: SNAP_DELAY,
+            duration: SNAP_DURATION,
+            easing: easeOutCubic,
+        })
         : null;
     let removeSnaps = [];
 
@@ -105,7 +120,7 @@ function init() {
             wrapper,
             content: wrapper.firstElementChild,
             autoRaf: true,
-            lerp: 0.09,
+            lerp: LERP,
             anchors: true,
             // Let inner scroll areas (the mobile menu, text areas) scroll on their own.
             allowNestedScroll: true,
