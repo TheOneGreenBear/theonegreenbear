@@ -1,98 +1,120 @@
-// Home page: one wheel step moves to the next or previous section.
-// Where the browser supports View Transitions, the move is a cinematic dissolve: the current scene
-// blurs, pushes in and fades out while the next one comes up out of a blur (styles under
-// "Scene transitions" in app.css). Elsewhere, or with reduced motion, it's a quick smooth scroll.
-document.addEventListener('DOMContentLoaded', () => {
-    const container = document.getElementById('scroll-container');
-    if (!container) return;
+// Smooth scrolling with Lenis (https://lenis.dev) for the framed scroll windows ([data-smooth-scroll]).
+//
+// The home page's sections ([data-scene]) also stack like scenes in a film edit: each one sticks
+// when it reaches the top of the window and the next slides up over it, while the covered scene
+// shrinks back, blurs and drains to grey, then fades into the dark. Headings marked [data-reveal]
+// rise in as their scene arrives, and on mouse and trackpad the scroll eases onto a scene boundary
+// when it stops close to one. Styles are under "Scenes" in app.css.
+//
+// Lenis leaves touch scrolling native, and with reduced motion it stops smoothing and the scenes
+// stay a plain page.
 
-    let isScrolling = false;
+import Lenis from 'lenis';
+import Snap from 'lenis/snap';
+import 'lenis/dist/lenis.css';
 
-    // Snap points are the container's direct children marked with data-snap (not styling classes,
-    // which change with the design).
-    const sections = Array.from(container.querySelectorAll(':scope > [data-snap]'));
+const instances = new Map();
 
-    const canDissolve = () => typeof document.startViewTransition === 'function'
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (n) => Math.min(1, Math.max(0, n));
 
-    function getCurrentSectionIndex() {
-        let index = 0;
-        for (let i = 0; i < sections.length; i += 1) {
-            if (container.scrollTop >= sections[i].offsetTop - 1) {
-                index = i;
+/** The Lenis instance driving a scroll window, if it has one (so others can scroll it smoothly too). */
+export const lenisFor = (wrapper) => instances.get(wrapper);
+
+function initScenes(wrapper, lenis) {
+    const scenes = [...wrapper.querySelectorAll('[data-scene]')];
+
+    if (scenes.length === 0 || prefersReducedMotion()) return;
+
+    wrapper.classList.add('scenes-on');
+
+    const update = () => {
+        const height = wrapper.clientHeight;
+        const top = wrapper.getBoundingClientRect().top;
+
+        scenes.forEach((scene, i) => {
+            const next = scenes[i + 1];
+
+            // How far the next scene has slid over this one (0 → 1), and how far this one has
+            // arrived (reaching 1 when it's 70% of the way up the window).
+            const cover = next ? clamp(1 - (next.getBoundingClientRect().top - top) / height) : 0;
+            const enter = i === 0 ? 1 : clamp((height - (scene.getBoundingClientRect().top - top)) / (height * 0.7));
+
+            scene.style.setProperty('--cover', cover.toFixed(3));
+            scene.style.setProperty('--enter', enter.toFixed(3));
+            scene.classList.toggle('is-covered', cover > 0.001);
+            // Fully covered scenes stay stuck underneath; stop painting them.
+            scene.classList.toggle('is-hidden', cover > 0.995);
+        });
+    };
+
+    // Snap points: where each scene starts and, for scenes taller than the window, where it ends.
+    const snap = matchMedia('(pointer: fine)').matches
+        ? new Snap(lenis, { type: 'proximity', distanceThreshold: '25%', debounce: 250, duration: 0.9 })
+        : null;
+    let removeSnaps = [];
+
+    const layout = () => {
+        const height = wrapper.clientHeight;
+        // The scenes run back to back from the top of the window's content. (Their offsetTop can't be
+        // used: a stuck scene reports where it's stuck, not where it sits in the page.)
+        let start = 0;
+
+        removeSnaps.forEach((remove) => remove());
+        removeSnaps = [];
+
+        scenes.forEach((scene) => {
+            const sceneHeight = scene.offsetHeight;
+
+            // A scene taller than the window sticks only once its bottom edge is in view, so all
+            // of it can be read before the next one slides over.
+            scene.style.setProperty('--scene-top', `${Math.min(0, height - sceneHeight)}px`);
+
+            if (snap) {
+                removeSnaps.push(snap.add(start));
+                if (sceneHeight > height + 1) removeSnaps.push(snap.add(start + sceneHeight - height));
             }
-        }
-        return index;
-    }
 
-    function smoothScrollToSection(targetSection) {
-        const section = sections[targetSection];
-        if (!section) return;
-
-        const targetScroll = section.offsetTop;
-        const startScroll = container.scrollTop;
-        const distance = targetScroll - startScroll;
-        const duration = 250;
-        let startTime = null;
-
-        function animate(currentTime) {
-            if (!startTime) startTime = currentTime;
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-
-            const easeProgress = progress < 0.5
-                ? 2 * progress * progress
-                : -1 + (4 - 2 * progress) * progress;
-
-            container.scrollTop = startScroll + distance * easeProgress;
-
-            if (progress < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                isScrolling = false;
-            }
-        }
-
-        requestAnimationFrame(animate);
-    }
-
-    function dissolveToSection(targetSection) {
-        const section = sections[targetSection];
-        const root = document.documentElement;
-
-        root.classList.add('scene-transition');
-
-        // The browser snapshots the current view, we jump instantly underneath it, then the CSS
-        // dissolves the old snapshot into the new one.
-        const transition = document.startViewTransition(() => {
-            container.scrollTo({ top: section.offsetTop, behavior: 'instant' });
+            start += sceneHeight;
         });
 
-        transition.finished.finally(() => {
-            root.classList.remove('scene-transition');
-            // A short pause so the tail of a trackpad swipe doesn't trigger another scene change.
-            setTimeout(() => { isScrolling = false; }, 150);
+        update();
+    };
+
+    const resizeObserver = new ResizeObserver(layout);
+    resizeObserver.observe(wrapper);
+    scenes.forEach((scene) => resizeObserver.observe(scene));
+
+    wrapper.addEventListener('scroll', update, { passive: true });
+    layout();
+}
+
+function init() {
+    // Livewire page navigation swaps the page out: drop instances whose window has gone.
+    instances.forEach((lenis, wrapper) => {
+        if (!wrapper.isConnected) {
+            lenis.destroy();
+            instances.delete(wrapper);
+        }
+    });
+
+    document.querySelectorAll('[data-smooth-scroll]').forEach((wrapper) => {
+        if (instances.has(wrapper)) return;
+
+        const lenis = new Lenis({
+            wrapper,
+            content: wrapper.firstElementChild,
+            autoRaf: true,
+            lerp: 0.09,
+            anchors: true,
+            // Let inner scroll areas (the mobile menu, text areas) scroll on their own.
+            allowNestedScroll: true,
         });
-    }
 
-    container.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        if (isScrolling) return;
+        instances.set(wrapper, lenis);
+        initScenes(wrapper, lenis);
+    });
+}
 
-        const baseIndex = getCurrentSectionIndex();
-        let nextIndex = baseIndex + (e.deltaY > 0 ? 1 : -1);
-        nextIndex = Math.max(0, Math.min(nextIndex, sections.length - 1));
-
-        if (nextIndex === baseIndex && Math.abs(container.scrollTop - sections[baseIndex].offsetTop) < 2) {
-            return;
-        }
-
-        isScrolling = true;
-
-        if (canDissolve()) {
-            dissolveToSection(nextIndex);
-        } else {
-            smoothScrollToSection(nextIndex);
-        }
-    }, { passive: false });
-});
+document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('livewire:navigated', init);

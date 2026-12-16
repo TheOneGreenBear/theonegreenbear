@@ -20,7 +20,8 @@
             <div class="bg-fog absolute inset-0"></div>
         </div>
 
-        <div class="no-scrollbar absolute inset-3 overflow-y-auto border border-ink/15 bg-paper window-frame md:inset-10 lg:inset-16">
+        {{-- Lenis smooths this window's scrolling (resources/js/SmoothScroll.js). --}}
+        <div class="no-scrollbar absolute inset-3 overflow-y-auto border border-ink/15 bg-paper window-frame md:inset-10 lg:inset-16" data-smooth-scroll>
             <div class="relative flex min-h-full flex-col">
                 <div class="sticky top-0 z-40">
                     <x-navbar />
