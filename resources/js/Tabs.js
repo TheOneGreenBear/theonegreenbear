@@ -15,11 +15,13 @@
  * where it can rest, then released, so nothing jumps.
  */
 
+import { lenisFor } from './SmoothScroll';
+
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Swap panels without the page jumping, scrolling smoothly to a position that still exists afterwards. */
 function switchWithoutJump(root, swapPanels) {
-    const scroller = root.closest('.overflow-y-auto');
+    const scroller = root.closest('[data-smooth-scroll], .overflow-y-auto');
     if (!scroller) {
         swapPanels();
         return;
@@ -58,6 +60,13 @@ function switchWithoutJump(root, swapPanels) {
     if (prefersReducedMotion()) {
         scroller.scrollTop = target;
         release(true);
+        return;
+    }
+
+    // Glide with Lenis when it drives this window, so the two don't fight over the scroll position.
+    const lenis = lenisFor(scroller);
+    if (lenis) {
+        lenis.scrollTo(target, { force: true, onComplete: () => release(true) });
         return;
     }
 

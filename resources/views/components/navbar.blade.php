@@ -97,7 +97,7 @@
     </div>
   </div>
 
-  <div id="mobile-menu" hidden class="block max-h-[70vh] overflow-y-auto lg:hidden">
+  <div id="mobile-menu" hidden data-lenis-prevent class="block max-h-[70vh] overflow-y-auto lg:hidden">
     <div class="space-y-1 px-2 pt-2 pb-3">
       @foreach ($primary + $more as $route => [$label, $pattern])
         @php($active = request()->routeIs($pattern))

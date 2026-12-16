@@ -22,8 +22,12 @@
         <div class="bg-fog absolute inset-0"></div>
     </div>
 
-    <!-- Fog-paper window over the drifting fog -->
-    <div class="absolute inset-3 md:inset-10 lg:inset-16 border border-ink/15 bg-paper window-frame overflow-y-auto no-scrollbar scroll-smooth" id="scroll-container" style="scroll-snap-type: none;">
+    <!-- Fog-paper window over the drifting fog. Lenis smooths its scrolling and the sections below
+         stack like scenes as you scroll (resources/js/SmoothScroll.js). -->
+    <div class="absolute inset-3 md:inset-10 lg:inset-16 border border-ink/15 bg-paper window-frame overflow-y-auto no-scrollbar [container-type:size]" id="scroll-container" data-smooth-scroll>
+    {{-- Everything scrolls inside this one box, so Lenis can watch its size. Sections are at least
+         one window tall (100cqh: the scroll window's height). --}}
+    <div>
 
     <!-- Navbar: sticks to the top of the window frame itself, so it always lines up with it.
          The zero-height wrapper means it floats over the hero instead of pushing it down. -->
@@ -34,7 +38,7 @@
     <!-- Hero: an intel-file title card. Title and intro on the left, the green bear with a blurred
          ghost of itself on the right, tied together by thin HUD lines that draw themselves in on wider
          screens. A crosshair tracks the mouse (resources/js/Hud.js) and a scan line sweeps down. -->
-    <div data-snap data-crosshair-area class="bg-hero-fog relative flex min-h-full w-full items-center justify-center overflow-hidden px-6 pt-24 pb-28 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+    <div data-scene data-crosshair-area class="bg-hero-fog relative flex min-h-[100cqh] w-full items-center justify-center overflow-hidden px-6 pt-24 pb-28 md:px-16">
 
         <x-hud-lines class="pointer-events-none absolute inset-0 hidden h-full w-full text-ink md:block" />
 
@@ -91,8 +95,8 @@
     </div>
 
     <!-- Explore: numbered bento grid -->
-    <section data-snap class="relative flex min-h-full w-full flex-col border-t border-ink/10 bg-paper px-6 pt-24 pb-16 md:px-12 lg:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
-        <header class="mb-6 md:mb-8">
+    <section data-scene class="relative flex min-h-[100cqh] w-full flex-col border-t border-ink/10 bg-paper px-6 pt-24 pb-16 md:px-12 lg:px-16">
+        <header data-reveal class="mb-6 md:mb-8">
             <h2 class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">Explore <span class="text-azuki">//</span></h2>
             <p class="mt-4 max-w-xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.3em] text-ink/60">
                 Games, anime, music and code, kept up to date automatically.
@@ -149,9 +153,9 @@
 
     {{-- Activity log: one timeline across games, anime, code, gym and the blog. --}}
     @if ($activity->isNotEmpty())
-        <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center border-t border-ink/10 bg-paper px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+        <section data-scene class="relative box-border flex min-h-[100cqh] w-full items-center justify-center border-t border-ink/10 bg-paper px-6 py-24 md:px-16">
             <div class="w-full max-w-4xl">
-                <h2 class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">Activity log <span class="text-azuki">//</span></h2>
+                <h2 data-reveal class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">Activity log <span class="text-azuki">//</span></h2>
                 <p class="mt-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60">
                     {{ __('Latest entries, pulled in automatically') }}
                     <span class="hud-blink inline-block size-1.5 bg-azuki" aria-hidden="true"></span>
@@ -193,10 +197,10 @@
     @endif
 
     <!-- About + latest from the blog -->
-    <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center border-t border-ink/10 bg-sand px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+    <section data-scene class="relative box-border flex min-h-[100cqh] w-full items-center justify-center border-t border-ink/10 bg-sand px-6 py-24 md:px-16">
         <div class="grid w-full max-w-6xl gap-12 md:grid-cols-2">
             <div>
-                <h2 class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">About me <span class="text-azuki">//</span></h2>
+                <h2 data-reveal class="font-display text-4xl uppercase leading-none text-ink md:text-6xl">About me <span class="text-azuki">//</span></h2>
                 <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60">{{ $about['tagline'] }}</p>
                 <p class="mt-8 max-w-md whitespace-pre-line font-mono text-sm leading-relaxed text-ink/80">{{ Str::limit(strip_tags($about['body']), 320) }}</p>
                 <div class="mt-8 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-[0.2em]">
@@ -227,13 +231,13 @@
     </section>
 
     <!-- Contact -->
-    <section data-snap class="relative box-border flex min-h-full w-full items-center justify-center bg-paper px-6 py-24 md:px-16" style="scroll-snap-align: start; scroll-snap-stop: normal;">
+    <section data-scene class="relative box-border flex min-h-[100cqh] w-full items-center justify-center bg-paper px-6 py-24 md:px-16">
         <div class="max-w-3xl text-center">
             <p class="flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/70">
                 <span class="bg-ink px-1.5 py-0.5 text-paper">06</span> {{ __('Open channel') }}
                 <span class="hud-blink inline-block size-1.5 bg-azuki" aria-hidden="true"></span>
             </p>
-            <h2 class="mt-6 font-display text-4xl uppercase leading-none text-ink md:text-6xl">Contact <span class="text-azuki">//</span></h2>
+            <h2 data-reveal class="mt-6 font-display text-4xl uppercase leading-none text-ink md:text-6xl">Contact <span class="text-azuki">//</span></h2>
             <p class="mx-auto mt-6 max-w-md font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-ink/60">
                 {{ __('Got a question, an idea or a recommendation? Get in touch, or leave a note in the guestbook.') }}
             </p>
@@ -255,5 +259,6 @@
         </footer>
     </section>
 
+    </div>
     </div>
 </body>

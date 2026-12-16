@@ -333,33 +333,42 @@ select:focus[data-flux-control] {
 }
 
 /*
- * Scene transitions: scrolling between home page sections dissolves like a cut in a film edit
- * (resources/js/SmoothScroll.js adds .scene-transition while it runs). The outgoing scene pushes
- * in, blurs and drains to grey; the next one rises out of a soft blur. Both stay at or above full
- * size so no edges show.
+ * Scenes: the home page's sections stack as you scroll, like cuts in a film edit
+ * (resources/js/SmoothScroll.js adds .scenes-on and keeps --cover, --enter and --scene-top up to
+ * date). Each scene sticks once it is fully in view and the next slides up over it; the covered
+ * scene shrinks back, blurs and drains to grey while a dark wash fades over it. The scene's own
+ * background stays full size, so no edges show. Headings marked [data-reveal] rise in as their
+ * scene arrives. Without JavaScript, or with reduced motion, the sections are a plain page.
  */
-html.scene-transition::view-transition-old(root) {
-    animation: scene-out 750ms cubic-bezier(0.4, 0, 0.2, 1) both;
+.scenes-on [data-scene] {
+    position: sticky;
+    top: var(--scene-top, 0px);
+    isolation: isolate;
 }
 
-html.scene-transition::view-transition-new(root) {
-    animation: scene-in 950ms cubic-bezier(0.2, 0, 0.2, 1) both;
+.scenes-on [data-scene]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: var(--color-ink);
+    opacity: calc(var(--cover, 0) * 0.7);
 }
 
-@keyframes scene-out {
-    to {
-        opacity: 0;
-        filter: blur(10px) grayscale(1);
-        transform: scale(1.05);
-    }
+/* Only while covered: filters on every child would otherwise cost paint time for nothing. */
+.scenes-on [data-scene].is-covered > * {
+    scale: calc(1 - var(--cover) * 0.07);
+    filter: blur(calc(var(--cover) * 5px)) grayscale(var(--cover));
 }
 
-@keyframes scene-in {
-    from {
-        opacity: 0;
-        filter: blur(14px);
-        transform: scale(1.03);
-    }
+.scenes-on [data-scene].is-hidden {
+    visibility: hidden;
+}
+
+.scenes-on [data-scene] [data-reveal] {
+    translate: 0 calc((1 - var(--enter, 1)) * 3rem);
+    opacity: var(--enter, 1);
 }
 
 /* Cards lift slightly on hover. */
