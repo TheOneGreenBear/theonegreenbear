@@ -3,29 +3,25 @@
 // The home page's sections ([data-scene]) also stack like scenes in a film edit: each one sticks
 // when it reaches the top of the window and the next slides up over it, while the covered scene
 // shrinks back, blurs and drains to grey, then fades into the dark. Headings marked [data-reveal]
-// rise in as their scene arrives. On mouse and trackpad, one wheel step plays the cut from the hero
-// to the next scene, and elsewhere the scroll eases onto a scene boundary when it stops close to
-// one. Styles are under "Scenes" in app.css.
+// rise in as their scene arrives. Styles are under "Scenes" in app.css.
+//
+// On mouse and trackpad, one wheel step plays a whole cut to the next (or previous) scene, so the
+// page never rests with a scene half covered. A scene taller than the window scrolls freely until
+// its bottom edge, and the next step plays the cut from there.
 //
 // Lenis leaves touch scrolling native, and with reduced motion it stops smoothing and the scenes
 // stay a plain page.
 
 import Lenis from 'lenis';
-import Snap from 'lenis/snap';
 import 'lenis/dist/lenis.css';
 
-// Feel. LERP is how much of the remaining distance each frame covers: higher stops sooner (0.15
-// settles in about half a second; 1 would be no smoothing). The snap eases onto a scene edge when
-// the scroll stops within SNAP_DISTANCE of one, after SNAP_DELAY ms, taking SNAP_DURATION seconds.
+// Feel. LERP is how much of the remaining distance each frame covers when scrolling freely: higher
+// stops sooner (0.15 settles in about half a second; 1 would be no smoothing). A cut between scenes
+// takes CUT_DURATION seconds, then wheel input is ignored until it has been quiet for CUT_QUIET ms,
+// so the tail of a trackpad swipe can't run on into the next cut.
 const LERP = 0.15;
-const SNAP_DISTANCE = '15%';
-const SNAP_DELAY = 150;
-const SNAP_DURATION = 0.5;
-// The cut from the hero to the next scene: HERO_CUT_DURATION seconds, then wheel input is ignored
-// until it has been quiet for HERO_CUT_QUIET ms, so the tail of a trackpad swipe can't carry on.
-const HERO_CUT_DURATION = 0.7;
-const HERO_CUT_QUIET = 150;
-const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+const CUT_DURATION = 0.7;
+const CUT_QUIET = 150;
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 const instances = new Map();
@@ -37,46 +33,75 @@ const clamp = (n) => Math.min(1, Math.max(0, n));
 export const lenisFor = (wrapper) => instances.get(wrapper);
 
 /**
- * The hero is a title card: one wheel step down from it plays the cut to the next scene in one go,
- * and one step up from the top of that scene plays it back, instead of a whole window of scrolling.
+ * One wheel step = one cut. `getCuts` returns the scroll ranges where a scene slides over the one
+ * before it ({ from, to }, one window tall each); between them is free scrolling inside tall scenes.
  */
-function initHeroCut(lenis, hero) {
+function initCuts(lenis, getCuts) {
     let busy = false;
     let quietUntil = 0;
 
     const done = () => {
         busy = false;
-        quietUntil = performance.now() + HERO_CUT_QUIET;
+        quietUntil = performance.now() + CUT_QUIET;
+    };
+
+    const play = (target, duration = CUT_DURATION) => {
+        busy = true;
+        lenis.scrollTo(target, { duration, easing: easeInOutCubic, lock: true, force: true, onComplete: done });
+        // In case something else takes over the scroll before it finishes.
+        setTimeout(() => busy && done(), duration * 1000 + 200);
     };
 
     // Runs before Lenis handles each wheel or touch event; returning false keeps Lenis out of it.
     lenis.options.virtualScroll = ({ deltaY, event }) => {
-        if (event.type !== 'wheel' || event.ctrlKey || event.target.closest?.('[data-lenis-prevent]')) return true;
+        if (event.type !== 'wheel' || event.ctrlKey || deltaY === 0) return true;
+        if (event.target.closest?.('[data-lenis-prevent]')) return true;
 
+        const stop = () => {
+            if (event.cancelable) event.preventDefault();
+            return false;
+        };
         const now = performance.now();
 
         if (busy || now < quietUntil) {
-            quietUntil = now + HERO_CUT_QUIET;
-            if (event.cancelable) event.preventDefault();
-            return false;
+            quietUntil = now + CUT_QUIET;
+            return stop();
         }
 
-        const end = hero.offsetHeight;
+        const cuts = getCuts();
         const at = lenis.targetScroll;
-        let target = null;
 
-        if (deltaY > 0 && at < end - 1) target = end;
-        else if (deltaY < 0 && at > 0 && at <= end + 1) target = 0;
+        if (deltaY > 0) {
+            // In a cut (or at its start): play it to the end.
+            const cut = cuts.find(({ from, to }) => at >= from - 1 && at < to - 1);
+            if (cut) {
+                play(cut.to);
+                return stop();
+            }
 
-        if (target === null) return true;
+            // Scrolling freely inside a tall scene: stop at its bottom edge rather than drift into the
+            // cut. (Reaching the edge always goes through play(), so the rest of the swipe is ignored
+            // and only a new one starts the cut; hence the 2px margin.)
+            const next = cuts.find(({ from }) => from > at);
+            if (next && at + deltaY > next.from - 2) {
+                play(next.from, 0.4);
+                return stop();
+            }
+        } else {
+            const cut = cuts.findLast(({ from, to }) => at <= to + 1 && at > from + 1);
+            if (cut) {
+                play(cut.from);
+                return stop();
+            }
 
-        if (event.cancelable) event.preventDefault();
-        busy = true;
-        lenis.scrollTo(target, { duration: HERO_CUT_DURATION, easing: easeInOutCubic, lock: true, force: true, onComplete: done });
-        // In case something else takes over the scroll before it finishes.
-        setTimeout(() => busy && done(), HERO_CUT_DURATION * 1000 + 200);
+            const previous = cuts.findLast(({ to }) => to < at);
+            if (previous && at + deltaY < previous.to + 2) {
+                play(previous.to, 0.4);
+                return stop();
+            }
+        }
 
-        return false;
+        return true;
     };
 }
 
@@ -107,17 +132,7 @@ function initScenes(wrapper, lenis) {
         });
     };
 
-    // Snap points: where each scene starts and, for scenes taller than the window, where it ends.
-    const snap = matchMedia('(pointer: fine)').matches
-        ? new Snap(lenis, {
-            type: 'proximity',
-            distanceThreshold: SNAP_DISTANCE,
-            debounce: SNAP_DELAY,
-            duration: SNAP_DURATION,
-            easing: easeOutCubic,
-        })
-        : null;
-    let removeSnaps = [];
+    let cuts = [];
 
     const layout = () => {
         const height = wrapper.clientHeight;
@@ -125,22 +140,20 @@ function initScenes(wrapper, lenis) {
         // used: a stuck scene reports where it's stuck, not where it sits in the page.)
         let start = 0;
 
-        removeSnaps.forEach((remove) => remove());
-        removeSnaps = [];
+        cuts = [];
 
-        scenes.forEach((scene) => {
+        scenes.forEach((scene, i) => {
             const sceneHeight = scene.offsetHeight;
+            const end = start + sceneHeight;
 
             // A scene taller than the window sticks only once its bottom edge is in view, so all
             // of it can be read before the next one slides over.
             scene.style.setProperty('--scene-top', `${Math.min(0, height - sceneHeight)}px`);
 
-            if (snap) {
-                removeSnaps.push(snap.add(start));
-                if (sceneHeight > height + 1) removeSnaps.push(snap.add(start + sceneHeight - height));
-            }
+            // The next scene slides over this one during the last window of scrolling before it.
+            if (scenes[i + 1]) cuts.push({ from: Math.round(Math.max(start, end - height)), to: Math.round(end) });
 
-            start += sceneHeight;
+            start = end;
         });
 
         update();
@@ -153,7 +166,7 @@ function initScenes(wrapper, lenis) {
     wrapper.addEventListener('scroll', update, { passive: true });
     layout();
 
-    if (scenes.length > 1) initHeroCut(lenis, scenes[0]);
+    initCuts(lenis, () => cuts);
 }
 
 function init() {
