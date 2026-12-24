@@ -29,7 +29,7 @@
                     <div class="flex flex-col gap-8">
                 @foreach ($column as [$number, $category, $items])
                     <section aria-labelledby="uses-{{ Str::slug($category) }}">
-                        <h2 id="uses-{{ Str::slug($category) }}" class="mb-2 flex items-center gap-3 font-mono text-sm uppercase tracking-wider text-ink">
+                        <h2 id="uses-{{ Str::slug($category) }}" class="jump-target mb-2 flex items-center gap-3 font-mono text-sm uppercase tracking-wider text-ink">
                             <span class="bg-ink px-1.5 py-0.5 text-[10px] text-paper">{{ str_pad($number, 2, '0', STR_PAD_LEFT) }}</span>
                             {{ $category }}
                             <span class="ms-auto text-[10px] text-ink/40">{{ trans_choice(':count item|:count items', $items->count()) }}</span>

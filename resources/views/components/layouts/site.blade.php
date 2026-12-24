@@ -47,6 +47,8 @@
             </div>
         </div>
 
+        <x-quick-search />
+
         @fluxScripts
     </body>
 </html>

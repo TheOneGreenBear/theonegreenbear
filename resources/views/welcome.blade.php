@@ -257,4 +257,6 @@
 
     </div>
     </div>
+
+    <x-quick-search />
 </body>

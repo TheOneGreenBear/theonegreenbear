@@ -74,6 +74,11 @@
         </div>
       </div>
       <div class="absolute inset-y-0 right-0 flex items-center gap-1 pr-2 lg:static lg:inset-auto lg:ml-6 lg:pr-0">
+          <!-- Opens quick search (components/quick-search) -->
+          <button type="button" data-search-open title="{{ __('Search (Ctrl+K)') }}" class="flex size-10 cursor-pointer items-center justify-center text-ink/60 transition hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-azuki">
+            <span class="sr-only">{{ __('Search') }}</span>
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          </button>
           @auth
             @if (auth()->user()->isOwner())
               <a href="{{ route('admin.overview') }}" class="hidden px-3 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-azuki transition hover:text-azuki-dark sm:inline-block">{{ __('Admin') }}</a>

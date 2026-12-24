@@ -14,6 +14,7 @@ use App\Http\Controllers\GymController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\SearchIndexController;
 use App\Http\Controllers\SecurityTxtController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
@@ -39,6 +40,7 @@ Route::middleware('page-cache')->group(function () {
 
     Route::get('feed', FeedController::class)->name('feed');
     Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+    Route::get('search.json', SearchIndexController::class)->name('search');
 });
 
 // Lists split into numbered pages (?page=2), each stored on its own.

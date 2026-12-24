@@ -399,6 +399,16 @@ select:focus[data-flux-control] {
     box-shadow: 0 14px 28px -14px rgb(20 20 20 / 0.45);
 }
 
+/* The card a quick search result led to: marked, and clear of the navbar. */
+.jump-target {
+    scroll-margin-top: 6rem;
+}
+
+.jump-target:target {
+    outline: 2px solid var(--color-azuki);
+    outline-offset: 4px;
+}
+
 /* Tab panels: cards rise in one after another (--i is set per card). "backwards" only applies the
    start state during the delay, so the hover lift still works once the animation has finished. */
 @keyframes rise-in {
@@ -826,4 +836,98 @@ a:focus-visible .dither::after {
 
 .file-input::placeholder {
     color: rgb(20 20 20 / 0.4);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Tricks: the surprises hidden in quick search (JS in Tricks.js)
+ * ------------------------------------------------------------------------------------------- */
+
+.bear-peek {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: 90;
+    width: min(380px, 70vw);
+    pointer-events: none;
+    animation: bear-peek 3.2s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes bear-peek {
+    0%,
+    100% {
+        transform: translate(-50%, 105%);
+    }
+    22%,
+    40% {
+        transform: translate(-50%, 45%);
+    }
+    /* A growl. */
+    44%,
+    52%,
+    60% {
+        transform: translate(-51.5%, 38%) rotate(-1.5deg);
+    }
+    48%,
+    56% {
+        transform: translate(-48.5%, 38%) rotate(1.5deg);
+    }
+    64%,
+    80% {
+        transform: translate(-50%, 45%);
+    }
+}
+
+.is-glitching {
+    animation: window-glitch 900ms steps(1, end);
+}
+
+@keyframes window-glitch {
+    0%,
+    100% {
+        transform: none;
+        filter: none;
+    }
+    12% {
+        transform: translateX(-10px) skewX(-2deg);
+        filter: contrast(1.6) hue-rotate(40deg);
+    }
+    26% {
+        transform: translateX(8px);
+        filter: invert(1);
+    }
+    34% {
+        transform: translateY(-6px) skewX(3deg);
+        filter: grayscale(1) contrast(2);
+    }
+    52% {
+        transform: translateX(-4px);
+        filter: none;
+    }
+    70% {
+        transform: translateX(12px) skewX(-1deg);
+        filter: hue-rotate(-60deg);
+    }
+}
+
+/* Reduced motion: the bear just fades in and out, and the window stays still. */
+@media (prefers-reduced-motion: reduce) {
+    .bear-peek {
+        transform: translate(-50%, 40%);
+        animation-name: bear-fade;
+    }
+
+    @keyframes bear-fade {
+        0%,
+        100% {
+            opacity: 0;
+        }
+        25%,
+        75% {
+            opacity: 1;
+        }
+    }
+
+    .is-glitching {
+        animation: none;
+    }
 }

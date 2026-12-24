@@ -18,13 +18,15 @@
                 <p class="mt-2 text-xs text-ink/50">{{ __('Games will appear here after the next sync.') }}</p>
             </div>
         @else
+            {{-- Quick search links to a game's card (#game-…). A game can be in several lists, so only its
+                 first card gets the id. --}}
             @if ($pinned->isNotEmpty())
                 <!-- Pinned: the owner's picks, with their notes -->
                 <section class="mb-10">
                     <h2 class="mb-4 font-mono text-sm uppercase tracking-wider text-ink">{{ __('All-time favourites') }}</h2>
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($pinned as $game)
-                            <div class="group/card relative flex">
+                            <div @once("game-{$game->id}") id="game-{{ $game->id }}" @endonce class="jump-target group/card relative flex">
                             @auth
                                 <x-favourite-toggle :item="$game" :saved="$savedIds->contains($game->id)" />
                             @endauth
@@ -55,7 +57,7 @@
                 @else
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($recent as $game)
-                            <div class="group/card relative flex">
+                            <div @once("game-{$game->id}") id="game-{{ $game->id }}" @endonce class="jump-target group/card relative flex">
                             @auth
                                 <x-favourite-toggle :item="$game" :saved="$savedIds->contains($game->id)" />
                             @endauth
@@ -82,7 +84,7 @@
 
                 <ol class="space-y-2">
                     @foreach ($mostPlayed as $game)
-                        <li>
+                        <li @once("game-{$game->id}") id="game-{{ $game->id }}" @endonce class="jump-target">
                             <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-md p-2 font-mono transition hover:bg-ink/5">
                                 <span class="w-6 shrink-0 text-right text-xs text-ink/40">{{ $loop->iteration }}</span>
                                 <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="hidden h-9 w-[77px] shrink-0 rounded-sm object-cover sm:block" data-hide-broken>

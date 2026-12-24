@@ -1,6 +1,8 @@
 @props(['repo', 'large' => false, 'index' => 0])
 
-<article style="--i: {{ min($index, 15) }}" class="card-lift group flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand">
+{{-- Quick search links to a card by its id. The Projects page repeats the cards in its language tabs, so
+     only the first one (in "All") gets it. --}}
+<article @once("project-{$repo->id}") id="project-{{ $repo->id }}" @endonce style="--i: {{ min($index, 15) }}" class="jump-target card-lift group flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand">
     {{-- Dark banner tinted with the project's language colour, in place of an image. --}}
     <a href="{{ $repo->html_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"
        class="relative flex {{ $large ? 'aspect-[3/1]' : 'aspect-[5/2]' }} items-center justify-center overflow-hidden border-b border-ink/10"

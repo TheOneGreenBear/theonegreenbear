@@ -45,7 +45,7 @@
                         @else
                             <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                                 @foreach ($entries as $entry)
-                                    <div class="group/card relative flex">
+                                    <div id="anime-{{ $entry->id }}" class="jump-target group/card relative flex">
                                     @auth
                                         <x-favourite-toggle :item="$entry" :saved="$savedIds->contains($entry->id)" />
                                     @endauth
