@@ -272,7 +272,7 @@
     "engine-cover": {
         "system": "engine",
         "name": "Engine cover",
-        "where": "The plastic cover you see when you open the bonnet.",
+        "where": "The black plastic cover with the Jaguar name along its passenger side.",
         "does": "Cuts noise. It pulls off to reach the top of the engine.",
         "signs": "Missing mounts make it rattle."
     },
@@ -411,7 +411,7 @@
     "oil-filler": {
         "system": "engine",
         "name": "Oil filler cap",
-        "where": "Top of the engine.",
+        "where": "In the engine cover, at the back corner on the passenger side.",
         "does": "Where new oil goes in.",
         "signs": "A little cream under the cap in winter can be harmless. Lots of it, with coolant loss, isn't.",
         "specs": [
@@ -458,21 +458,21 @@
     "air-filter": {
         "system": "air",
         "name": "Air filter box",
-        "where": "Front of the engine bay.",
+        "where": "Front corner of the engine bay on the passenger side.",
         "does": "Cleans the air going into the engine.",
         "signs": "A blocked filter costs power and makes black smoke."
     },
     "maf-sensor": {
         "system": "air",
         "name": "Air flow sensor",
-        "where": "In the pipe just after the air filter.",
+        "where": "In the neck of the air filter box, where the big intake pipe starts.",
         "does": "Measures the air going into the engine.",
         "signs": "Low power and poor economy. Oily or dirty sensors read low."
     },
     "turbo": {
         "system": "air",
         "name": "Turbocharger",
-        "where": "On the exhaust side of the engine.",
+        "where": "Driver's side of the engine, low down below the cam cover.",
         "does": "Uses exhaust gas to push more air into the engine.",
         "signs": "Whining, blue smoke, oil in the pipes or low boost."
     },
@@ -493,7 +493,7 @@
     "boost-hoses": {
         "system": "air",
         "name": "Boost hoses",
-        "where": "From the turbo to the intercooler, then to the engine.",
+        "where": "From the turbo to the intercooler, then up the driver's side and across the front of the engine, under the intake pipe.",
         "does": "Carry pressurised air.",
         "signs": "Splits and loose clips. Look for oily marks and listen for a hiss under load."
     },
@@ -514,37 +514,44 @@
     "inlet-manifold": {
         "system": "air",
         "name": "Inlet manifold and swirl flaps",
-        "where": "Intake side of the cylinder head.",
+        "where": "Passenger side of the cylinder head.",
         "does": "Shares air between the cylinders.",
         "signs": "Clogs with soot. Worn swirl flaps cause faults and rough running."
     },
     "egr-valve": {
         "system": "air",
         "name": "EGR valve",
-        "where": "On the engine, between the exhaust and the intake.",
+        "where": "Front of the engine on the driver's side, behind the bend in the intake pipe.",
         "does": "Feeds some exhaust back into the engine to cut emissions.",
         "signs": "Sticks with carbon: rough idle, hesitation, smoke or restricted performance."
     },
     "egr-cooler": {
         "system": "air",
         "name": "EGR cooler",
-        "where": "Next to the EGR valve.",
+        "where": "Driver's side of the engine, next to the EGR valve.",
         "does": "Cools the exhaust gas with engine coolant.",
         "signs": "An internal leak loses coolant with no puddle and can make white smoke."
     },
     "intake-duct": {
         "system": "air",
         "name": "Cold air duct",
-        "where": "From the front of the car to the air filter box.",
+        "where": "The flat black snout over the radiator, on the passenger side.",
         "does": "Brings in cool air.",
         "signs": "Leaves and snow can block it."
     },
     "intake-pipe": {
         "system": "air",
         "name": "Turbo intake pipe",
-        "where": "From the air filter to the turbo.",
+        "where": "The big black pipe across the front of the engine. It starts at the air filter box, then turns down to the turbo on the driver's side.",
         "does": "Carries clean air to the turbo.",
         "signs": "A leak here lets dirt into the turbo and upsets the air flow reading."
+    },
+    "intake-resonator": {
+        "system": "air",
+        "name": "Intake resonator",
+        "where": "The fat section in the middle of the big intake pipe.",
+        "does": "Quietens the rush of air into the turbo.",
+        "signs": "Loose clips either side let in dirt and make a sucking noise."
     },
     "air-temp-sensor": {
         "system": "air",
@@ -577,14 +584,14 @@
     "egr-pipe": {
         "system": "air",
         "name": "EGR pipe",
-        "where": "From the exhaust side to the intake.",
+        "where": "Driver's side of the engine, running back from the EGR valve. Part of it is ribbed metal.",
         "does": "Carries exhaust gas to the EGR valve and intake.",
         "signs": "Black soot at the joints and a ticking or chuffing noise."
     },
     "exhaust-manifold": {
         "system": "exhaust",
         "name": "Exhaust manifold",
-        "where": "Exhaust side of the cylinder head.",
+        "where": "Driver's side of the cylinder head.",
         "does": "Collects exhaust gas and feeds the turbo.",
         "signs": "A ticking noise when cold that fades as it warms up."
     },
@@ -803,7 +810,7 @@
     "expansion-tank": {
         "system": "cooling",
         "name": "Expansion tank",
-        "where": "Back of the engine bay, on the passenger side.",
+        "where": "Passenger side of the engine bay, next to the engine cover. The cap is at the back corner.",
         "does": "Holds spare coolant and keeps the system under pressure.",
         "signs": "Hairline cracks and weak caps lose coolant when hot.",
         "specs": [
@@ -1634,7 +1641,7 @@
     "pas-reservoir": {
         "system": "suspension",
         "name": "Power steering reservoir",
-        "where": "In the engine bay, on the passenger side, in front of the coolant tank.",
+        "where": "Passenger side of the engine bay, between the coolant tank and the air filter box. The cap shows a steering wheel.",
         "does": "Holds the power steering fluid.",
         "signs": "A groan at full lock means low fluid. Look for the leak.",
         "specs": [
