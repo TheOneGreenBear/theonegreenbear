@@ -20,6 +20,8 @@ function initGarage(root) {
     const $ = (selector, from = root) => from.querySelector(selector);
     const $$ = (selector, from = root) => [...from.querySelectorAll(selector)];
 
+    root.classList.add('is-live');
+
     const stage = $('[data-stage]');
     const panel = $('[data-panel]');
     const views = $$('[data-view]');

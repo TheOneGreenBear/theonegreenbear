@@ -12,7 +12,7 @@
 <x-layouts.site :title="__('Garage')" :description="__('An interactive 3D Jaguar XF 2.2d with a fault finder: pick a symptom or fault code and see what to check, in order.')">
     <x-glass-panel class="w-full max-w-7xl p-2 md:p-6">
         <x-file-header
-            number="12"
+            number="14"
             :title="__('Garage')"
             :subtitle="__('My 2012 Jaguar XF 2.2d in 3D. Tell it what is wrong and it shows you where to look.')"
             :stats="[__('Parts') => $parts->count(), __('Faults') => $faults->count(), __('Codes') => $codes->count()]"
@@ -20,9 +20,6 @@
 
         {{-- Behaviour in resources/js/Garage.js, styles under "Garage" in app.css. --}}
         <div data-garage class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
-            {{-- Show one section at a time from the start; without JavaScript they're all just listed. --}}
-            <script>document.currentScript.parentElement.classList.add('is-live')</script>
-
             <div class="max-lg:contents lg:sticky lg:top-20">
                 <div data-stage class="garage-stage relative h-[42svh] min-h-64 overflow-hidden border border-ink/20 max-lg:sticky max-lg:top-16 max-lg:z-20 lg:h-[56svh]" role="group" aria-label="{{ __('3D view of the car') }}">
                     <p data-stage-status class="absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-xs text-ink/60" role="status">
