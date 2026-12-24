@@ -5,9 +5,15 @@ use App\Models\ContactMessage;
 use App\Models\Post;
 use App\Models\User;
 use App\Rules\Turnstile;
+use App\Support\VisitorNetwork;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Sleep;
 use Livewire\Volt\Volt;
+
+// Laravel makes every failed login take at least 0.2 seconds; there is no need to sit through that here.
+beforeEach(fn () => Sleep::fake());
 
 function sendContact(int $i = 1)
 {
@@ -66,7 +72,7 @@ test('a failed or missing turnstile check stops the contact form', function () {
 test('registration needs a passing turnstile check when it is configured', function () {
     enableTurnstile(passes: false);
 
-    $this->get(route('register'))->assertSee('cf-turnstile', escape: false);
+    $this->get(route('register'))->assertSee('challenges.cloudflare.com/turnstile');
     $this->post(route('register.store'), [
         'name' => 'Test User',
         'email' => 'new@example.com',
@@ -109,6 +115,64 @@ test('a typo in the sign-up form does not use up the limit', function () {
     $this->post(route('register.store'), ['name' => 'Test User', 'email' => 'fixed@example.com', 'password' => 'password', 'password_confirmation' => 'password']);
 
     expect(User::where('email', 'fixed@example.com')->exists())->toBeTrue();
+});
+
+test('trying many different accounts from one address is stopped', function (string $route, array $fields) {
+    $try = fn (int $i, string $ip = '192.0.2.10') => $this->withServerVariables(['REMOTE_ADDR' => $ip])
+        ->post(route($route), ['email' => "person{$i}@example.com", ...$fields]);
+
+    foreach (range(1, 20) as $i) {
+        $try($i)->assertRedirect();
+    }
+
+    $try(21)->assertTooManyRequests();
+    // Nobody else is affected, and the forms can still be opened.
+    $try(22, '192.0.2.11')->assertRedirect();
+    $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.10'])->get(route('login'))->assertOk();
+})->with([
+    'log in' => ['login.store', ['password' => 'a-guess']],
+    'forgotten password' => ['password.email', []],
+]);
+
+test('going slowly only helps until the hourly limit', function () {
+    foreach (range(1, 100) as $i) {
+        $this->post(route('login.store'), ['email' => "person{$i}@example.com", 'password' => 'a-guess'])->assertRedirect();
+        $this->travel(5)->seconds();
+    }
+
+    $this->travel(2)->minutes();
+    $this->post(route('login.store'), ['email' => 'person101@example.com', 'password' => 'a-guess'])->assertTooManyRequests();
+});
+
+test('logging out works even after too many attempts', function () {
+    foreach (range(1, 21) as $i) {
+        $this->post(route('login.store'), ['email' => "person{$i}@example.com", 'password' => 'a-guess']);
+    }
+
+    $this->actingAs(User::factory()->create())->post(route('logout'))->assertRedirect(route('home'));
+    $this->assertGuest();
+});
+
+test('two-factor codes can only be guessed a few times an hour', function () {
+    $user = User::factory()->create(['two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP')]);
+    $guess = fn () => $this->withSession(['login.id' => $user->id])->post(route('two-factor.login.store'), ['code' => 'not-it']);
+
+    foreach (range(1, 20) as $i) {
+        $guess()->assertRedirect(route('two-factor.login'));
+        $this->travel(20)->seconds();
+    }
+
+    $guess()->assertTooManyRequests();
+});
+
+test('every address of one ipv6 connection counts as the same visitor', function () {
+    $key = fn (string $ip) => VisitorNetwork::key(Request::create('/', server: ['REMOTE_ADDR' => $ip]));
+
+    expect($key('2001:db8:1:2::1'))->toBe('2001:db8:1:2::/64')
+        ->and($key('2001:db8:1:2:aaaa:bbbb:cccc:dddd'))->toBe('2001:db8:1:2::/64')
+        ->and($key('2001:db8:1:3::1'))->not->toBe('2001:db8:1:2::/64')
+        ->and($key('192.0.2.10'))->toBe('192.0.2.10')
+        ->and($key('::ffff:192.0.2.10'))->toBe('192.0.2.10');
 });
 
 test('contact messages are capped site-wide per day', function () {

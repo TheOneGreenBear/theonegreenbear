@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\CachePublicPage;
+use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SiteGuards;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,13 +14,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [
-            \App\Http\Middleware\SiteGuards::class,
-            \App\Http\Middleware\SecurityHeaders::class,
-        ]);
+        // Ties each login to the password it was made with, so changing or resetting a password
+        // signs out every other device, "remember me" included.
+        $middleware->authenticateSessions();
+
+        $middleware->append(SecurityHeaders::class);
+        $middleware->web(append: SiteGuards::class);
 
         $middleware->alias([
-            'page-cache' => \App\Http\Middleware\CachePublicPage::class,
+            'page-cache' => CachePublicPage::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

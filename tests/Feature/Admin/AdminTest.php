@@ -8,6 +8,7 @@ use App\Models\GuestbookEntry;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Setting;
+use App\Models\Tag;
 use App\Models\User;
 use App\Models\UsesItem;
 use App\Models\Workout;
@@ -29,6 +30,23 @@ test('other users cannot open admin pages', function (string $route) {
 test('the owner can open every admin page', function (string $route) {
     $this->actingAs(siteOwner())->get(route($route))->assertOk();
 })->with('admin pages');
+
+test('signing up with the owner\'s address gives no access until it is verified', function () {
+    $impostor = siteOwner(['email_verified_at' => null]);
+    $draft = Post::factory()->create(['published_at' => null]);
+
+    expect($impostor->isOwner())->toBeFalse();
+
+    $this->actingAs($impostor);
+    $this->get(route('admin.overview'))->assertRedirect(route('verification.notice'));
+    $this->get(route('spotify.connect'))->assertRedirect(route('verification.notice'));
+    $this->post(route('spotify.disconnect'))->assertRedirect(route('verification.notice'));
+    $this->get(route('blog.show', $draft))->assertNotFound();
+    Volt::test('admin.settings')->assertForbidden();
+
+    Setting::put('maintenance.enabled', true);
+    $this->get(route('about'))->assertStatus(503);
+});
 
 test('the overview lists what needs attention', function () {
     $post = Post::factory()->create();
@@ -85,7 +103,7 @@ test('unused tags are tidied away when a post drops them', function () {
     Volt::actingAs($owner)->test('admin.posts.edit', ['post' => $post])->set('tags', 'one')->call('save');
     Volt::actingAs($owner)->test('admin.posts.edit', ['post' => $post->fresh()])->set('tags', 'two')->call('save');
 
-    expect(App\Models\Tag::pluck('slug')->all())->toBe(['two']);
+    expect(Tag::pluck('slug')->all())->toBe(['two']);
 });
 
 test('posts can be deleted from the list', function () {

@@ -5,3 +5,7 @@ Description=Nightly database backup
 Type=oneshot
 User=theonegreenbear
 ExecStart=/srv/theonegreenbear/deploy/backup.sh
+# The home folder stays writable: rclone renews its log-in there.
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes

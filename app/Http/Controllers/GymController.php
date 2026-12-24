@@ -15,6 +15,7 @@ class GymController extends Controller
     public function __invoke(): View
     {
         $workouts = Workout::with('sets')->latest('performed_on')->latest('id')->paginate(10);
+        abort_if($workouts->currentPage() > $workouts->lastPage(), 404);
 
         // Sessions per week for the last twelve weeks, oldest first, for the consistency strip.
         $since = now()->startOfWeek()->subWeeks(11);

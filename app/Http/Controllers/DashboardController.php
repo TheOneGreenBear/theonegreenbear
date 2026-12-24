@@ -21,7 +21,7 @@ class DashboardController extends Controller
         }
 
         $favourites = $user->favourites()->with('favouritable')->latest()->get()
-            ->filter(fn ($favourite) => $favourite->favouritable !== null)
+            ->filter(fn ($favourite) => $favourite->favouritable?->isPubliclyVisible())
             ->groupBy('favouritable_type');
 
         return view('account.dashboard', [

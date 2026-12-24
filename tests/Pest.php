@@ -1,5 +1,9 @@
 <?php
 
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -11,8 +15,8 @@
 |
 */
 
-pest()->extend(Tests\TestCase::class)
-    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+pest()->extend(TestCase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -64,9 +68,9 @@ function visibleTabPanels(string $html): array
 /**
  * The site owner's account. Tests that use it set config('site.owner_email') to owner@example.com.
  */
-function siteOwner(array $attributes = []): App\Models\User
+function siteOwner(array $attributes = []): User
 {
     config(['site.owner_email' => 'owner@example.com']);
 
-    return App\Models\User::factory()->create(['email' => 'owner@example.com'] + $attributes);
+    return User::factory()->create(['email' => 'owner@example.com'] + $attributes);
 }

@@ -4,10 +4,10 @@
      few others, and short letters for the rest so every network still gets a square. --}}
 @switch ($network)
     @case('discord')
-        <img src="{{ asset('img/DiscordLogo.png') }}" alt="" {{ $attributes }}>
+        <img src="{{ asset('img/discord-96.webp') }}" alt="" {{ $attributes }}>
         @break
     @case('steam')
-        <img src="{{ asset('img/SteamLogo.png') }}" alt="" {{ $attributes }}>
+        <img src="{{ asset('img/steam-96.webp') }}" alt="" {{ $attributes }}>
         @break
     @case('twitch')
         <img src="{{ asset('img/TwitchLogo.png') }}" alt="" {{ $attributes }}>

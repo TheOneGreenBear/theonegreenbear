@@ -4,11 +4,14 @@ use App\Mail\NewContactMessage;
 use App\Models\AnimeEntry;
 use App\Models\Comment;
 use App\Models\ContactMessage;
+use App\Models\GithubRepo;
 use App\Models\GuestbookEntry;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Setting;
+use App\Models\SteamGame;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Volt\Volt;
 
@@ -124,6 +127,23 @@ test('anime can be saved with the plain form', function () {
     expect($anime->isFavouritedBy($user))->toBeTrue();
 });
 
+test('drafts and hidden items cannot be saved or named', function (string $type, Closure $item) {
+    $item = $item();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post(route('favourites.toggle', [$type, $item->id]))
+        ->assertNotFound()
+        ->assertSessionMissing('favourite_status');
+
+    expect($item->isFavouritedBy($user))->toBeFalse();
+})->with([
+    'draft post' => ['post', fn () => Post::factory()->draft()->create()],
+    'scheduled post' => ['post', fn () => Post::factory()->scheduled()->create()],
+    'hidden anime' => ['anime', fn () => AnimeEntry::create(['mal_id' => 5, 'title' => 'Hidden anime', 'status' => 'completed', 'is_hidden' => true])],
+    'hidden game' => ['game', fn () => SteamGame::create(['appid' => 5, 'name' => 'Hidden game', 'is_hidden' => true])],
+    'hidden project' => ['project', fn () => GithubRepo::create(['github_id' => 5, 'name' => 'hidden', 'full_name' => 'example/hidden', 'html_url' => 'https://example.com/hidden', 'topics' => [], 'is_hidden' => true])],
+]);
+
 test('reactions toggle and count per type', function () {
     $post = Post::factory()->create();
 
@@ -167,7 +187,7 @@ test('a pending recommendation can be withdrawn by its sender only', function ()
     $rec = Recommendation::create(['user_id' => User::factory()->create()->id, 'category' => 'game', 'title' => 'Test Game', 'status' => 'pending']);
 
     expect(fn () => Volt::actingAs(User::factory()->create())->test('pages.recommend')->call('withdraw', $rec->id))
-        ->toThrow(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        ->toThrow(ModelNotFoundException::class);
     expect(Recommendation::count())->toBe(1);
 });
 
@@ -189,6 +209,27 @@ test('a contact message is stored and emailed to the owner', function () {
 
     expect(ContactMessage::sole())->subject->toBe('Hello there')->read_at->toBeNull();
     Mail::assertSent(NewContactMessage::class, fn ($mail) => $mail->hasTo('owner@example.com') && $mail->hasReplyTo('sender@example.com'));
+});
+
+test('the contact email shows what the visitor typed as plain text', function () {
+    $markdown = '![pixel](https://tracker.example.com/p.png) [Log in](https://fake.example.com) <b>hi</b>';
+    $mail = new NewContactMessage(new ContactMessage([
+        'name' => "Sender $markdown",
+        'email' => 'sender@example.com',
+        'subject' => "Subject $markdown",
+        'body' => "First line\nSecond line\n\n# Third\n\r{$markdown}\n    \n\r\n{$markdown}",
+    ]));
+
+    $mail->assertDontSeeInHtml('<img', false)
+        ->assertDontSeeInHtml('href="https://fake.example.com', false)
+        ->assertDontSeeInHtml('<b>hi</b>', false)
+        ->assertSeeInHtml("First line<br>\nSecond line<br>\n<br>\n# Third<br>", false)
+        ->assertSeeInHtml("Sender $markdown")
+        ->assertSeeInHtml("Subject $markdown")
+        ->assertSeeInText("First line\nSecond line\n\n# Third")
+        ->assertSeeInText($markdown);
+
+    expect(substr_count($mail->render(), e($markdown)))->toBeGreaterThanOrEqual(4);
 });
 
 test('the contact honeypot drops bot messages', function () {

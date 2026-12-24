@@ -1,4 +1,3 @@
-# TheOneGreenBear
 
 Personal site in a cinematic "intel file" style: games, anime, music, code, a blog and a training log,
 with accounts for visitors and an admin area for the owner. Built with Laravel 12, Livewire (Volt),

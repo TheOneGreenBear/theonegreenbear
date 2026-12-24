@@ -7,6 +7,7 @@ use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataExportController;
+use App\Http\Controllers\DebriefController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
@@ -15,8 +16,11 @@ use App\Http\Controllers\GymController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\SearchIndexController;
+use App\Http\Controllers\SecurityTxtController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
+use App\Http\Controllers\StationController;
 use App\Http\Controllers\UsesController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
@@ -37,12 +41,20 @@ Route::middleware('page-cache')->group(function () {
     Route::get('gym', GymController::class)->name('gym');
     Route::get('garage', GarageController::class)->name('garage');
     Route::get('uses', UsesController::class)->name('uses');
+    Route::get('station', StationController::class)->name('station');
     Route::get('privacy', PrivacyController::class)->name('privacy');
+    Route::get('debrief/{year?}', DebriefController::class)->where('year', '20\d{2}')->name('debrief');
 
-    Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
-    Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
     Route::get('feed', FeedController::class)->name('feed');
     Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+    Route::get('search.json', SearchIndexController::class)->name('search');
+});
+
+// Lists split into numbered pages (?page=2), each stored on its own.
+Route::middleware('page-cache:paginated')->group(function () {
+    Route::get('gym', GymController::class)->name('gym');
+    Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+    Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
 });
 
 Route::redirect('now', '/about#now')->name('now');
@@ -50,6 +62,12 @@ Route::get('blog/{post}', [BlogController::class, 'show'])->name('blog.show');
 
 Volt::route('contact', 'pages.contact')->name('contact');
 Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
+
+// Standard addresses: where to report a security problem, and where password managers send people
+// to change their password or add a passkey.
+Route::get('.well-known/security.txt', SecurityTxtController::class)->name('security.txt');
+Route::redirect('.well-known/change-password', '/settings/password');
+Route::get('.well-known/passkey-endpoints', fn () => response()->json(array_fill_keys(['enroll', 'manage'], route('passkeys.edit'))));
 
 /*
 | Logged-in visitors
@@ -74,6 +92,9 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/data', 'settings.data')->name('data.edit');
     Route::get('settings/data/download', DataExportController::class)->middleware('throttle:6,1')->name('data.export');
 
+    Volt::route('settings/devices', 'settings.devices')->name('devices.edit');
+    Volt::route('settings/passkeys', 'settings.passkeys')->middleware('password.confirm')->name('passkeys.edit');
+
     Volt::route('settings/two-factor', 'settings.two-factor')
         ->middleware(
             when(
@@ -89,7 +110,7 @@ Route::middleware(['auth'])->group(function () {
 /*
 | Owner-only
 */
-Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
+Route::middleware(['auth', 'verified', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
     Route::get('connect', [SpotifyController::class, 'connect'])->name('connect');
     Route::get('callback', [SpotifyController::class, 'callback'])->name('callback');
     Route::post('disconnect', [SpotifyController::class, 'disconnect'])->name('disconnect');

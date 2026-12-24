@@ -1,0 +1,40 @@
+name: audit
+
+# Looks for packages with known vulnerabilities: whenever the lock files change, and every Monday,
+# because most are found in versions that were fine when they were installed.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  push:
+    branches:
+      - develop
+      - main
+    paths:
+      - composer.lock
+      - package-lock.json
+  pull_request:
+    paths:
+      - composer.lock
+      - package-lock.json
+      - .github/workflows/audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: PHP Packages
+        run: composer audit --locked
+
+      - name: Node Packages
+        if: ${{ !cancelled() }}
+        run: npm audit --package-lock-only

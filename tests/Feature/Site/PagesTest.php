@@ -83,6 +83,20 @@ test('pinned projects lead with the owner note', function () {
     $this->get(route('projects'))->assertSee('Featured')->assertSee('My favourite build');
 });
 
+test('security.txt says where to report a problem and never goes out of date', function () {
+    $this->travelTo('2031-03-10 15:30:00');
+
+    $this->get('/.well-known/security.txt')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+        ->assertSee('Contact: '.route('contact'))
+        ->assertSee('Expires: 2031-09-10T00:00:00Z');
+});
+
+test('password managers are sent to the change password page', function () {
+    $this->get('/.well-known/change-password')->assertRedirect(route('user-password.edit'));
+});
+
 test('the sitemap lists pages and published posts only', function () {
     $live = Post::factory()->create(['slug' => 'live-post']);
     Post::factory()->draft()->create(['slug' => 'draft-post']);

@@ -18,6 +18,8 @@ class FavouriteController extends Controller
         abort_unless($model, 404);
 
         $item = $model::findOrFail($id);
+        abort_unless($item->isPubliclyVisible(), 404);
+
         $user = $request->user();
 
         $existing = $item->favourites()->where('user_id', $user->id)->first();

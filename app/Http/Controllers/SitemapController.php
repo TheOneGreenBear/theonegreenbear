@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Support\SitePages;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -13,7 +14,7 @@ class SitemapController extends Controller
     {
         return response()
             ->view('sitemap', [
-                'pages' => self::PAGES,
+                'pages' => array_keys(SitePages::all()),
                 'posts' => Post::published()->latest('published_at')->get(['slug', 'updated_at']),
             ])
             ->header('Content-Type', 'application/xml; charset=UTF-8');

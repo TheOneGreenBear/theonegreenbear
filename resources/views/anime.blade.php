@@ -1,6 +1,6 @@
 @php use App\Models\AnimeEntry; @endphp
 
-<x-layouts.site :title="__('Anime')">
+<x-layouts.site :title="__('Anime')" :description="__('What I\'m watching and what I\'ve watched, live from MyAnimeList.')">
     <x-glass-panel class="w-full max-w-6xl p-6 md:p-10">
         <x-file-header
             number="03"
@@ -45,14 +45,14 @@
                         @else
                             <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                                 @foreach ($entries as $entry)
-                                    <div class="group/card relative flex">
+                                    <div id="anime-{{ $entry->id }}" class="jump-target group/card relative flex">
                                     @auth
                                         <x-favourite-toggle :item="$entry" :saved="$savedIds->contains($entry->id)" />
                                     @endauth
                                     <a href="{{ $entry->malUrl() }}" target="_blank" rel="noopener" style="--i: {{ min($loop->index, 15) }}" @if ($entry->owner_note) title="{{ $entry->owner_note }}" @endif class="card-lift group flex w-full flex-col overflow-hidden rounded-md border {{ $entry->is_pinned ? 'border-azuki/60' : 'border-ink/10' }} bg-sand">
                                         <div class="dither relative aspect-[225/320] bg-ink/5">
                                             @if ($entry->image_url)
-                                                <img src="{{ $entry->image_url }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+                                                <img src="{{ $entry->image_url }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" data-hide-broken>
                                             @endif
 
                                             @if ($entry->score)

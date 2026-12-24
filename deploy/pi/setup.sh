@@ -29,13 +29,17 @@ mkdir -p "$BASE"/{releases,backups,deploy} \
     "$BASE"/shared/storage/{app/public,framework/{cache/data,sessions,views},logs}
 touch "$BASE/shared/database/database.sqlite"
 chown -R "$DEPLOY_USER":www-data "$BASE"
-chmod -R g+rwX "$BASE/shared" "$BASE/backups"
+chmod -R g+rwX "$BASE/shared"
+chmod o= "$BASE/shared" # the settings and the database are nobody else's business
 find "$BASE/shared" -type d -exec chmod g+s {} +
 # Both the deploy user and PHP (www-data) can always read and write the shared data,
 # whichever of them created a file.
 setfacl -R -m "u:www-data:rwX,u:$DEPLOY_USER:rwX" "$BASE/shared"
 setfacl -dR -m "u:www-data:rwX,u:$DEPLOY_USER:rwX" "$BASE/shared"
-setfacl -R -m "u:$DEPLOY_USER:rwX" "$BASE/backups"
+# The backups hold everything the database does. Only the deploy user needs them, so nobody else,
+# PHP included, can get at them.
+setfacl -R -b "$BASE/backups"
+chmod -R u=rwX,go= "$BASE/backups"
 
 install -m 755 -o "$DEPLOY_USER" "$KIT/deploy.sh" "$KIT/backup.sh" "$BASE/deploy/"
 if [[ ! -f "$BASE/shared/.env" ]]; then
@@ -61,6 +65,8 @@ fi
 
 echo "== PHP-FPM limits"
 install -m 644 "$KIT/php-fpm-pool.conf" /etc/php/8.4/fpm/pool.d/zz-site.conf
+install -D -m 644 "$KIT/systemd/php-fpm.conf" /etc/systemd/system/php8.4-fpm.service.d/site.conf
+systemctl daemon-reload
 php-fpm8.4 -t >/dev/null 2>&1 || { echo "PHP-FPM config test failed"; php-fpm8.4 -t; exit 1; }
 systemctl restart php8.4-fpm
 
@@ -69,7 +75,7 @@ install -m 644 "$KIT/nginx.conf" /etc/nginx/sites-available/theonegreenbear
 ln -sfn /etc/nginx/sites-available/theonegreenbear /etc/nginx/sites-enabled/theonegreenbear
 rm -f /etc/nginx/sites-enabled/default
 nginx -t -q
-systemctl reload nginx
+systemctl reload-or-restart nginx
 
 echo "== Permissions for the deploy script"
 echo "$DEPLOY_USER ALL=(root) NOPASSWD: /usr/bin/systemctl reload php8.4-fpm" > /etc/sudoers.d/020-site-deploy

@@ -33,9 +33,53 @@ test('a post renders markdown and escapes raw html', function () {
 
     $this->get(route('blog.show', $post))
         ->assertOk()
-        ->assertSee('<h2>Section</h2>', escape: false)
+        ->assertSee('<h2 id="section">Section <a href="#section"', escape: false)
         ->assertSee('<strong>Bold</strong>', escape: false)
         ->assertDontSee('<script>alert(1)</script>', escape: false);
+});
+
+test('a longer post lists its sections, each with its own link', function () {
+    $post = Post::factory()->create(['body' => "## Setup\n\nOne\n\n### Setup\n\nTwo\n\n## R&D <i>notes</i>\n\nThree\n\n## 第一章\n\nFour"]);
+
+    $this->get(route('blog.show', $post))
+        ->assertSee('Contents')
+        ->assertSeeInOrder(['href="#setup"', 'href="#setup-2"', 'href="#rd-inotesi"', 'href="#section"', '<h2 id="setup">'], false)
+        ->assertSee('<h3 id="setup-2">', false)
+        ->assertDontSee('<i>notes</i>', false);
+});
+
+test('a short post has no contents box', function () {
+    $post = Post::factory()->create(['body' => "## One\n\nText\n\n## Two\n\nText"]);
+
+    $this->get(route('blog.show', $post))->assertDontSee('contents-heading', false);
+});
+
+test('the feed and summaries leave out the heading links', function () {
+    $post = Post::factory()->create(['excerpt' => null, 'body' => "## Section\n\nHello"]);
+
+    expect($post->summary())->toBe("Section\nHello")
+        ->and($this->get(route('feed'))->getContent())->toContain('<h2>Section</h2>')->not->toContain('heading-link');
+});
+
+test('related posts are the live ones sharing the most tags', function () {
+    [$laravel, $pi, $gym] = collect(['laravel', 'pi', 'gym'])->map(fn (string $name) => Tag::create(['name' => $name, 'slug' => $name]))->all();
+    $make = function (string $title, array $tags, ?DateTimeInterface $date = null) {
+        $post = Post::factory()->create(['title' => $title, 'published_at' => $date ?? now()->subDay()]);
+        $post->tags()->attach(collect($tags)->pluck('id'));
+
+        return $post;
+    };
+
+    $post = $make('This one', [$laravel, $pi]);
+    $make('One tag, recent', [$laravel], now()->subHour());
+    $make('Both tags', [$laravel, $pi], now()->subMonth());
+    $make('One tag, old', [$pi], now()->subYear());
+    $make('Other topic', [$gym]);
+    $make('Not out yet', [$laravel, $pi], now()->addDay());
+
+    expect($post->related()->pluck('title')->all())->toBe(['Both tags', 'One tag, recent']);
+    $this->get(route('blog.show', $post))->assertSeeInOrder(['Related files', 'Both tags', 'One tag, recent']);
+    expect(Post::factory()->create()->related())->toBeEmpty();
 });
 
 test('reading a post counts a view', function () {

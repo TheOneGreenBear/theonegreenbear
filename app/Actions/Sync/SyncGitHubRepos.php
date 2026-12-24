@@ -2,9 +2,11 @@
 
 namespace App\Actions\Sync;
 
+use App\Models\DayLog;
 use App\Models\GithubRepo;
 use App\Services\GitHub\GitHubClient;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class SyncGitHubRepos
@@ -44,17 +46,25 @@ class SyncGitHubRepos
             ])
             ->values();
 
-        DB::transaction(function () use ($rows) {
-            // Repositories that were deleted, made private or turned out to be forks disappear here too.
-            GithubRepo::whereNotIn('github_id', $rows->pluck('github_id'))->delete();
-
-            GithubRepo::upsert(
-                $rows->all(),
-                uniqueBy: ['github_id'],
-                update: ['name', 'full_name', 'description', 'html_url', 'homepage', 'language', 'stars', 'forks', 'topics', 'is_archived', 'pushed_at', 'repo_created_at', 'updated_at'],
-            );
-        });
+        DB::transaction(fn () => DayLog::track(
+            GithubRepo::class,
+            dateColumn: 'pushed_at',
+            progress: fn (GithubRepo $old, GithubRepo $new) => (int) ($new->pushed_at > $old->pushed_at),
+            write: fn () => $this->store($rows),
+        ));
 
         return $rows->count();
+    }
+
+    private function store(Collection $rows): void
+    {
+        // Repositories that were deleted, made private or turned out to be forks disappear here too.
+        GithubRepo::whereNotIn('github_id', $rows->pluck('github_id'))->delete();
+
+        GithubRepo::upsert(
+            $rows->all(),
+            uniqueBy: ['github_id'],
+            update: ['name', 'full_name', 'description', 'html_url', 'homepage', 'language', 'stars', 'forks', 'topics', 'is_archived', 'pushed_at', 'repo_created_at', 'updated_at'],
+        );
     }
 }

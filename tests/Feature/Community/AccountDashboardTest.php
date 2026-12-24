@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DataExportController;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\User;
@@ -27,6 +28,21 @@ test('visitors see their favourites, recommendations and comments', function () 
         ->assertSee('Test Album')
         ->assertSee('Checked out')
         ->assertSee('Loved it');
+});
+
+test('things taken off the site disappear from the dashboard and the data download', function () {
+    $user = User::factory()->create();
+    $post = Post::factory()->create(['title' => 'Now a draft again']);
+    $post->favourites()->create(['user_id' => $user->id]);
+    $post->comments()->create(['user_id' => $user->id, 'body' => 'My comment text']);
+    $post->update(['published_at' => null]);
+
+    $this->actingAs($user)->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('My comment text')
+        ->assertDontSee('Now a draft again');
+
+    expect(json_encode(DataExportController::for($user)))->toContain('My comment text')->not->toContain('Now a draft again');
 });
 
 test("a visitor never sees someone else's things", function () {

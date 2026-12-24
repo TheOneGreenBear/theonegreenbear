@@ -3,6 +3,7 @@
 use App\Mail\NewContactMessage;
 use App\Models\ContactMessage;
 use App\Models\Setting;
+use App\Support\VisitorNetwork;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -10,7 +11,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Component {
+new #[Layout('components.layouts.site', ['description' => 'Questions, ideas or just saying hi. I read everything.'])] #[Title('Contact')] class extends Component {
     public string $name = '';
     public string $email = '';
     public string $subject = '';
@@ -53,7 +54,7 @@ new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Compo
         $this->validate(['turnstileToken' => [new \App\Rules\Turnstile]], [], ['turnstileToken' => __('robot check')]);
         $this->turnstileToken = '';
 
-        $key = 'contact:'.(auth()->id() ?: request()->ip());
+        $key = 'contact:'.(auth()->id() ?: VisitorNetwork::key(request()));
         if (RateLimiter::tooManyAttempts($key, 5)) {
             $this->addError('body', __('Too many messages. Please try again in :minutes minutes.', ['minutes' => ceil(RateLimiter::availableIn($key) / 60)]));
 

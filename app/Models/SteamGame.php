@@ -30,6 +30,18 @@ class SteamGame extends Model
         ];
     }
 
+    /** The owner's all-time favourites. */
+    public function scopePinned(Builder $query): Builder
+    {
+        return $query->where('is_pinned', true)->orderBy('name');
+    }
+
+    /** The ten games with the most hours. */
+    public function scopeMostPlayed(Builder $query): Builder
+    {
+        return $query->where('playtime_forever', '>', 0)->orderByDesc('playtime_forever')->limit(10);
+    }
+
     /** Games played in the last two weeks, most played first. */
     public function scopeRecentlyPlayed(Builder $query): Builder
     {
