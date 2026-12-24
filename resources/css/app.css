@@ -913,6 +913,13 @@ a:focus-visible .dither::after {
     display: none;
 }
 
+/* Hide the closed sections before the script has started too, so they don't flash up. */
+@media (scripting: enabled) {
+    [data-garage] [data-view]:not(.is-open) {
+        display: none;
+    }
+}
+
 /* A check: a marker on the one being looked at, struck through once it's ruled out. */
 .is-live .garage-check {
     border-left: 3px solid transparent;

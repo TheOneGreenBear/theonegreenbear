@@ -17,6 +17,7 @@ class SitePages
         'anime' => ['Anime', 'What I\'m watching and what I\'ve watched'],
         'spotify' => ['Spotify', 'What I\'m listening to'],
         'gym' => ['Gym', 'Sessions, lifts and personal bests'],
+        'garage' => ['Garage', 'My Jaguar XF in 3D, with a fault finder'],
         'debrief' => ['Debrief', 'The year in review'],
         'uses' => ['Uses', 'Hardware, software and desk kit'],
         'station' => ['Field station', 'The computer this site runs on'],

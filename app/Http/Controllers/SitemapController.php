@@ -8,8 +8,6 @@ use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
-    private const PAGES = ['home', 'about', 'projects', 'games', 'anime', 'spotify', 'gym', 'garage', 'uses', 'blog.index', 'guestbook', 'contact', 'privacy'];
-
     public function __invoke(): Response
     {
         return response()
