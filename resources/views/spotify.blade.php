@@ -1,4 +1,4 @@
-<x-layouts.site :title="__('Spotify')">
+<x-layouts.site :title="__('Spotify')" :description="__('What I\'m listening to, live from Spotify.')">
     <x-glass-panel class="w-full max-w-6xl p-6 md:p-10">
         <x-file-header
             number="04"

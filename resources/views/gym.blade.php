@@ -1,4 +1,4 @@
-<x-layouts.site :title="__('Gym')">
+<x-layouts.site :title="__('Gym')" :description="__('Training log: sessions, lifts and personal bests.')" :page="$workouts->currentPage()">
     <x-glass-panel class="w-full max-w-6xl p-6 md:p-10">
         <x-file-header
             number="05"

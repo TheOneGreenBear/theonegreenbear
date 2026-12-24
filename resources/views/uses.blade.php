@@ -1,4 +1,4 @@
-<x-layouts.site :title="__('Uses')">
+<x-layouts.site :title="__('Uses')" :description="__('The hardware, software and desk kit I use every day.')">
     <x-glass-panel class="w-full max-w-6xl p-6 md:p-10">
         <x-file-header
             number="08"

@@ -1,6 +1,6 @@
 @php use App\Models\AnimeEntry; @endphp
 
-<x-layouts.site :title="__('Anime')">
+<x-layouts.site :title="__('Anime')" :description="__('What I\'m watching and what I\'ve watched, live from MyAnimeList.')">
     <x-glass-panel class="w-full max-w-6xl p-6 md:p-10">
         <x-file-header
             number="03"

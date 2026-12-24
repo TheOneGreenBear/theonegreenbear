@@ -1,4 +1,4 @@
-<x-layouts.site :title="$tag ? __('Blog: :tag', ['tag' => $tag->name]) : __('Blog')">
+<x-layouts.site :title="$tag ? __('Blog: :tag', ['tag' => $tag->name]) : __('Blog')" :description="$tag ? __('Posts filed under :tag.', ['tag' => $tag->name]) : __('Notes, write-ups and the odd rant.')" :page="$posts->currentPage()">
     @push('head')
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('feed') }}">
     @endpush

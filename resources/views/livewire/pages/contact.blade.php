@@ -11,7 +11,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('components.layouts.site')] #[Title('Contact')] class extends Component {
+new #[Layout('components.layouts.site', ['description' => 'Questions, ideas or just saying hi. I read everything.'])] #[Title('Contact')] class extends Component {
     public string $name = '';
     public string $email = '';
     public string $subject = '';

@@ -93,6 +93,25 @@ class Post extends Model
         return $this->excerpt ?: Str::limit(trim(strip_tags($this->html())), 180);
     }
 
+    /** The post's details in the form search engines read (schema.org), safe to print inside a <script> tag. */
+    public function structuredData(): HtmlString
+    {
+        $site = ['@type' => 'Person', 'name' => config('app.name'), 'url' => route('home')];
+
+        return new HtmlString(json_encode(array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            'headline' => $this->title,
+            'description' => $this->summary(),
+            'image' => $this->cover_url ?: asset('img/social-card.jpg'),
+            'datePublished' => $this->published_at?->toIso8601String(),
+            'dateModified' => $this->updated_at?->toIso8601String(),
+            'mainEntityOfPage' => route('blog.show', $this),
+            'author' => $site,
+            'publisher' => $site,
+        ]), JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+    }
+
     public function readingMinutes(): int
     {
         return max(1, (int) ceil(str_word_count(strip_tags($this->body)) / 220));

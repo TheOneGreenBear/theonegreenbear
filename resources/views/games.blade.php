@@ -1,6 +1,6 @@
 @php use App\Models\SteamGame; @endphp
 
-<x-layouts.site :title="__('Games')">
+<x-layouts.site :title="__('Games')" :description="__('What I\'ve been playing, live from Steam.')">
     <x-glass-panel class="w-full max-w-6xl p-6 md:p-10">
         <x-file-header
             number="02"

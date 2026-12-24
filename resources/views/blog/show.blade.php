@@ -1,15 +1,9 @@
-<x-layouts.site :title="$post->title" :description="$post->summary()">
+<x-layouts.site :title="$post->title" :description="$post->summary()" :image="$post->cover_url" type="article">
     @push('head')
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('feed') }}">
-        <meta property="og:type" content="article">
-        <meta property="og:title" content="{{ $post->title }}">
-        <meta property="og:description" content="{{ $post->summary() }}">
-        <meta property="og:url" content="{{ route('blog.show', $post) }}">
-        @if ($post->cover_url)
-            <meta property="og:image" content="{{ $post->cover_url }}">
-        @endif
         @if ($post->isPublished())
             <meta property="article:published_time" content="{{ $post->published_at->toIso8601String() }}">
+            <script type="application/ld+json">{{ $post->structuredData() }}</script>
         @endif
     @endpush
 
