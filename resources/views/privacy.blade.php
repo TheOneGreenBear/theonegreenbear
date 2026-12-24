@@ -18,10 +18,10 @@
 
             <h2>{{ __('What is collected and why') }}</h2>
             <ul>
-                <li><strong>{{ __('Your account') }}</strong>: {{ __('name, email address and a hashed password (the password itself is never stored). Used to log you in and run the features you signed up for. Lawful basis: providing the service you asked for.') }}</li>
+                <li><strong>{{ __('Your account') }}</strong>: {{ __('name, email address and a hashed password (the password itself is never stored). For a passkey, its name and public key: your fingerprint or face never leaves your device. Used to log you in and run the features you signed up for. Lawful basis: providing the service you asked for.') }}</li>
                 <li><strong>{{ __('Things you post') }}</strong>: {{ __('comments, guestbook notes, reactions, saved favourites and recommendations, shown with your name where they are public. Comments and guestbook notes are checked before they go live. Lawful basis: providing the service you asked for.') }}</li>
                 <li><strong>{{ __('Contact messages') }}</strong>: {{ __('the name, email address and message you send, plus your IP address. Used to reply to you; the IP address is only kept to deal with spam and abuse. Lawful basis: legitimate interests (answering you and keeping the form usable).') }}</li>
-                <li><strong>{{ __('Security data') }}</strong>: {{ __('your IP address and browser details are kept with your session while you use the site, and failed log-ins are briefly counted. Lawful basis: legitimate interests (keeping accounts and the site secure).') }}</li>
+                <li><strong>{{ __('Security data') }}</strong>: {{ __('your IP address and browser details are kept with your session while you use the site, and failed log-ins are briefly counted. You get an email with the time, browser and IP address when your account is used in a new browser, your password or email address changes, a passkey is added or two-factor log-in is switched off. Lawful basis: legitimate interests (keeping accounts and the site secure).') }}</li>
             </ul>
 
             <h2>{{ __('How long it is kept') }}</h2>
@@ -45,7 +45,7 @@
             @endif
 
             <h2>{{ __('Cookies') }}</h2>
-            <p>{{ __('Only cookies the site needs to work: one that keeps your session and log-in, one that protects forms from forgery, and a "remember me" cookie if you tick that box. Your light/dark choice is saved in your own browser. None of these track you across other sites, so there is no cookie banner.') }}</p>
+            <p>{{ __('Only cookies the site needs to work: one that keeps your session and log-in, one that protects forms from forgery, one that marks a browser you have logged in from (so you are only emailed about new ones), and a "remember me" cookie if you tick that box. Your light/dark choice is saved in your own browser. None of these track you across other sites, so there is no cookie banner.') }}</p>
 
             <h2>{{ __('Your rights') }}</h2>
             <ul>

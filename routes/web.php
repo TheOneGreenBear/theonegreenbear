@@ -89,6 +89,7 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/data', 'settings.data')->name('data.edit');
     Route::get('settings/data/download', DataExportController::class)->middleware('throttle:6,1')->name('data.export');
 
+    Volt::route('settings/devices', 'settings.devices')->name('devices.edit');
     Volt::route('settings/passkeys', 'settings.passkeys')->middleware('password.confirm')->name('passkeys.edit');
 
     Volt::route('settings/two-factor', 'settings.two-factor')

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -39,6 +40,11 @@ class DataExportController extends Controller
                 'two_factor_enabled' => $user->two_factor_confirmed_at !== null,
                 'created_at' => $user->created_at?->toIso8601String(),
             ],
+            'devices' => $user->sessions()->orderByDesc('last_activity')->get()->map(fn (object $session) => [
+                'browser' => $session->user_agent,
+                'ip_address' => $session->ip_address,
+                'last_active_at' => Carbon::createFromTimestamp($session->last_activity)->toIso8601String(),
+            ]),
             'passkeys' => $user->passkeys->map(fn ($passkey) => [
                 'name' => $passkey->name,
                 'created_at' => $passkey->created_at?->toIso8601String(),

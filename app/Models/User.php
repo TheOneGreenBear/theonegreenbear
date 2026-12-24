@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Notifications\AccountNotice;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -62,9 +65,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         // Comments, favourites and the rest go with the account through the database. Contact
         // messages only lose their link there, so they are erased here too (right to erasure),
-        // along with any unused password reset link.
+        // along with any unused password reset link and the browsers it was used in.
         static::deleting(function (User $user) {
             $user->contactMessages()->delete();
+            $user->sessions()->delete();
             Password::deleteToken($user);
         });
     }
@@ -87,9 +91,23 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         defer(fn () => $this->notify(new ResetPassword($token)));
     }
 
+    /** Once the page has been returned. Not to an unconfirmed address: that may be someone else's. */
+    public function tellAboutAccount(AccountNotice $notice): void
+    {
+        if ($this->hasVerifiedEmail()) {
+            defer(fn () => $this->notify($notice));
+        }
+    }
+
     public function contactMessages(): HasMany
     {
         return $this->hasMany(ContactMessage::class);
+    }
+
+    /** Where the account is in use: Laravel's own session table, which has no model. */
+    public function sessions(): Builder
+    {
+        return DB::table('sessions')->where('user_id', $this->id);
     }
 
     public function isOwner(): bool

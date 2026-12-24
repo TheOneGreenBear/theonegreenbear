@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Concerns\ChecksPassword;
+use App\Notifications\AccountNotice;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -37,6 +38,8 @@ new #[Layout('components.layouts.site')] class extends Component {
 
         // The new password signs out every other device; this renews "remember me" on this one.
         Auth::logoutOtherDevices($validated['password']);
+
+        Auth::user()->tellAboutAccount(AccountNotice::passwordChanged());
 
         $this->reset('current_password', 'password', 'password_confirmation');
 
