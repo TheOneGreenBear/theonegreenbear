@@ -36,6 +36,16 @@ test('saving content clears the cache', function () {
     $this->get(route('uses'))->assertHeader('X-Page-Cache', 'MISS')->assertSee('Test Keyboard');
 });
 
+test('a new release does not serve pages built by the one before', function () {
+    PageCache::put('a-page', PageCache::version(), 'Links to the old stylesheet', 'text/html');
+    expect(PageCache::get('a-page'))->not->toBeNull();
+
+    // Every release lives in a folder of its own.
+    $this->app->setBasePath('/srv/example/releases/next');
+
+    expect(PageCache::get('a-page'))->toBeNull();
+});
+
 test('deleting content clears the cache', function () {
     $item = UsesItem::create(['category' => 'Desk', 'name' => 'Test Keyboard']);
     $this->get(route('uses'))->assertSee('Test Keyboard');

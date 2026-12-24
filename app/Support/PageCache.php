@@ -55,7 +55,7 @@ class PageCache
     /**
      * The stored copy of a page, unless the cache has been cleared since it was stored.
      *
-     * @return array{version: int, body: string, type: string}|null
+     * @return array{version: string, body: string, type: string}|null
      */
     public static function get(string $key): ?array
     {
@@ -65,7 +65,7 @@ class PageCache
     }
 
     /** Store a page under the version that was current when it started being built. */
-    public static function put(string $key, int $version, string $body, string $type): void
+    public static function put(string $key, string $version, string $body, string $type): void
     {
         Cache::put($key, compact('version', 'body', 'type'), config('site.page_cache.seconds'));
     }
@@ -73,7 +73,7 @@ class PageCache
     /** Throw away every cached page. */
     public static function flush(): void
     {
-        Cache::forever(self::VERSION_KEY, self::version() + 1);
+        Cache::forever(self::VERSION_KEY, self::changes() + 1);
     }
 
     /** Called for every model save or delete: clear the cache unless the model can't affect a page. */
@@ -84,7 +84,16 @@ class PageCache
         }
     }
 
-    public static function version(): int
+    /**
+     * What a stored page has to match: how often the cache has been cleared, and which release built
+     * the page (each has a folder of its own). An older one asks for stylesheets that are gone.
+     */
+    public static function version(): string
+    {
+        return self::changes().'@'.base_path();
+    }
+
+    private static function changes(): int
     {
         return (int) Cache::get(self::VERSION_KEY, 1);
     }
