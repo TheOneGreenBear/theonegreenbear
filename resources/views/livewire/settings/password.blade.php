@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Concerns\ChecksPassword;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -7,6 +8,8 @@ use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
 
 new #[Layout('components.layouts.site')] class extends Component {
+    use ChecksPassword;
+
     public string $current_password = '';
     public string $password = '';
     public string $password_confirmation = '';
@@ -17,8 +20,9 @@ new #[Layout('components.layouts.site')] class extends Component {
     public function updatePassword(): void
     {
         try {
+            $this->checkPassword('current_password');
+
             $validated = $this->validate([
-                'current_password' => ['required', 'string', 'current_password'],
                 'password' => ['required', 'string', Password::defaults(), 'confirmed'],
             ]);
         } catch (ValidationException $e) {
