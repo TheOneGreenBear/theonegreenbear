@@ -211,6 +211,27 @@ test('a contact message is stored and emailed to the owner', function () {
     Mail::assertSent(NewContactMessage::class, fn ($mail) => $mail->hasTo('owner@example.com') && $mail->hasReplyTo('sender@example.com'));
 });
 
+test('the contact email shows what the visitor typed as plain text', function () {
+    $markdown = '![pixel](https://tracker.example.com/p.png) [Log in](https://fake.example.com) <b>hi</b>';
+    $mail = new NewContactMessage(new ContactMessage([
+        'name' => "Sender $markdown",
+        'email' => 'sender@example.com',
+        'subject' => "Subject $markdown",
+        'body' => "First line\nSecond line\n\n# Third\n\r{$markdown}\n    \n\r\n{$markdown}",
+    ]));
+
+    $mail->assertDontSeeInHtml('<img', false)
+        ->assertDontSeeInHtml('href="https://fake.example.com', false)
+        ->assertDontSeeInHtml('<b>hi</b>', false)
+        ->assertSeeInHtml("First line<br>\nSecond line<br>\n<br>\n# Third<br>", false)
+        ->assertSeeInHtml("Sender $markdown")
+        ->assertSeeInHtml("Subject $markdown")
+        ->assertSeeInText("First line\nSecond line\n\n# Third")
+        ->assertSeeInText($markdown);
+
+    expect(substr_count($mail->render(), e($markdown)))->toBeGreaterThanOrEqual(4);
+});
+
 test('the contact honeypot drops bot messages', function () {
     Volt::test('pages.contact')
         ->set('name', 'Bot')

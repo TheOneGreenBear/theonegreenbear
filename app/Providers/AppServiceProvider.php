@@ -16,6 +16,7 @@ use App\Support\VisitorNetwork;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Markdown;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -64,6 +65,9 @@ class AppServiceProvider extends ServiceProvider
             'game' => SteamGame::class,
             'anime' => AnimeEntry::class,
         ]);
+
+        // Emails show values such as a visitor's name as they are, never as links or images.
+        Markdown::withSecuredEncoding();
 
         // Any saved or deleted content clears the cached public pages (see PageCache).
         Event::listen(['eloquent.saved: *', 'eloquent.deleted: *'], fn (string $event, array $models) => PageCache::flushFor($models[0]));
