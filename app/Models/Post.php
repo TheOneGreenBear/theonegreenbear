@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Models\Concerns\HasFavourites;
 use App\Models\Concerns\HasReactions;
+use App\Support\Article;
 use Database\Factories\PostFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -82,10 +84,33 @@ class Post extends Model
     /** Body rendered from markdown; raw HTML is escaped and unsafe links dropped. */
     public function html(): HtmlString
     {
-        return new HtmlString(Str::markdown($this->body, [
-            'html_input' => 'escape',
-            'allow_unsafe_links' => false,
-        ]));
+        return new HtmlString(Article::render($this->body));
+    }
+
+    /** The body as its own page shows it, with linkable headings and a list of them. */
+    public function article(): Article
+    {
+        return Article::fromMarkdown($this->body);
+    }
+
+    /**
+     * Other live posts that share the most tags with this one, newest first among equals.
+     *
+     * @return Collection<int, Post>
+     */
+    public function related(int $limit = 2): Collection
+    {
+        $sharesTag = fn (Builder $tags) => $tags->whereKey($this->tags->modelKeys());
+
+        return static::published()
+            ->whereKeyNot($this->getKey())
+            ->whereHas('tags', $sharesTag)
+            ->withCount(['tags as shared_tags_count' => $sharesTag])
+            ->orderByDesc('shared_tags_count')
+            ->latest('published_at')
+            ->with('tags')
+            ->limit($limit)
+            ->get();
     }
 
     public function summary(): string

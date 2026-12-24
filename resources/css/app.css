@@ -683,6 +683,129 @@ a:focus-visible .dither::after {
     color: rgb(20 20 20 / 0.6);
 }
 
+/* Posts: a # after each heading links to it (shown on hover), and landing on one leaves room for the navbar. */
+.file-prose :is(h1, h2, h3)[id] {
+    scroll-margin-top: 6rem;
+}
+
+.heading-link {
+    /* Takes up no room, so it can't push a heading onto another line. */
+    position: absolute;
+    margin-left: 0.25em;
+    text-decoration: none !important;
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+:is(h1, h2, h3):hover > .heading-link,
+.heading-link:focus-visible {
+    opacity: 0.6;
+}
+
+/* A line under the navbar that fills up as you read. Drawn by the browser alone, from how far the
+   article has scrolled past; browsers that can't do that show nothing. */
+@supports (animation-timeline: view()) and (timeline-scope: --article) {
+    [data-smooth-scroll]:has(.reading-progress) {
+        timeline-scope: --article;
+    }
+
+    [data-article] {
+        view-timeline: --article block;
+    }
+
+    .reading-progress {
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        height: 2px;
+        background: var(--color-azuki);
+        transform-origin: left;
+        animation: reading-progress linear both;
+        animation-timeline: --article;
+        animation-range: contain;
+    }
+}
+
+@keyframes reading-progress {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+/* Code samples in posts: a copy button in the corner, and syntax colours for the ink background. */
+.code-frame {
+    position: relative;
+}
+
+.copy-code {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-paper);
+    background: rgb(70 70 68 / 0.9);
+    cursor: pointer;
+}
+
+.copy-code:hover,
+.copy-code:focus-visible {
+    background: var(--color-azuki);
+}
+
+/* On a phone the button would cover the code, so it sits above it instead. */
+@media (width < 40rem) {
+    .code-frame {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    .copy-code {
+        position: static;
+        align-self: flex-end;
+    }
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+    color: #9a9c94;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name,
+.hljs-deletion,
+.hljs-literal {
+    color: #ff8f85;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute {
+    color: #8fdc7c;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-attr,
+.hljs-variable,
+.hljs-selector-class {
+    color: #e8c97a;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-built_in,
+.hljs-type {
+    color: #9cc9e8;
+}
+
 /* Forms on the framed pages: flat paper inputs with an ink hairline, matching the auth pages. */
 .file-input {
     width: 100%;

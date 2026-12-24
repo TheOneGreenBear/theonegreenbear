@@ -1,4 +1,5 @@
 import './BrokenImages';
+import './CodeBlocks';
 import { initCrosshair, initScramble } from './Hud';
 import './Navbar';
 import { initParallax } from './Parallax';

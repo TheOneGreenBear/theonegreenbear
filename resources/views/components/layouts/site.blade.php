@@ -29,6 +29,7 @@
             <div class="relative flex min-h-full flex-col">
                 <div class="sticky top-0 z-40">
                     <x-navbar />
+                    @stack('under-nav')
                 </div>
 
                 @if (session('favourite_status'))
