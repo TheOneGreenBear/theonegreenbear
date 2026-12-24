@@ -1,0 +1,556 @@
+{
+    "fusebox-engine": [
+        {
+            "fuse": "F5",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "ABS pump",
+            "parts": [
+                "abs-module"
+            ]
+        },
+        {
+            "fuse": "F6",
+            "amps": 30,
+            "colour": "green",
+            "circuit": "Headlight washer pump",
+            "parts": []
+        },
+        {
+            "fuse": "F7",
+            "amps": 50,
+            "colour": "red",
+            "circuit": "Cigar lighter supply",
+            "parts": []
+        },
+        {
+            "fuse": "F9",
+            "amps": 50,
+            "colour": "red",
+            "circuit": "Engine management",
+            "parts": [
+                "ecu"
+            ]
+        },
+        {
+            "fuse": "F13",
+            "amps": 30,
+            "colour": "green",
+            "circuit": "Wipers",
+            "parts": [
+                "wiper-motor"
+            ]
+        },
+        {
+            "fuse": "F14",
+            "amps": 30,
+            "colour": "green",
+            "circuit": "Starter solenoid",
+            "parts": [
+                "starter"
+            ]
+        },
+        {
+            "fuse": "F15",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "Heated windscreen, left",
+            "parts": []
+        },
+        {
+            "fuse": "F16",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "Heated windscreen, right",
+            "parts": []
+        },
+        {
+            "fuse": "F18",
+            "amps": 60,
+            "colour": "aqua",
+            "circuit": "Glow plugs",
+            "parts": [
+                "glow-plugs",
+                "glow-module"
+            ]
+        },
+        {
+            "fuse": "F19",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Adaptive cruise control",
+            "parts": []
+        },
+        {
+            "fuse": "F20",
+            "amps": 15,
+            "colour": "blue",
+            "circuit": "Horn",
+            "parts": [
+                "horn"
+            ]
+        },
+        {
+            "fuse": "F21",
+            "amps": 25,
+            "colour": "clear",
+            "circuit": "ABS valves",
+            "parts": [
+                "abs-module"
+            ]
+        },
+        {
+            "fuse": "F23",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "STR monitor",
+            "parts": []
+        },
+        {
+            "fuse": "F25",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "ABS",
+            "parts": [
+                "abs-module"
+            ]
+        },
+        {
+            "fuse": "F26",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Engine and gearbox computers",
+            "parts": [
+                "ecu",
+                "gearbox-control"
+            ]
+        },
+        {
+            "fuse": "F28",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Adaptive headlights, left",
+            "parts": []
+        },
+        {
+            "fuse": "F29",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Adaptive headlights, right",
+            "parts": []
+        },
+        {
+            "fuse": "F30",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Oxygen sensors and emissions",
+            "parts": []
+        },
+        {
+            "fuse": "F31",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Rear power socket",
+            "parts": []
+        },
+        {
+            "fuse": "F32",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Cigar lighter",
+            "parts": []
+        },
+        {
+            "fuse": "F33",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Oxygen sensors and emissions",
+            "parts": []
+        },
+        {
+            "fuse": "F34",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Oxygen sensors and emissions",
+            "parts": []
+        },
+        {
+            "fuse": "F35",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Air con compressor clutch",
+            "parts": [
+                "ac-compressor"
+            ]
+        },
+        {
+            "fuse": "F38",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Power steering",
+            "parts": []
+        },
+        {
+            "fuse": "F39",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Headlight levelling",
+            "parts": [
+                "headlight-bulbs"
+            ]
+        },
+        {
+            "fuse": "F41",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Engine management 1",
+            "parts": [
+                "ecu"
+            ]
+        },
+        {
+            "fuse": "F42",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Engine management 2",
+            "parts": [
+                "ecu"
+            ]
+        },
+        {
+            "fuse": "F43",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Engine management 3",
+            "parts": [
+                "ecu"
+            ]
+        },
+        {
+            "fuse": "F44",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Engine management 4",
+            "parts": [
+                "ecu"
+            ]
+        },
+        {
+            "fuse": "F45",
+            "amps": 100,
+            "colour": "violet",
+            "circuit": "Radiator fan",
+            "parts": [
+                "cooling-fan",
+                "fan-module"
+            ]
+        }
+    ],
+    "fusebox-cabin": [
+        {
+            "fuse": "F3",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Driver's seat adjustment",
+            "parts": []
+        },
+        {
+            "fuse": "F4",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Driver's seat adjustment",
+            "parts": []
+        },
+        {
+            "fuse": "F5",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Left rear door",
+            "parts": []
+        },
+        {
+            "fuse": "F9",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Front passenger's seat adjustment",
+            "parts": []
+        },
+        {
+            "fuse": "F10",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Front passenger's seat adjustment",
+            "parts": []
+        },
+        {
+            "fuse": "F11",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Right rear door",
+            "parts": []
+        },
+        {
+            "fuse": "F15",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Brake pedal switch",
+            "parts": [
+                "brake-switch"
+            ]
+        },
+        {
+            "fuse": "F16",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Instrument cluster",
+            "parts": [
+                "instrument-cluster"
+            ]
+        },
+        {
+            "fuse": "F18",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Control panel (ICP)",
+            "parts": []
+        },
+        {
+            "fuse": "F19",
+            "amps": 15,
+            "colour": "blue",
+            "circuit": "Sunroof",
+            "parts": []
+        },
+        {
+            "fuse": "F20",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Driver's seat adjustment",
+            "parts": []
+        },
+        {
+            "fuse": "F23",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Air conditioning",
+            "parts": []
+        },
+        {
+            "fuse": "F26",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Front passenger's seat adjustment",
+            "parts": []
+        },
+        {
+            "fuse": "F27",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Driver's heated seat",
+            "parts": []
+        },
+        {
+            "fuse": "F29",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Front passenger's heated seat",
+            "parts": []
+        },
+        {
+            "fuse": "F30",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Diagnostic socket",
+            "parts": [
+                "obd-port"
+            ]
+        },
+        {
+            "fuse": "F31",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Immobiliser (PATS)",
+            "parts": [
+                "start-button"
+            ]
+        },
+        {
+            "fuse": "F34",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Instrument cluster",
+            "parts": [
+                "instrument-cluster"
+            ]
+        },
+        {
+            "fuse": "F35",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Electric parking brake",
+            "parts": [
+                "epb-switch",
+                "epb-actuator"
+            ]
+        },
+        {
+            "fuse": "F36",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Steering column and pedal adjustment",
+            "parts": []
+        }
+    ],
+    "fusebox-boot": [
+        {
+            "fuse": "F1",
+            "amps": 250,
+            "colour": null,
+            "circuit": "Not named in the handbook",
+            "parts": []
+        },
+        {
+            "fuse": "F3",
+            "amps": 30,
+            "colour": "green",
+            "circuit": "Electric parking brake",
+            "parts": [
+                "epb-actuator"
+            ]
+        },
+        {
+            "fuse": "F4",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "Audio amplifier",
+            "parts": [
+                "speakers"
+            ]
+        },
+        {
+            "fuse": "F5",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "Left retractable seat belt",
+            "parts": [
+                "seat-belts"
+            ]
+        },
+        {
+            "fuse": "F9",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "Electronic differential, if fitted",
+            "parts": []
+        },
+        {
+            "fuse": "F10",
+            "amps": 40,
+            "colour": "orange",
+            "circuit": "Right retractable seat belt",
+            "parts": [
+                "seat-belts"
+            ]
+        },
+        {
+            "fuse": "F14",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Dual battery module, if fitted",
+            "parts": []
+        },
+        {
+            "fuse": "F16",
+            "amps": 25,
+            "colour": "clear",
+            "circuit": "Driver's door module",
+            "parts": []
+        },
+        {
+            "fuse": "F18",
+            "amps": 15,
+            "colour": "blue",
+            "circuit": "Accessories",
+            "parts": []
+        },
+        {
+            "fuse": "F19",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Radio receiver",
+            "parts": []
+        },
+        {
+            "fuse": "F20",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Gateway module",
+            "parts": []
+        },
+        {
+            "fuse": "F26",
+            "amps": 25,
+            "colour": "clear",
+            "circuit": "Driver's door module",
+            "parts": []
+        },
+        {
+            "fuse": "F28",
+            "amps": 15,
+            "colour": "blue",
+            "circuit": "Accessories",
+            "parts": []
+        },
+        {
+            "fuse": "F30",
+            "amps": 20,
+            "colour": "yellow",
+            "circuit": "Remote function actuator (keyless entry)",
+            "parts": []
+        },
+        {
+            "fuse": "F31",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Remote function actuator (keyless entry)",
+            "parts": []
+        },
+        {
+            "fuse": "F32",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "Tyre pressure monitoring",
+            "parts": []
+        },
+        {
+            "fuse": "F33",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Sat nav",
+            "parts": [
+                "touchscreen"
+            ]
+        },
+        {
+            "fuse": "F34",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Phone and communications",
+            "parts": []
+        },
+        {
+            "fuse": "F35",
+            "amps": 5,
+            "colour": "tan",
+            "circuit": "PCV, W2A",
+            "parts": []
+        },
+        {
+            "fuse": "F36",
+            "amps": 10,
+            "colour": "red",
+            "circuit": "Rear seat screens, if fitted",
+            "parts": []
+        }
+    ]
+}

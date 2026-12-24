@@ -30,7 +30,7 @@ the checks while the model points at each part. The 3D view is drawn in code wit
 
 To add to it, edit the JSON in `resources/garage` (the format is described in
 `app/Support/CarManual.php`). Faults and codes need nothing else. A new part also needs a shape with the
-same key in `resources/js/garage/mechanics.js` or `body.js`.
+same key in `resources/js/garage/mechanics.js`, `details.js` or `body.js`.
 
 ## Accounts
 

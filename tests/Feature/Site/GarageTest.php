@@ -24,10 +24,30 @@ test('every part belongs to a system and is complete', function () {
 });
 
 test('every part has a shape in the 3d model, and the other way round', function () {
-    $code = file_get_contents(resource_path('js/garage/body.js')).file_get_contents(resource_path('js/garage/mechanics.js'));
-    preg_match_all("/^    '?([a-z-]+)'?: \(\) =>/m", $code, $shapes);
+    $code = file_get_contents(resource_path('js/garage/body.js')).file_get_contents(resource_path('js/garage/mechanics.js'))
+        .file_get_contents(resource_path('js/garage/details.js'));
+    preg_match_all("/^    '?([a-z-]+)'?: (?:\(\) =>|both\(|pads\()/m", $code, $shapes);
 
     expect($shapes[1])->toEqualCanonicalizing(array_keys(CarManual::parts()));
+});
+
+test('fuses belong to a fuse box and feed parts that exist', function () {
+    $parts = CarManual::parts();
+
+    foreach (CarManual::fuses() as $box => $fuses) {
+        expect($parts)->toHaveKey($box)
+            ->and(array_unique(array_column($fuses, 'fuse')))->toHaveCount(count($fuses));
+
+        foreach (array_merge(...array_column($fuses, 'parts')) as $part) {
+            expect($parts)->toHaveKey($part);
+        }
+    }
+});
+
+test('parts show their handbook figures and fuses', function () {
+    $this->get(route('garage'))
+        ->assertSee('125 Nm (92 lb ft)')
+        ->assertSeeInOrder(['id="part-glow-plugs"', 'F18, 60 A (aqua)', 'Engine bay fuse box'], escape: false);
 });
 
 test('every fault points at parts and faults that exist', function () {

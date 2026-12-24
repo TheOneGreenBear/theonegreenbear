@@ -7,8 +7,9 @@ namespace App\Support;
  *
  * It lives in resources/garage/*.json so it can be added to without touching code:
  *  - systems.json: system key => name;
- *  - parts.json: part key => system, name, where, does, signs. Each part also needs a shape with the same
- *    key in resources/js/garage (body.js or mechanics.js);
+ *  - parts.json: part key => system, name, where, does, signs and optional specs (Jaguar's own figures).
+ *    Each part also needs a shape with the same key in resources/js/garage (body, mechanics or details.js);
+ *  - fuses.json: fuse box part key => its fuses, each with the parts it feeds;
  *  - faults.json: fault key => title, group, urgency (stop, soon or plan), summary, safety, keywords and
  *    checks in the order to do them. A check's optional "goto" is the key of another fault;
  *  - codes.json: diagnostic code => meaning and the fault to open.
@@ -21,10 +22,16 @@ final class CarManual
         return self::read('systems');
     }
 
-    /** @return array<string, array{system: string, name: string, where: string, does: string, signs: string}> */
+    /** @return array<string, array{system: string, name: string, where: string, does: string, signs: string, specs?: list<array{label: string, value: string}>}> */
     public static function parts(): array
     {
         return self::read('parts');
+    }
+
+    /** @return array<string, list<array{fuse: string, amps: int, colour: ?string, circuit: string, parts: list<string>}>> */
+    public static function fuses(): array
+    {
+        return self::read('fuses');
     }
 
     /** @return array<string, array{title: string, group: string, urgency: string, summary: string, safety: ?string, keywords: string, checks: list<array{part: string, title: string, how: string, fix: string, goto?: string}>}> */
