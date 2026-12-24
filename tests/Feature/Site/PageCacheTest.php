@@ -1,9 +1,21 @@
 <?php
 
+use App\Models\GithubRepo;
+use App\Models\Post;
 use App\Models\SyncRun;
 use App\Models\User;
 use App\Models\UsesItem;
+use App\Models\Workout;
+use App\Support\PageCache;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+
+/** Keep the cache in the database, as the live site does (tests normally use memory). */
+function useDatabaseCache(): void
+{
+    config(['cache.default' => 'database']);
+}
 
 test('a public page is stored on the first visit and served from the cache after', function () {
     $this->get(route('uses'))->assertOk()->assertHeader('X-Page-Cache', 'MISS');
@@ -74,9 +86,72 @@ test('a logged-in page is never stored for guests', function () {
     $this->get(route('privacy'))->assertHeader('X-Page-Cache', 'MISS')->assertDontSee(route('data.edit'));
 });
 
-test('pages with unexpected query strings are not stored', function () {
-    $this->get(route('uses', ['utm_source' => 'example']))->assertOk()->assertHeaderMissing('X-Page-Cache');
-    $this->get(route('blog.index', ['page' => 2]))->assertHeader('X-Page-Cache', 'MISS');
+test('pages with unexpected query strings are not stored', function (string $query) {
+    $this->get(route('uses').$query)->assertOk()->assertHeaderMissing('X-Page-Cache');
+})->with(['?utm_source=example', '?page=2', '?page=2&page2=3']);
+
+test('each numbered page of a list is stored on its own', function () {
+    Post::factory()->count(10)->create();
+
+    $this->get(route('blog.index', ['page' => 2]))->assertOk()->assertHeader('X-Page-Cache', 'MISS');
+    $second = $this->get(route('blog.index', ['page' => 2]))->assertHeader('X-Page-Cache', 'HIT')->getContent();
+
+    expect($this->get(route('blog.index'))->assertHeader('X-Page-Cache', 'MISS')->getContent())->not->toBe($second);
+});
+
+test('odd page numbers are answered but not stored', function (string $query) {
+    Post::factory()->create();
+
+    $this->get(route('blog.index').$query)->assertOk()->assertHeaderMissing('X-Page-Cache');
+})->with(['?page=01', '?page=0', '?page=-1', '?page=abc', '?page[]=1', '?page=1&q=hello']);
+
+test('a page number past the end is not found', function (string $route, array $parameters) {
+    $post = Post::factory()->create();
+    $post->tags()->create(['name' => 'Laravel', 'slug' => 'laravel']);
+    Workout::create(['performed_on' => now(), 'title' => 'Push day', 'focus' => 'push']);
+
+    $this->get(route($route, $parameters + ['page' => 1]))->assertOk();
+    $this->get(route($route, $parameters + ['page' => 2]))->assertNotFound()->assertHeaderMissing('X-Page-Cache');
+})->with([
+    'blog' => ['blog.index', []],
+    'tag' => ['blog.tag', ['tag' => 'laravel']],
+    'gym' => ['gym', []],
+]);
+
+test('made-up addresses for a page never add copies of it', function () {
+    useDatabaseCache();
+
+    foreach (['/about', '/about?page=1', '/about?page=77', '/about?x=1', '/%61bout', '/abou%74'] as $address) {
+        $this->get($address)->assertOk();
+    }
+
+    expect(DB::table('cache')->where('key', 'like', '%page-cache:%')->where('key', 'not like', '%:version')->count())->toBe(1);
+});
+
+test('rebuilding a page after a change replaces the old copy', function () {
+    useDatabaseCache();
+
+    foreach (range(1, 3) as $i) {
+        $this->get(route('uses'))->assertHeader('X-Page-Cache', 'MISS');
+        PageCache::flush();
+    }
+
+    expect(DB::table('cache')->where('key', 'like', '%page-cache:%')->where('key', 'not like', '%:version')->count())->toBe(1);
+});
+
+test('expired cache entries are deleted on a schedule', function () {
+    useDatabaseCache();
+    Cache::put('register:192.0.2.10', 1, 60);
+    Cache::put('still-needed', 1, 7200);
+
+    $this->travel(2)->minutes();
+    $this->artisan('site:prune-cache')->expectsOutputToContain('1 expired cache entries removed')->assertSuccessful();
+
+    expect(DB::table('cache')->pluck('key')->implode(' '))->toContain('still-needed')->not->toContain('192.0.2.10');
+});
+
+test('pruning does nothing when the cache is not in the database', function () {
+    $this->artisan('site:prune-cache')->expectsOutputToContain('nothing to remove')->assertSuccessful();
 });
 
 test('a page showing a one-off message is not stored', function () {
@@ -117,6 +192,8 @@ test('a cached page loads the same scripts as a fresh one', function (string $ro
 })->with(['home', 'uses', 'gym']);
 
 test('cached pages have no livewire components', function (string $route) {
+    GithubRepo::create(['github_id' => 1, 'name' => 'demo', 'full_name' => 'example/demo', 'html_url' => 'https://example.com/demo', 'topics' => []]);
+
     expect($this->get(route($route))->getContent())->not->toContain('wire:snapshot');
 })->with(['home', 'about', 'projects', 'games', 'anime', 'spotify', 'gym', 'uses', 'privacy', 'blog.index']);
 

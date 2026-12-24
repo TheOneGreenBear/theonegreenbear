@@ -22,6 +22,7 @@ class BlogController extends Controller
             ->latest('published_at')
             ->paginate(9)
             ->withQueryString();
+        abort_if($posts->currentPage() > $posts->lastPage(), 404);
 
         return view('blog.index', [
             'posts' => $posts,
@@ -39,6 +40,7 @@ class BlogController extends Controller
             ->withCount(['comments' => fn ($q) => $q->approved()])
             ->latest('published_at')
             ->paginate(9);
+        abort_if($posts->currentPage() > $posts->lastPage(), 404);
 
         return view('blog.index', [
             'posts' => $posts,

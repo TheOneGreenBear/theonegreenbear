@@ -33,14 +33,18 @@ Route::middleware('page-cache')->group(function () {
     Route::get('games', GamesController::class)->name('games');
     Route::get('anime', AnimeController::class)->name('anime');
     Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
-    Route::get('gym', GymController::class)->name('gym');
     Route::get('uses', UsesController::class)->name('uses');
     Route::get('privacy', PrivacyController::class)->name('privacy');
 
-    Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
-    Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
     Route::get('feed', FeedController::class)->name('feed');
     Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+});
+
+// Lists split into numbered pages (?page=2), each stored on its own.
+Route::middleware('page-cache:paginated')->group(function () {
+    Route::get('gym', GymController::class)->name('gym');
+    Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+    Route::get('blog/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
 });
 
 Route::redirect('now', '/about#now')->name('now');

@@ -12,9 +12,10 @@ use Illuminate\Support\Facades\Cache;
 /**
  * Finished public pages, cached for logged-out visitors (see the CachePublicPage middleware).
  *
- * Every cached page's key includes a version number. Clearing the cache just bumps the version,
- * so all old pages are ignored at once and expire on their own; nothing has to be listed or
- * deleted one by one.
+ * Every stored page carries a version number. Clearing the cache just bumps the current version,
+ * so all old pages are ignored at once; nothing has to be listed or deleted one by one. The
+ * version is stored with the page rather than in its key, so a rebuilt page replaces its old copy
+ * instead of leaving it behind.
  */
 class PageCache
 {
@@ -33,9 +34,35 @@ class PageCache
         return (bool) config('site.page_cache.enabled');
     }
 
+    /**
+     * One key per page. The path is decoded first, so /about and /%61bout share a copy, and only
+     * the page number is taken from the query string.
+     */
     public static function key(Request $request): string
     {
-        return 'page-cache:'.self::version().':'.sha1($request->fullUrl());
+        return 'page-cache:'.sha1(implode('|', [
+            $request->getSchemeAndHttpHost(),
+            $request->decodedPath(),
+            (int) $request->query('page', 1),
+        ]));
+    }
+
+    /**
+     * The stored copy of a page, unless the cache has been cleared since it was stored.
+     *
+     * @return array{version: int, body: string, type: string}|null
+     */
+    public static function get(string $key): ?array
+    {
+        $page = Cache::get($key);
+
+        return is_array($page) && ($page['version'] ?? null) === self::version() ? $page : null;
+    }
+
+    /** Store a page under the version that was current when it started being built. */
+    public static function put(string $key, int $version, string $body, string $type): void
+    {
+        Cache::put($key, compact('version', 'body', 'type'), config('site.page_cache.seconds'));
     }
 
     /** Throw away every cached page. */
@@ -52,7 +79,7 @@ class PageCache
         }
     }
 
-    private static function version(): int
+    public static function version(): int
     {
         return (int) Cache::get(self::VERSION_KEY, 1);
     }

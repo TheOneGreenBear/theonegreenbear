@@ -57,7 +57,10 @@
             @if ($repo->homepage)
                 <a href="{{ $repo->homepage }}" target="_blank" rel="noopener" class="rounded-sm bg-azuki px-2 py-1 text-paper transition hover:bg-azuki/80">{{ __('Live site') }}</a>
             @endif
-            <span class="ml-auto"><livewire:favourite-button :item="$repo" compact :key="'fav-repo-'.$repo->id" /></span>
+            {{-- Only when logged in: the logged-out page is cached, so it can't hold a live component. --}}
+            @auth
+                <span class="ml-auto"><livewire:favourite-button :item="$repo" compact :key="'fav-repo-'.$repo->id" /></span>
+            @endauth
         </div>
     </div>
 </article>

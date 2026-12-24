@@ -3,6 +3,7 @@
 use App\Models\ContactMessage;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
@@ -18,6 +19,23 @@ Schedule::command('site:sync spotify')->everyFiveMinutes()->withoutOverlapping()
 Artisan::command('site:forget-ip-addresses', function () {
     $this->info(ContactMessage::forgetOldIpAddresses().' IP addresses removed.');
 })->purpose('Wipe contact-form IP addresses older than the retention period');
+
+Artisan::command('site:prune-cache', function () {
+    $store = config('cache.stores.'.config('cache.default'));
+
+    if ($store['driver'] !== 'database') {
+        $this->info('The cache is not kept in the database, so there is nothing to remove.');
+
+        return;
+    }
+
+    $removed = DB::connection($store['connection'])->table($store['table'])->where('expiration', '<=', now()->getTimestamp())->delete();
+
+    $this->info("{$removed} expired cache entries removed.");
+})->purpose('Delete expired cache entries (the database cache only drops one when it is next asked for)');
+
+// Keeps the database small, and removes the IP addresses in expired rate-limit counters.
+Schedule::command('site:prune-cache')->hourly();
 
 // Drops old sync history (see SyncRun::KEEP_DAYS) and contact messages past their retention period.
 Schedule::command('model:prune')->daily();
