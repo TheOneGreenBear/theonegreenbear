@@ -92,7 +92,13 @@ class SyncSpotify
             ...($slowFresh ? $this->keepSlowData($previous) : $this->fetchSlowData()),
         ];
 
+        $yearInMusic = $slowFresh ? null : $this->fetchYearInMusic();
+
         ProviderSnapshot::store(SpotifyClient::PROVIDER, $payload);
+
+        if ($yearInMusic) {
+            ProviderSnapshot::store(self::yearKey(now()->year), $yearInMusic);
+        }
 
         return count($payload['recent']) + count($payload['top_tracks']) + count($payload['top_artists']) + count($payload['playlists']);
     }
@@ -107,17 +113,26 @@ class SyncSpotify
         ];
     }
 
+    /** Where a year's music is kept. It stops changing when the year ends, as the next one gets its own. */
+    public static function yearKey(int $year): string
+    {
+        return SpotifyClient::PROVIDER.'-'.$year;
+    }
+
+    /** Spotify's "long term" covers roughly the last twelve months. */
+    private function fetchYearInMusic(): array
+    {
+        return [
+            'top_artists' => array_map($this->artist(...), $this->client->topArtists(5, 'long_term')),
+            'top_tracks' => array_map($this->track(...), $this->client->topTracks(5, 'long_term')),
+        ];
+    }
+
     private function fetchSlowData(): array
     {
         return [
             'top_tracks' => array_map($this->track(...), $this->client->topTracks()),
-            'top_artists' => array_map(fn ($artist) => [
-                'id' => $artist['id'],
-                'name' => $artist['name'],
-                'image' => $this->image($artist['images'] ?? []),
-                'url' => $artist['external_urls']['spotify'] ?? null,
-                'genres' => array_slice($artist['genres'] ?? [], 0, 2),
-            ], $this->client->topArtists()),
+            'top_artists' => array_map($this->artist(...), $this->client->topArtists()),
             'playlists' => array_map(fn ($playlist) => [
                 'id' => $playlist['id'],
                 'name' => $playlist['name'],
@@ -126,6 +141,17 @@ class SyncSpotify
                 'tracks' => $playlist['tracks']['total'] ?? null,
             ], $this->client->ownPublicPlaylists()),
             'slow_synced_at' => now()->toIso8601String(),
+        ];
+    }
+
+    private function artist(array $artist): array
+    {
+        return [
+            'id' => $artist['id'],
+            'name' => $artist['name'],
+            'image' => $this->image($artist['images'] ?? []),
+            'url' => $artist['external_urls']['spotify'] ?? null,
+            'genres' => array_slice($artist['genres'] ?? [], 0, 2),
         ];
     }
 

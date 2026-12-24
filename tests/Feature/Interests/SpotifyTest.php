@@ -186,7 +186,7 @@ test('a 429 without a retry time still pauses for the minimum', function () {
 test('top tracks, artists and playlists are only re-fetched every few hours', function () {
     connectSpotify();
     fakeSpotifyApi();
-    $topTrackCalls = fn () => count(Http::recorded(fn ($request) => str_contains($request->url(), '/me/top/tracks')));
+    $topTrackCalls = fn () => count(Http::recorded(fn ($request) => str_contains($request->url(), '/me/top/tracks') && $request['time_range'] === 'short_term'));
 
     $this->artisan('site:sync spotify')->assertSuccessful();
     $this->travel(1)->hours();
