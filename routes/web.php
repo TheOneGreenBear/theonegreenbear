@@ -10,6 +10,7 @@ use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
+use App\Http\Controllers\GarageController;
 use App\Http\Controllers\GymController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
@@ -34,6 +35,7 @@ Route::middleware('page-cache')->group(function () {
     Route::get('anime', AnimeController::class)->name('anime');
     Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
     Route::get('gym', GymController::class)->name('gym');
+    Route::get('garage', GarageController::class)->name('garage');
     Route::get('uses', UsesController::class)->name('uses');
     Route::get('privacy', PrivacyController::class)->name('privacy');
 

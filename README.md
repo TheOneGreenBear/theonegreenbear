@@ -15,12 +15,23 @@ Flux and Tailwind CSS.
 | Anime | `/anime` | MyAnimeList list (synced) |
 | Spotify | `/spotify` | Now playing and top tracks (synced) |
 | Gym | `/gym` | Training log, 12-week consistency strip, personal bests |
+| Garage | `/garage` | Interactive 3D Jaguar XF 2.2d with a fault finder (see below) |
 | Uses | `/uses` | Hardware, software and desk kit |
 | Blog | `/blog`, `/blog/tag/{tag}`, `/feed` | Markdown posts with tags, search, RSS, reactions and comments |
 | Guestbook | `/guestbook` | Notes from logged-in visitors (moderated) |
 | Contact | `/contact` | Contact form (rate limited, honeypot, stored + optional email) |
 
 `/sitemap.xml` lists the public pages and published posts.
+
+## Garage
+
+`/garage` shows the car in 3D next to a fault finder: search a symptom or fault code, then work through
+the checks while the model points at each part. The 3D view is drawn in code with
+[three.js](https://threejs.org), so there are no model files. It's a simplified guide, not Jaguar CAD.
+
+To add to it, edit the JSON in `resources/garage` (the format is described in
+`app/Support/CarManual.php`). Faults and codes need nothing else. A new part also needs a shape with the
+same key in `resources/js/garage/mechanics.js` or `body.js`.
 
 ## Accounts
 

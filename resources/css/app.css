@@ -687,3 +687,45 @@ a:focus-visible .dither::after {
 .file-input::placeholder {
     color: rgb(20 20 20 / 0.4);
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Garage: 3D car and fault finder (markup in garage.blade.php, JS in Garage.js)
+ * ------------------------------------------------------------------------------------------- */
+
+/* Drawing-board backdrop behind the car. */
+.garage-stage {
+    background-color: var(--color-sand);
+    background-image:
+        radial-gradient(60% 60% at 50% 45%, rgb(255 255 255 / 0.55), transparent 75%),
+        linear-gradient(rgb(20 20 20 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(20 20 20 / 0.05) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
+}
+
+/* Without JavaScript every section is listed and the buttons that need it are left out. */
+[data-garage]:not(.is-live) .garage-live-only {
+    display: none;
+}
+
+[data-garage]:not(.is-live) [data-view] + [data-view] {
+    margin-top: 3rem;
+}
+
+[data-garage].is-live [data-view]:not(.is-open),
+[data-garage].is-live [data-check]:not(.is-found) [data-fix] {
+    display: none;
+}
+
+/* A check: a marker on the one being looked at, struck through once it's ruled out. */
+.is-live .garage-check {
+    border-left: 3px solid transparent;
+}
+
+.is-live .garage-check.is-current {
+    border-left-color: var(--color-azuki);
+}
+
+.garage-check.is-fine .garage-check-title {
+    color: rgb(20 20 20 / 0.55);
+    text-decoration: line-through;
+}
