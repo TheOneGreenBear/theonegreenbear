@@ -50,6 +50,13 @@ test('parts show their handbook figures and fuses', function () {
         ->assertSeeInOrder(['id="part-glow-plugs"', 'F18, 60 A (aqua)', 'Engine bay fuse box'], escape: false);
 });
 
+test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {
+    expect(array_column(CarManual::faults()['rear-drone']['checks'], 'part'))
+        ->toBe(['diff', 'diff-seals', 'wheels', 'rear-toe-links', 'diff', 'wheel-hubs', 'prop-coupling']);
+
+    $this->get(route('garage'))->assertSee('id="fault-rear-drone"', escape: false);
+});
+
 test('every fault points at parts and faults that exist', function () {
     $parts = CarManual::parts();
     $faults = CarManual::faults();
