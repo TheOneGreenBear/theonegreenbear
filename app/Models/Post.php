@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasFavourites;
 use App\Models\Concerns\HasReactions;
+use Database\Factories\PostFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ use Illuminate\Support\Str;
 
 class Post extends Model
 {
-    /** @use HasFactory<\Database\Factories\PostFactory> */
+    /** @use HasFactory<PostFactory> */
     use HasFactory, HasFavourites, HasReactions;
 
     protected $fillable = ['title', 'slug', 'excerpt', 'body', 'cover_url', 'published_at'];

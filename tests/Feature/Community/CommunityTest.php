@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Volt\Volt;
 
@@ -167,7 +168,7 @@ test('a pending recommendation can be withdrawn by its sender only', function ()
     $rec = Recommendation::create(['user_id' => User::factory()->create()->id, 'category' => 'game', 'title' => 'Test Game', 'status' => 'pending']);
 
     expect(fn () => Volt::actingAs(User::factory()->create())->test('pages.recommend')->call('withdraw', $rec->id))
-        ->toThrow(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        ->toThrow(ModelNotFoundException::class);
     expect(Recommendation::count())->toBe(1);
 });
 

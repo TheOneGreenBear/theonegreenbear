@@ -8,6 +8,7 @@ use App\Models\GuestbookEntry;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Setting;
+use App\Models\Tag;
 use App\Models\User;
 use App\Models\UsesItem;
 use App\Models\Workout;
@@ -85,7 +86,7 @@ test('unused tags are tidied away when a post drops them', function () {
     Volt::actingAs($owner)->test('admin.posts.edit', ['post' => $post])->set('tags', 'one')->call('save');
     Volt::actingAs($owner)->test('admin.posts.edit', ['post' => $post->fresh()])->set('tags', 'two')->call('save');
 
-    expect(App\Models\Tag::pluck('slug')->all())->toBe(['two']);
+    expect(Tag::pluck('slug')->all())->toBe(['two']);
 });
 
 test('posts can be deleted from the list', function () {
