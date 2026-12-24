@@ -885,6 +885,30 @@ a:focus-visible .dither::after {
     color: rgb(20 20 20 / 0.4);
 }
 
+/* Buttons on the pages that only hold a message (components/notice-page, errors/500). */
+.notice-button {
+    display: inline-block;
+    cursor: pointer;
+    border: 1px solid rgb(20 20 20 / 0.3);
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+.notice-button:first-child {
+    border-color: var(--color-azuki);
+    background: var(--color-azuki);
+    color: var(--color-paper);
+}
+.notice-button:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+}
+
 /* ---------------------------------------------------------------------------------------------
  * Tricks: the surprises hidden in quick search (JS in Tricks.js)
  * ------------------------------------------------------------------------------------------- */

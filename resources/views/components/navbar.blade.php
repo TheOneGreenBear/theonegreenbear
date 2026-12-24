@@ -19,6 +19,8 @@
       'privacy' => ['Privacy', 'privacy'],
   ];
   $moreActive = collect($more)->contains(fn ($link) => request()->routeIs($link[1]));
+  // An address that doesn't exist never gets as far as the login, so the 404 page can't tell who is looking.
+  $knowsVisitor = request()->route() !== null;
 
   // Small, widely spaced uppercase links; the current page gets an accent underline.
   $navLink = fn (bool $active) => 'px-3 py-2 font-mono text-xs uppercase tracking-[0.2em] transition '
@@ -93,7 +95,7 @@
                 @csrf
                 <button type="submit" class="px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-ink/60 hover:text-ink transition">{{ __('Log out') }}</button>
             </form>
-          @else
+          @elseif ($knowsVisitor)
               <a href="{{ route('login') }}" class="hidden sm:inline-block px-5 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-ink/60 hover:text-ink transition">{{ __('Log in') }}</a>
               @if (Route::has('register') && \App\Models\Setting::get('registration.enabled'))
                   <a href="{{ route('register') }}" class="hidden sm:inline-block px-5 py-2 font-mono text-xs uppercase tracking-[0.2em] text-paper bg-azuki rounded-sm hover:bg-azuki-dark transition">{{ __('Register') }}</a>
@@ -120,7 +122,7 @@
             @csrf
             <button type="submit" class="{{ $mobileLink(false) }} w-full text-left">{{ __('Log out') }}</button>
           </form>
-        @else
+        @elseif ($knowsVisitor)
           <a href="{{ route('login') }}" class="{{ $mobileLink(false) }}">{{ __('Log in') }}</a>
           @if (Route::has('register') && \App\Models\Setting::get('registration.enabled'))
             <a href="{{ route('register') }}" class="{{ $mobileLink(false) }}">{{ __('Register') }}</a>
