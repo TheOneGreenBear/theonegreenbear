@@ -31,6 +31,25 @@ test('every part has a shape in the 3d model, and the other way round', function
     expect($shapes[1])->toEqualCanonicalizing(array_keys(CarManual::parts()));
 });
 
+test('fuses belong to a fuse box and feed parts that exist', function () {
+    $parts = CarManual::parts();
+
+    foreach (CarManual::fuses() as $box => $fuses) {
+        expect($parts)->toHaveKey($box)
+            ->and(array_unique(array_column($fuses, 'fuse')))->toHaveCount(count($fuses));
+
+        foreach (array_merge(...array_column($fuses, 'parts')) as $part) {
+            expect($parts)->toHaveKey($part);
+        }
+    }
+});
+
+test('parts show their handbook figures and fuses', function () {
+    $this->get(route('garage'))
+        ->assertSee('125 Nm (92 lb ft)')
+        ->assertSeeInOrder(['id="part-glow-plugs"', 'F18, 60 A (aqua)', 'Engine bay fuse box'], escape: false);
+});
+
 test('every fault points at parts and faults that exist', function () {
     $parts = CarManual::parts();
     $faults = CarManual::faults();

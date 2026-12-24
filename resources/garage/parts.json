@@ -95,7 +95,13 @@
         "name": "Rear lights",
         "where": "Rear corners.",
         "does": "Rear, brake, fog and indicator lights.",
-        "signs": "Water inside can upset other electrics in the boot."
+        "signs": "Water inside can upset other electrics in the boot.",
+        "specs": [
+            {
+                "label": "Type",
+                "value": "LED units, replaced as a whole"
+            }
+        ]
     },
     "engine-undertray": {
         "system": "body",
@@ -172,7 +178,13 @@
         "name": "Towing eye",
         "where": "Screws in behind a round cover in the front bumper, on the driver's side. The eye is kept with the tools in the boot.",
         "does": "For pulling the car a short way on to a recovery truck.",
-        "signs": "Check it's there before you need it. It screws in anticlockwise."
+        "signs": "Check it's there before you need it. It screws in anticlockwise.",
+        "specs": [
+            {
+                "label": "Use",
+                "value": "Only for recovery on to a truck. Don't tow the car on all four wheels."
+            }
+        ]
     },
     "jacking-points": {
         "system": "body",
@@ -186,7 +198,17 @@
         "name": "Spare wheel, jack and tools",
         "where": "In the boot, under the floor, if fitted.",
         "does": "Gets you home. Some cars have a sealant kit instead.",
-        "signs": "Check the pressure once a year and find the locking wheel nut key now."
+        "signs": "Check the pressure once a year and find the locking wheel nut key now.",
+        "specs": [
+            {
+                "label": "Temporary spare",
+                "value": "4.2 bar (60 psi), 50 mph at most"
+            },
+            {
+                "label": "Before jacking",
+                "value": "Take the spare out first, so the car stays steady."
+            }
+        ]
     },
     "glovebox": {
         "system": "body",
@@ -221,7 +243,13 @@
         "name": "Engine block",
         "where": "Middle of the engine bay, mounted front to back.",
         "does": "Holds the crankshaft and four cylinders. This is the 2.2 four-cylinder diesel, engine code 224DT (DW12C).",
-        "signs": "Heavy knocking that rises with revs is serious. Stop the engine."
+        "signs": "Heavy knocking that rises with revs is serious. Stop the engine.",
+        "specs": [
+            {
+                "label": "Size",
+                "value": "2,179 cc, four cylinders, 15.8:1 compression"
+            }
+        ]
     },
     "cylinder-head": {
         "system": "engine",
@@ -263,7 +291,13 @@
         "name": "Oil filter",
         "where": "Side of the engine.",
         "does": "Cleans the oil.",
-        "signs": "Leaks after a service usually mean a pinched or doubled seal."
+        "signs": "Leaks after a service usually mean a pinched or doubled seal.",
+        "specs": [
+            {
+                "label": "Oil and filter change",
+                "value": "5.86 litres"
+            }
+        ]
     },
     "timing-belt": {
         "system": "engine",
@@ -375,14 +409,26 @@
         "name": "Oil filler cap",
         "where": "Top of the engine.",
         "does": "Where new oil goes in.",
-        "signs": "A little cream under the cap in winter can be harmless. Lots of it, with coolant loss, isn't."
+        "signs": "A little cream under the cap in winter can be harmless. Lots of it, with coolant loss, isn't.",
+        "specs": [
+            {
+                "label": "Oil type",
+                "value": "SAE 5W-30 meeting WSS-M2C934-B, for diesels with a DPF. If you can't get it, 5W-30 meeting ACEA C2."
+            }
+        ]
     },
     "oil-level-sensor": {
         "system": "engine",
         "name": "Oil level sensor",
         "where": "In the sump.",
         "does": "Measures the oil level and shows it on the dash. The 2.2 diesel has no dipstick.",
-        "signs": "The message ENGINE OIL LEVEL MONITOR SYSTEM FAULT, or a level that never appears."
+        "signs": "The message ENGINE OIL LEVEL MONITOR SYSTEM FAULT, or a level that never appears.",
+        "specs": [
+            {
+                "label": "How to check the level",
+                "value": "Engine hot, level ground, engine off for 10 minutes. Turn the ignition on without starting, stay in Park, then press the button on the end of the light stalk until the oil can appears."
+            }
+        ]
     },
     "sump-plug": {
         "system": "engine",
@@ -543,7 +589,13 @@
         "name": "Diesel particulate filter (DPF)",
         "where": "In the exhaust, after the turbo.",
         "does": "Traps soot, then burns it off on longer drives.",
-        "signs": "Blocks up on short trips. A cracked one leaves black soot in the tailpipe."
+        "signs": "Blocks up on short trips. A cracked one leaves black soot in the tailpipe.",
+        "specs": [
+            {
+                "label": "Self-cleaning",
+                "value": "Every 190 to 560 miles, taking 10 to 20 minutes at a steady 40 to 70 mph"
+            }
+        ]
     },
     "dpf-pressure-sensor": {
         "system": "exhaust",
@@ -606,7 +658,17 @@
         "name": "Fuel tank",
         "where": "Under the rear seat.",
         "does": "Holds the diesel.",
-        "signs": "Dirt or water in the tank blocks filters and wears the pump."
+        "signs": "Dirt or water in the tank blocks filters and wears the pump.",
+        "specs": [
+            {
+                "label": "Capacity",
+                "value": "68.1 litres, with about 5.5 litres left when the gauge reads empty"
+            },
+            {
+                "label": "If you run out",
+                "value": "Add at least 4 litres."
+            }
+        ]
     },
     "lift-pump": {
         "system": "fuel",
@@ -739,7 +801,17 @@
         "name": "Expansion tank",
         "where": "Back of the engine bay, on the passenger side.",
         "does": "Holds spare coolant and keeps the system under pressure.",
-        "signs": "Hairline cracks and weak caps lose coolant when hot."
+        "signs": "Hairline cracks and weak caps lose coolant when hot.",
+        "specs": [
+            {
+                "label": "Coolant",
+                "value": "50% water and 50% orange antifreeze meeting WSS-M97B44"
+            },
+            {
+                "label": "Capacity",
+                "value": "11.56 litres from dry, 8.2 litres for a service fill"
+            }
+        ]
     },
     "coolant-hoses": {
         "system": "cooling",
@@ -837,7 +909,13 @@
         "name": "Battery",
         "where": "In the boot, under the floor.",
         "does": "Starts the car and feeds everything when the engine is off.",
-        "signs": "Slow cranking and a string of unrelated warnings. Test it before anything else."
+        "signs": "Slow cranking and a string of unrelated warnings. Test it before anything else.",
+        "specs": [
+            {
+                "label": "Jump starting",
+                "value": "Red to the battery's positive. Black to the earth point, never the battery's negative."
+            }
+        ]
     },
     "alternator": {
         "system": "electrical",
@@ -921,7 +999,13 @@
         "name": "Washer pump and bottle",
         "where": "In the washer bottle. The filler is at the back of the engine bay, on the driver's side.",
         "does": "Pumps screenwash.",
-        "signs": "A leaking pump is reported to let fluid travel along the wiring into the cabin."
+        "signs": "A leaking pump is reported to let fluid travel along the wiring into the cabin.",
+        "specs": [
+            {
+                "label": "Bottle size",
+                "value": "5.5 litres with headlight washers, 4.4 litres without"
+            }
+        ]
     },
     "battery-terminals": {
         "system": "electrical",
@@ -1047,7 +1131,13 @@
         "name": "Headlight bulbs and levelling",
         "where": "Inside each headlight.",
         "does": "Light the road and keep the beam at the right height.",
-        "signs": "Xenon lights use a dangerous voltage. Switch off and unplug first."
+        "signs": "Xenon lights use a dangerous voltage. Switch off and unplug first.",
+        "specs": [
+            {
+                "label": "Type",
+                "value": "Xenon main bulbs. The other lamps in the headlight are LEDs."
+            }
+        ]
     },
     "brake-light-high": {
         "system": "electrical",
@@ -1061,7 +1151,13 @@
         "name": "Number plate lights",
         "where": "On the boot lid.",
         "does": "Light the number plate.",
-        "signs": "One out is an MOT failure. Clean the contacts first."
+        "signs": "One out is an MOT failure. Clean the contacts first.",
+        "specs": [
+            {
+                "label": "Bulb",
+                "value": "W5W, 5 watt"
+            }
+        ]
     },
     "interior-lights": {
         "system": "electrical",
@@ -1306,7 +1402,13 @@
         "name": "Brake fluid reservoir",
         "where": "Back of the engine bay on the driver's side, under a clip-off cover.",
         "does": "Holds the brake fluid.",
-        "signs": "A slowly falling level is usually pad wear. A fast fall is a leak."
+        "signs": "A slowly falling level is usually pad wear. A fast fall is a leak.",
+        "specs": [
+            {
+                "label": "Fluid",
+                "value": "Shell DOT4 ESL, or a low viscosity DOT4 meeting ISO 4925 class 6"
+            }
+        ]
     },
     "brake-pedal": {
         "system": "brakes",
@@ -1341,7 +1443,13 @@
         "name": "Wheels and tyres",
         "where": "All four corners.",
         "does": "Five studs each.",
-        "signs": "Vibration at one speed is often balance or a buckled rim. Uneven wear means alignment."
+        "signs": "Vibration at one speed is often balance or a buckled rim. Uneven wear means alignment.",
+        "specs": [
+            {
+                "label": "Tyre pressures",
+                "value": "On the label in the left front door opening. Check them cold."
+            }
+        ]
     },
     "front-struts": {
         "system": "suspension",
@@ -1397,7 +1505,17 @@
         "name": "Steering rack",
         "where": "Across the front subframe.",
         "does": "Turns the front wheels.",
-        "signs": "Play, stiffness or fluid inside the rubber boots."
+        "signs": "Play, stiffness or fluid inside the rubber boots.",
+        "specs": [
+            {
+                "label": "Front alignment",
+                "value": "Toe +0.22°, castor 6.61°"
+            },
+            {
+                "label": "Front camber",
+                "value": "Left -0.20°, right -0.40°"
+            }
+        ]
     },
     "track-rods": {
         "system": "suspension",
@@ -1418,7 +1536,13 @@
         "name": "Wheel nuts and locking nut",
         "where": "Five on each wheel.",
         "does": "Hold the wheels on.",
-        "signs": "Swollen caps stop the socket fitting. Check again after about 30 miles."
+        "signs": "Swollen caps stop the socket fitting. Check again after about 30 miles.",
+        "specs": [
+            {
+                "label": "Torque",
+                "value": "125 Nm (92 lb ft)"
+            }
+        ]
     },
     "tyre-valves": {
         "system": "suspension",
@@ -1467,7 +1591,13 @@
         "name": "Rear toe links",
         "where": "Behind the rear axle line.",
         "does": "Keep the rear wheels pointing straight. They adjust.",
-        "signs": "Rear tyres worn on one edge. Adjusters often seize."
+        "signs": "Rear tyres worn on one edge. Adjusters often seize.",
+        "specs": [
+            {
+                "label": "Rear alignment",
+                "value": "Toe +0.17°, camber -0.78°"
+            }
+        ]
     },
     "subframe-bushes": {
         "system": "suspension",
@@ -1502,6 +1632,12 @@
         "name": "Power steering reservoir",
         "where": "In the engine bay, on the passenger side, in front of the coolant tank.",
         "does": "Holds the power steering fluid.",
-        "signs": "A groan at full lock means low fluid. Look for the leak."
+        "signs": "A groan at full lock means low fluid. Look for the leak.",
+        "specs": [
+            {
+                "label": "Fluid",
+                "value": "Mobil ATF320 PAS fluid"
+            }
+        ]
     }
 }

@@ -182,7 +182,46 @@
                                     <dd class="mt-1">{{ $text }}</dd>
                                 </div>
                             @endforeach
+                            @foreach ($part['specs'] ?? [] as $spec)
+                                <div class="border-l-4 border-ink/25 pl-3">
+                                    <dt class="{{ $small }} text-ink/60">{{ $spec['label'] }}</dt>
+                                    <dd class="mt-1">{{ $spec['value'] }}</dd>
+                                </div>
+                            @endforeach
+                            @isset($fusesByPart[$key])
+                                <div class="border-l-4 border-ink/25 pl-3">
+                                    <dt class="{{ $small }} text-ink/60">{{ __('Fuses') }}</dt>
+                                    @foreach ($fusesByPart[$key] as $fuse)
+                                        <dd class="mt-1">{{ $fuse['fuse'] }}, {{ $fuse['amps'] }} A ({{ $fuse['colour'] }}), <a href="#part-{{ $fuse['box'] }}" class="text-azuki underline underline-offset-4">{{ $parts[$fuse['box']]['name'] }}</a></dd>
+                                    @endforeach
+                                </div>
+                            @endisset
                         </dl>
+                        @isset($fuses[$key])
+                            <table class="mt-6 w-full text-left text-xs">
+                                <caption class="{{ $small }} pb-2 text-left text-ink/60">{{ __('Fuses for the 2.2 diesel saloon') }}</caption>
+                                <thead class="border-y border-ink/15">
+                                    <tr>
+                                        <th scope="col" class="py-2 pr-3 font-semibold">{{ __('Fuse') }}</th>
+                                        <th scope="col" class="py-2 pr-3 font-semibold">{{ __('Amps') }}</th>
+                                        <th scope="col" class="py-2 font-semibold">{{ __('Feeds') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-dashed divide-ink/15">
+                                    @foreach ($fuses[$key] as $fuse)
+                                        <tr class="align-top">
+                                            <th scope="row" class="py-2 pr-3 font-normal">{{ $fuse['fuse'] }}</th>
+                                            <td class="whitespace-nowrap py-2 pr-3">{{ $fuse['amps'] }} <span class="text-ink/60">{{ $fuse['colour'] }}</span></td>
+                                            <td class="py-2">{{ $fuse['circuit'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                            <p class="mt-3 text-xs text-ink/70">{{ __('Turn the ignition off first and fit the same rating. If a new fuse blows too, find out why before trying another.') }}</p>
+                        @endisset
+                        @if (isset($part['specs']) || isset($fuses[$key]) || isset($fusesByPart[$key]))
+                            <p class="mt-3 text-[11px] text-ink/60">{{ __("Figures and fuses are from Jaguar's XF handbook (JJM 10 02 40 132). Check them against the one in your car.") }}</p>
+                        @endif
                         @if ($faultsByPart[$key]->isNotEmpty())
                             <h3 class="{{ $small }} mt-6 text-ink/60">{{ __('Faults that check this part') }}</h3>
                             <ul class="mt-2 divide-y divide-dashed divide-ink/15 border-y border-ink/15">
@@ -200,7 +239,7 @@
 
         <aside class="mt-12 border-t border-ink/15 pt-6 font-mono text-xs leading-relaxed text-ink/70">
             <h2 class="{{ $small }} text-ink">{{ __('Before you pick up a spanner') }}</h2>
-            <p class="mt-2 max-w-3xl">{{ __("The model is drawn by hand, not from Jaguar's CAD. Parts are the right kind of thing in roughly the right place, but sizes, bolt counts and wire routes aren't exact. The turbo and exhaust side of the engine hasn't been checked against the car. Use the workshop manual for torque figures, fluid types and anything to do with brakes, airbags or fuel.") }}</p>
+            <p class="mt-2 max-w-3xl">{{ __("The model is drawn by hand, not from Jaguar's CAD. Parts are the right kind of thing in roughly the right place, but sizes, bolt counts and wire routes aren't exact. The turbo and exhaust side of the engine hasn't been checked against the car. Figures shown on a part come from Jaguar's handbook. Use the workshop manual for every other torque figure, and for anything to do with brakes, airbags or fuel.") }}</p>
             <p class="mt-2 max-w-3xl">{{ __('This is a hobby guide with no link to Jaguar. If you are not sure, ask a mechanic.') }}</p>
         </aside>
     </x-glass-panel>

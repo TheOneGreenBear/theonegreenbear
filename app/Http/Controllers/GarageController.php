@@ -13,10 +13,23 @@ class GarageController extends Controller
         $faults = collect(CarManual::faults());
         $codes = collect(CarManual::codes());
 
+        $fuses = collect(CarManual::fuses());
+
         return view('garage', [
             'systems' => CarManual::systems(),
             'parts' => $parts,
             'partsBySystem' => $parts->groupBy('system', preserveKeys: true),
+            'fuses' => $fuses,
+            // Part key => the fuses that feed it, each with the key of its fuse box.
+            'fusesByPart' => $fuses
+                ->flatMap(fn (array $list, string $box) => array_map(fn (array $fuse) => $fuse + ['box' => $box], $list))
+                ->reduce(function (array $byPart, array $fuse) {
+                    foreach ($fuse['parts'] as $part) {
+                        $byPart[$part][] = $fuse;
+                    }
+
+                    return $byPart;
+                }, []),
             'faults' => $faults,
             'codes' => $codes,
             'codesByFault' => $codes->keys()->groupBy(fn (string $code) => $codes[$code]['fault']),
