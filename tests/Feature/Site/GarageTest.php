@@ -24,8 +24,9 @@ test('every part belongs to a system and is complete', function () {
 });
 
 test('every part has a shape in the 3d model, and the other way round', function () {
-    $code = file_get_contents(resource_path('js/garage/body.js')).file_get_contents(resource_path('js/garage/mechanics.js'));
-    preg_match_all("/^    '?([a-z-]+)'?: \(\) =>/m", $code, $shapes);
+    $code = file_get_contents(resource_path('js/garage/body.js')).file_get_contents(resource_path('js/garage/mechanics.js'))
+        .file_get_contents(resource_path('js/garage/details.js'));
+    preg_match_all("/^    '?([a-z-]+)'?: (?:\(\) =>|both\(|pads\()/m", $code, $shapes);
 
     expect($shapes[1])->toEqualCanonicalizing(array_keys(CarManual::parts()));
 });

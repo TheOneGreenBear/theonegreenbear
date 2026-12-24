@@ -84,12 +84,17 @@ const top = (look, from, to, q0, q1, out = 0) => {
 const house = (look, from, to, f0, f1) =>
     sheet(look, (u, v) => housePoint(from + (to - from) * u, f0 + (f1 - f0) * v), Math.ceil(Math.abs(to - from) * 24) + 4, 10, true);
 
+/** How far forward (or back, with end = -1) the bumper reaches at a distance z off centre. */
+const noseX = (z, end = 1) => MIDDLE + end * HALF_LENGTH * (1 - (Math.abs(z) / HALF_WIDTH) ** (1 / 0.36)) ** (1 / 9);
+
+/** Points on the skin, for fitting smaller parts to it. */
+export const skin = { side: sidePoint, top: topPoint, house: housePoint, noseX };
+
 /** A panel on the very front (or back) of the car, found from its height and distance off centre. */
 const nose = (look, width, y0, y1, out, end = 1) => sheet(look, (u, v) => {
     const z = (u - 0.5) * width;
     const y = y0 + (y1 - y0) * v;
-    const x = HALF_LENGTH * (1 - (Math.abs(z) / HALF_WIDTH) ** (1 / 0.36)) ** (1 / 9);
-    return [MIDDLE + end * (x + out), y, z];
+    return [noseX(z, end) + end * out, y, z];
 }, 24, 6);
 
 /** The plastic lining inside a pair of wheel arches: the curved roof and the inner wall. */
@@ -133,11 +138,12 @@ export const bodyParts = {
         return piece([0, 0.1, 0.8 * s],
             keep(side('paint', -0.115, 0.96, 0.09, 1)),
             keep(side('paint', -1.0, -0.125, 0.09, 1)),
-            box('steel', [0.2, 0.022, 0.02], [0.0, 0.8, 0.945 * s], 0.008),
-            box('steel', [0.2, 0.022, 0.02], [-0.88, 0.81, 0.945 * s], 0.008),
-            ball('paint', 0.1, [0.62, 1.0, 1.0 * s], [0.75, 0.72, 1.05]),
-            box('trim', [0.05, 0.03, 0.12], [0.63, 0.96, 0.91 * s]));
+            box('trim', [0.9, 0.5, 0.03], [0.42, 0.62, 0.85 * s], 0.012), box('trim', [0.75, 0.45, 0.03], [-0.52, 0.66, 0.85 * s], 0.012));
     }),
+    mirrors: () => [1, -1].map((s) => piece([0.1, 0.15, 1.0 * s],
+        ball('paint', 0.1, [0.62, 1.0, 1.0 * s], [0.75, 0.72, 1.05]), box('trim', [0.05, 0.03, 0.12], [0.63, 0.96, 0.91 * s]), box('glass', [0.006, 0.1, 0.15], [0.553, 1.0, 1.0 * s], 0.002))),
+    'door-handles': () => [1, -1].map((s) => piece([0, 0.1, 0.95 * s],
+        [[0, 0.8], [-0.88, 0.81]].map(([x, y]) => box('steel', [0.2, 0.022, 0.02], [x, y, 0.945 * s], 0.008)))),
 
     'rear-wings': () => [piece([-0.15, 0.35, 0],
         side('paint', -2.0, -1.01, 0, 1), side('paint', -2.485, -2.01, 0.63, 1), top('paint', -2.42, -1.0, 0, 0.1),
@@ -180,17 +186,22 @@ export const bodyParts = {
             box('dark', [1.35, 0.1, 0.08], [-1.65, 0.42, 0.52 * s]),
             cyl('dark', 0.1, 0.12, 'y', [1.47, 0.8, 0.6 * s]),
         ]),
-        box('dark', [0.06, 0.1, 1.2], [2.28, 0.5, 0], 0.02), box('dark', [0.06, 0.1, 1.2], [-2.36, 0.5, 0], 0.02))],
+    )],
 
     seats: () => [piece([0, 0.55, 0],
-        seat(-0.02, 0.38, 0.5), seat(-0.02, -0.38, 0.5),
-        box('leather', [0.5, 0.15, 1.25], [-0.92, 0.52, 0], 0.05), box('leather', [0.14, 0.56, 1.25], [-1.22, 0.83, 0], 0.05))],
+        seat(-0.02, 0.38, 0.5), seat(-0.02, -0.38, 0.5))],
+    'rear-seat': () => [piece([-0.1, 0.6, 0],
+        box('leather', [0.5, 0.15, 1.25], [-0.92, 0.52, 0], 0.05), box('leather', [0.14, 0.56, 1.25], [-1.22, 0.83, 0], 0.05),
+        [0.4, -0.4].map((z) => box('leather', [0.08, 0.14, 0.24], [-1.27, 1.13, z], 0.03)))],
 
     dashboard: () => [piece([0.05, 0.6, 0],
-        box('trim', [0.36, 0.24, 1.4], [0.68, 0.84, 0], 0.06), box('trim', [0.7, 0.16, 0.2], [0.3, 0.56, 0], 0.03),
-        box('glass', [0.02, 0.11, 0.2], [0.5, 0.86, 0]), cyl('alloy', 0.035, 0.03, 'y', [0.28, 0.65, 0]),
+        box('trim', [0.36, 0.24, 1.4], [0.68, 0.84, 0], 0.06),
+        [0.62, 0.14, -0.14, -0.62].map((z) => box('steel', [0.012, 0.05, 0.13], [0.5, 0.9, z], 0.004)))],
+    'centre-console': () => [piece([-0.05, 0.5, 0],
+        box('trim', [0.72, 0.16, 0.2], [0.29, 0.56, 0], 0.03), box('leather', [0.28, 0.05, 0.19], [0.06, 0.665, 0], 0.02))],
+    'steering-wheel': () => [piece([-0.12, 0.62, 0.1],
         ring('leather', 0.18, 0.016, 'x', [0.38, 0.84, 0.38]), box('trim', [0.05, 0.1, 0.13], [0.385, 0.84, 0.38], 0.02),
-        box('trim', [0.02, 0.03, 0.34], [0.38, 0.84, 0.38]), cyl('dark', 0.022, 0.26, 'x', [0.52, 0.83, 0.38]))],
+        box('trim', [0.02, 0.03, 0.34], [0.38, 0.84, 0.38]), box('trim', [0.02, 0.17, 0.03], [0.38, 0.75, 0.38]))],
 };
 
 /** One side of a mirrored panel, for parts that explode left and right. */

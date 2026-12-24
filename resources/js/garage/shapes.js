@@ -1,5 +1,6 @@
 // Building blocks for the car model. Every helper returns { geometry, look }, where `look` names a
-// surface in LOOKS. A part is one or more pieces; each piece is a list of shapes that move together
+// surface in LOOKS. Rings and pipes are also `smooth`: outlining their facets would hide the colour.
+// A part is one or more pieces; each piece is a list of shapes that move together
 // when the model is exploded.
 //
 // Units are metres. x points to the front of the car, y up, z to the driver's side (right-hand drive).
@@ -34,7 +35,7 @@ export const LOOKS = {
     belt: ['#17181a', 0, 0.95],
 };
 
-const shape = (geometry, look) => ({ geometry, look });
+const shape = (geometry, look, smooth = false) => ({ geometry, look, smooth });
 
 const alongAxis = (geometry, axis) => {
     if (axis === 'x') geometry.rotateZ(-Math.PI / 2);
@@ -62,13 +63,13 @@ export function ring(look, r, t, axis, [x, y, z]) {
     const geometry = new TorusGeometry(r, t, 8, 32);
     if (axis === 'x') geometry.rotateY(Math.PI / 2);
     if (axis === 'y') geometry.rotateX(Math.PI / 2);
-    return shape(geometry.translate(x, y, z), look);
+    return shape(geometry.translate(x, y, z), look, true);
 }
 
 /** A pipe, hose or wire through a list of points. */
 export function pipe(look, r, points, sides = 8) {
     const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)), false, 'catmullrom', 0.35);
-    return shape(new TubeGeometry(curve, Math.max(8, points.length * 7), r, sides), look);
+    return shape(new TubeGeometry(curve, Math.max(8, points.length * 7), r, sides), look, true);
 }
 
 /** A turned shape: `profile` is a list of [radius, distance along the axis]. */
@@ -90,7 +91,7 @@ export function coil(look, r, wire, height, turns, [x, y, z]) {
         points.push([x + Math.cos(a) * r, y + (i / (turns * 12)) * height, z + Math.sin(a) * r]);
     }
     const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)));
-    return shape(new TubeGeometry(curve, turns * 24, wire, 6), look);
+    return shape(new TubeGeometry(curve, turns * 24, wire, 6), look, true);
 }
 
 /** The outline of a belt pulled tight round some pulleys ([z, y, radius]): their convex hull. */

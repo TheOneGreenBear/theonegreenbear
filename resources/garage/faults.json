@@ -48,9 +48,9 @@
                 "fix": "If the message clears, the filter has cleaned itself. Do a run like this every week or two."
             },
             {
-                "part": "sump",
+                "part": "oil-level-sensor",
                 "title": "Check the oil level",
-                "how": "Check it on level ground as the handbook says. Failed cleaning cycles can put diesel in the oil and raise the level.",
+                "how": "Check it on the dash: engine hot, level ground, off for 10 minutes. Failed cleaning cycles can put diesel in the oil and raise the level.",
                 "fix": "Above maximum or smelling of diesel: change the oil and filter before driving far."
             },
             {
@@ -123,6 +123,12 @@
                 "how": "Compare DPF pressure at idle and at higher revs on live data.",
                 "fix": "The next steps are on another page.",
                 "goto": "dpf-full"
+            },
+            {
+                "part": "accelerator-pedal",
+                "title": "Check the accelerator pedal",
+                "how": "If you have a pedal code, watch both pedal sensors on live data while you press slowly. They should rise smoothly together.",
+                "fix": "Check the plug above the pedal, then replace the pedal unit. The sensors come as part of it."
             },
             {
                 "part": "fuel-filter",
@@ -367,7 +373,7 @@
         "keywords": "shake shaking misfire injector rattle knock diesel vibration idle lumpy chuffing",
         "checks": [
             {
-                "part": "injectors",
+                "part": "injector-seals",
                 "title": "Look around the injectors",
                 "how": "Engine cover off, engine off. Black tar around an injector, or a chuffing noise beforehand, means its seal is leaking.",
                 "fix": "Remove the injector, clean the seat and fit a new seal and bolt. Leaving it makes removal much harder."
@@ -471,7 +477,7 @@
                 "part": "cooling-fan",
                 "title": "Check the fan runs",
                 "how": "If it only overheats in traffic, the fan is the suspect. Command it on with a diagnostic tool. Keep your hands clear, as it can start with the engine off.",
-                "fix": "Check its fuse and plug, then replace the fan."
+                "fix": "Check its fuse (F45, 100 A, engine bay) and plug, then replace the fan."
             },
             {
                 "part": "thermostat",
@@ -554,9 +560,9 @@
         "keywords": "oil light red warning pressure lubrication",
         "checks": [
             {
-                "part": "sump",
+                "part": "oil-level-sensor",
                 "title": "Check the oil level",
-                "how": "On level ground, after a few minutes. Look under the car for a fresh leak too.",
+                "how": "Look for the level on the dash with the ignition on and the engine off. It needs 10 minutes to settle. Look under the car for a fresh leak too.",
                 "fix": "Low: top up with the right grade, find the leak, and only restart if the light goes out straight away."
             },
             {
@@ -641,7 +647,7 @@
                 "fix": "Reseal or replace the pump."
             },
             {
-                "part": "turbo",
+                "part": "turbo-oil-pipes",
                 "title": "Check the turbo oil pipes",
                 "how": "Look at both pipes, top and bottom.",
                 "fix": "Replace the pipes and washers. Don't reuse the old washers."
@@ -675,13 +681,13 @@
                 "fix": "Replace the gasket and studs."
             },
             {
-                "part": "injectors",
+                "part": "injector-seals",
                 "title": "Check the injector seals",
                 "how": "Leaking seals also chuff and smell, and leave black tar.",
                 "fix": "Fit new seals before the injector gets stuck."
             },
             {
-                "part": "egr-cooler",
+                "part": "egr-pipe",
                 "title": "Check the EGR pipes",
                 "how": "Look for soot at each joint.",
                 "fix": "Fit new gaskets and clamps."
@@ -823,7 +829,7 @@
         "keywords": "brakes pads discs judder squeak grind metal worn",
         "checks": [
             {
-                "part": "front-calipers",
+                "part": "front-pads",
                 "title": "Check the front pads",
                 "how": "Look through the wheel at the pad thickness on both sides of the disc. The inner pad often wears faster.",
                 "fix": "Replace pads in axle sets. 3 mm or less is due."
@@ -835,7 +841,7 @@
                 "fix": "Replace both discs and pads together."
             },
             {
-                "part": "rear-calipers",
+                "part": "rear-pads",
                 "title": "Check the rear pads",
                 "how": "Rear pads need the electronic parking brake put into service mode first. Forcing the piston back breaks it.",
                 "fix": "Fit new pads with the parking brake in service mode, then take it out again."
@@ -863,7 +869,7 @@
         "keywords": "brakes spongy pedal floor no brakes brake fluid low red brake warning",
         "checks": [
             {
-                "part": "brake-servo",
+                "part": "brake-reservoir",
                 "title": "Check the fluid level",
                 "how": "Look at the reservoir under the bonnet.",
                 "fix": "Low fluid means worn pads or a leak. Find out which before topping up."
@@ -917,7 +923,7 @@
             {
                 "part": "fusebox-cabin",
                 "title": "Check for water",
-                "how": "Parking brake faults alongside odd locks or lights suggest water in the cabin junction box.",
+                "how": "Parking brake faults alongside odd locks or lights suggest water in the cabin electrics.",
                 "fix": "The next steps are on another page.",
                 "goto": "electrical-gremlins"
             }
@@ -972,7 +978,7 @@
         "keywords": "noise clunk knock bang suspension bump speed bump creak",
         "checks": [
             {
-                "part": "anti-roll-bars",
+                "part": "drop-links",
                 "title": "Check the drop links",
                 "how": "Grab each link and shake it. Any click is wear.",
                 "fix": "Replace them in pairs. It's a cheap, common fix."
@@ -1030,13 +1036,13 @@
                 "fix": "Free or replace the caliper."
             },
             {
-                "part": "track-rods",
+                "part": "track-rod-ends",
                 "title": "Check the track rod ends",
                 "how": "Car on stands, rock the wheel side to side while someone watches the joint.",
                 "fix": "Replace the worn end, then align the wheels."
             },
             {
-                "part": "front-arms",
+                "part": "arm-bushes",
                 "title": "Check the front arms",
                 "how": "Worn bushes let the wheel move when you brake.",
                 "fix": "Replace them, then align."
@@ -1111,14 +1117,14 @@
             },
             {
                 "part": "fusebox-cabin",
-                "title": "Check for water in the cabin junction box",
-                "how": "Disconnect the battery, open the footwell panel and look for damp or green pins.",
+                "title": "Check for water in the cabin fuse box",
+                "how": "Disconnect the battery, open the panel at the right-hand end of the dashboard and look for damp or green pins. Feel the carpets too.",
                 "fix": "Dry and clean it, then find where the water came from. Badly corroded units need replacing."
             },
             {
                 "part": "washer-pump",
                 "title": "Check the washer pump",
-                "how": "A leaking pump is a reported cause on the XF, because fluid can creep along the wiring to the junction box. Look for wet pins in its plug.",
+                "how": "A leaking pump is a reported cause on the XF, because fluid can creep along the wiring into the cabin. Look for wet pins in its plug.",
                 "fix": "Replace the pump and dry the wiring."
             },
             {

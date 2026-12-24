@@ -10,6 +10,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { bodyParts } from './body';
+import { detailParts } from './details';
 import { mechanicalParts } from './mechanics';
 import { LOOKS } from './shapes';
 
@@ -31,7 +32,7 @@ const VIEWS = {
 const STATES = {
     normal: { line: 0.32 },
     xray: { colour: '#3c4a44', opacity: 0.085, line: 0.3 },
-    ghost: { colour: '#3c4a44', opacity: 0.02, line: 0.1 },
+    ghost: { colour: '#3c4a44', opacity: 0.02, line: 0.055 },
     linked: { colour: LINKED, line: 0.5 },
     active: { colour: ACTIVE, glow: 0.35, line: 0.7 },
 };
@@ -90,9 +91,12 @@ function buildPart(id, build) {
         byLook.forEach((list, look) => {
             const mesh = new Mesh(join(list.map((s) => s.geometry)), surface(look, 'normal'));
             mesh.userData = { id, look };
-            const lines = new LineSegments(new EdgesGeometry(mesh.geometry, 32), outline('normal'));
-            lines.raycast = () => {};
-            mesh.add(lines);
+            const edged = list.filter((s) => !s.smooth);
+            if (edged.length) {
+                const lines = new LineSegments(new EdgesGeometry(join(edged.map((s) => s.geometry)), 32), outline('normal'));
+                lines.raycast = () => {};
+                mesh.add(lines);
+            }
             group.add(mesh);
         });
 
@@ -143,7 +147,7 @@ export function createViewer(stage, { systems, onPick, onHover }) {
     floor.material.depthWrite = false;
     scene.add(floor);
 
-    const parts = new Map(Object.entries({ ...bodyParts, ...mechanicalParts }).map(([id, build]) => [id, buildPart(id, build)]));
+    const parts = new Map(Object.entries({ ...bodyParts, ...mechanicalParts, ...detailParts }).map(([id, build]) => [id, buildPart(id, build)]));
     parts.forEach((part) => scene.add(part.group));
 
     // ------------------------------------------------------------------------------ Drawing
