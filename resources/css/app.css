@@ -6,6 +6,16 @@
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 
+/* Flux builds the styles of all its components, so leave out the bulky ones this site doesn't use
+   (they nearly doubled the stylesheet). To use one, delete its line here or it will have no styling. */
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/card';
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/item';
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/progress.blade.php';
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/skeleton';
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/table';
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/toast';
+@source not '../../vendor/livewire/flux/stubs/resources/views/flux/toggle.blade.php';
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
