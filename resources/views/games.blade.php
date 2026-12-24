@@ -30,7 +30,7 @@
                             @endauth
                             <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="card-lift group w-full overflow-hidden rounded-md border border-azuki/40 bg-sand">
                                 <div class="dither aspect-[460/215] w-full bg-sand-dark">
-                                    <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.style.visibility='hidden'">
+                                    <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover" data-hide-broken>
                                 </div>
                                 <div class="p-3 font-mono">
                                     <p class="truncate text-sm text-ink">{{ $game->name }}</p>
@@ -62,7 +62,7 @@
                             <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="card-lift group w-full overflow-hidden rounded-md border border-ink/10 bg-sand">
                                 {{-- Sand placeholder keeps the card shape when Steam has no header image. --}}
                                 <div class="dither aspect-[460/215] w-full bg-sand-dark">
-                                    <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.style.visibility='hidden'">
+                                    <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover" data-hide-broken>
                                 </div>
                                 <div class="p-3 font-mono">
                                     <p class="truncate text-sm text-ink">{{ $game->name }}</p>
@@ -85,7 +85,7 @@
                         <li>
                             <a href="{{ $game->storeUrl() }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-md p-2 font-mono transition hover:bg-ink/5">
                                 <span class="w-6 shrink-0 text-right text-xs text-ink/40">{{ $loop->iteration }}</span>
-                                <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="hidden h-9 w-[77px] shrink-0 rounded-sm object-cover sm:block" onerror="this.style.visibility='hidden'">
+                                <img src="{{ $game->headerImageUrl() }}" alt="" loading="lazy" class="hidden h-9 w-[77px] shrink-0 rounded-sm object-cover sm:block" data-hide-broken>
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate text-sm text-ink">{{ $game->name }}</span>
                                     <span class="mt-1 block h-1 rounded-full bg-ink/10">

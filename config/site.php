@@ -39,6 +39,12 @@ return [
     ],
 
     /*
+    | Set to true to try out changes to the Content-Security-Policy: the browser then only
+    | logs what it would have blocked. Also the quick way out if the policy breaks a page.
+    */
+    'csp_report_only' => (bool) env('SITE_CSP_REPORT_ONLY', false),
+
+    /*
     | Finished public pages kept for logged-out visitors, so the Pi doesn't rebuild
     | them on every visit. Any content change clears them straight away; the time
     | limit only matters for things that change without a save (e.g. "2 hours ago").

@@ -18,10 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // signs out every other device, "remember me" included.
         $middleware->authenticateSessions();
 
-        $middleware->web(append: [
-            SiteGuards::class,
-            SecurityHeaders::class,
-        ]);
+        $middleware->append(SecurityHeaders::class);
+        $middleware->web(append: SiteGuards::class);
 
         $middleware->alias([
             'page-cache' => CachePublicPage::class,

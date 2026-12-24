@@ -30,8 +30,7 @@
     <div class="relative flex h-16 items-center justify-between">
       <div class="absolute inset-y-0 left-0 flex items-center lg:hidden">
         <!-- Mobile menu button-->
-        <button type="button" aria-controls="mobile-menu" aria-expanded="false"
-          onclick="const open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open); document.getElementById('mobile-menu').hidden = !open;"
+        <button type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false"
           class="relative inline-flex items-center justify-center rounded-md p-2 text-ink/60 hover:bg-ink/5 hover:text-ink focus:outline-2 focus:-outline-offset-1 focus:outline-azuki">
           <span class="absolute -inset-0.5"></span>
           <span class="sr-only">Open main menu</span>
@@ -54,8 +53,8 @@
               <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif class="{{ $navLink($active) }}">{{ __($label) }}</a>
             @endforeach
 
-            <!-- "More" menu: a native <details> so it works without JavaScript; closes on outside click. -->
-            <details class="group relative" onfocusout="if (!this.contains(event.relatedTarget)) this.open = false">
+            <!-- "More" menu: a native <details> so it works without JavaScript; Navbar.js closes it on an outside click or Escape. -->
+            <details class="group relative" data-menu>
               <summary class="{{ $navLink($moreActive) }} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
                 {{ __('More') }}
                 <svg class="size-3 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>

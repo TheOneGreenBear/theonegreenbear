@@ -52,7 +52,7 @@
                                     <a href="{{ $entry->malUrl() }}" target="_blank" rel="noopener" style="--i: {{ min($loop->index, 15) }}" @if ($entry->owner_note) title="{{ $entry->owner_note }}" @endif class="card-lift group flex w-full flex-col overflow-hidden rounded-md border {{ $entry->is_pinned ? 'border-azuki/60' : 'border-ink/10' }} bg-sand">
                                         <div class="dither relative aspect-[225/320] bg-ink/5">
                                             @if ($entry->image_url)
-                                                <img src="{{ $entry->image_url }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+                                                <img src="{{ $entry->image_url }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" data-hide-broken>
                                             @endif
 
                                             @if ($entry->score)

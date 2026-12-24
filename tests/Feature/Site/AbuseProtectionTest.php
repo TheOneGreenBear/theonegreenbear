@@ -72,7 +72,7 @@ test('a failed or missing turnstile check stops the contact form', function () {
 test('registration needs a passing turnstile check when it is configured', function () {
     enableTurnstile(passes: false);
 
-    $this->get(route('register'))->assertSee('cf-turnstile', escape: false);
+    $this->get(route('register'))->assertSee('challenges.cloudflare.com/turnstile');
     $this->post(route('register.store'), [
         'name' => 'Test User',
         'email' => 'new@example.com',
