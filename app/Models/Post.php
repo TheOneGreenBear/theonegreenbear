@@ -139,7 +139,12 @@ class Post extends Model
 
     public function readingMinutes(): int
     {
-        return max(1, (int) ceil(str_word_count(strip_tags($this->body)) / 220));
+        return max(1, (int) ceil($this->wordCount() / 220));
+    }
+
+    public function wordCount(): int
+    {
+        return str_word_count(strip_tags($this->body));
     }
 
     public function favouriteLabel(): string

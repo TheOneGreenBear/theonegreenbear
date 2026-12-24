@@ -53,6 +53,13 @@
     --color-azuki: #9e1b1b;
     --color-azuki-dark: #761313;
 
+    /* One hue from light to dark, for "how much" (the debrief's calendar). Checked: every step stands
+       out from the one before, and the lightest from the paper behind it. */
+    --color-heat-1: #c4837b;
+    --color-heat-2: #ae5049;
+    --color-heat-3: #8f1a1a;
+    --color-heat-4: #520b0b;
+
     --color-azukigray-50: #fafafa;
     --color-azukigray-400: #a3a3a3;
     --color-azukigray-500: #737373;
@@ -814,6 +821,46 @@ a:focus-visible .dither::after {
 .hljs-built_in,
 .hljs-type {
     color: #9cc9e8;
+}
+
+/* Year calendar on the debrief page: the chosen square, and the slider that moves through the days. */
+[data-days] > .is-chosen {
+    position: relative;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+}
+
+.scrubber {
+    display: block;
+    width: 100%;
+    height: 1.5rem;
+    appearance: none;
+    background: linear-gradient(rgb(20 20 20 / 0.4), rgb(20 20 20 / 0.4)) center / 100% 1px no-repeat;
+    cursor: ew-resize;
+    touch-action: pan-y;
+}
+
+/* Each browser only understands its own name for the handle, so the rule can't be shared. */
+.scrubber::-webkit-slider-thumb {
+    width: 0.625rem;
+    height: 1.5rem;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-ink);
+}
+
+.scrubber::-moz-range-thumb {
+    width: 0.625rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-ink);
+}
+
+.scrubber:focus-visible {
+    outline: 2px solid var(--color-azuki);
+    outline-offset: 4px;
 }
 
 /* Forms on the framed pages: flat paper inputs with an ink hairline, matching the auth pages. */

@@ -28,6 +28,7 @@ class SearchIndex
         'anime' => ['Anime', 'What I\'m watching and what I\'ve watched'],
         'spotify' => ['Spotify', 'What I\'m listening to'],
         'gym' => ['Gym', 'Sessions, lifts and personal bests'],
+        'debrief' => ['Debrief', 'The year in review'],
         'uses' => ['Uses', 'Hardware, software and desk kit'],
         'guestbook' => ['Guestbook', 'Leave a note'],
         'contact' => ['Contact', 'Send me a message'],

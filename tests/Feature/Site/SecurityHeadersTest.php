@@ -35,7 +35,7 @@ test('the policy allows every inline script our pages contain', function (string
     }
 
     expect($response->getContent())->not->toMatch('/<[^>]+\son[a-z]+\s*=/');
-})->with(['home', 'about', 'projects', 'games', 'anime', 'spotify', 'gym', 'uses', 'privacy', 'contact', 'guestbook', 'recommend', 'blog.index', 'admin.overview', 'admin.integrations', 'admin.settings', 'admin.posts.create', 'profile.edit', 'two-factor.show']);
+})->with(['home', 'about', 'projects', 'games', 'anime', 'spotify', 'gym', 'debrief', 'uses', 'privacy', 'contact', 'guestbook', 'recommend', 'blog.index', 'admin.overview', 'admin.integrations', 'admin.settings', 'admin.posts.create', 'profile.edit', 'two-factor.show']);
 
 test('the nonce for scripts added by cloudflare is new for every page, cached or not', function () {
     $nonce = fn () => str($this->get(route('about'))->headers->get('Content-Security-Policy'))->match("/'nonce-(\w{32})'/")->value();

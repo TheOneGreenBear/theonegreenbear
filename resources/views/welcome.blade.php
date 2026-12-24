@@ -185,6 +185,7 @@
                         </li>
                     @endforeach
                 </ol>
+                <a href="{{ route('debrief') }}" class="mt-6 inline-block font-mono text-xs uppercase tracking-[0.2em] text-azuki underline underline-offset-4">{{ __('The whole year') }} &rarr;</a>
             </div>
 
             <!-- scroll down arrow -->

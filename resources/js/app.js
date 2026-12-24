@@ -6,6 +6,7 @@ import { initParallax } from './Parallax';
 import './QuickSearch';
 import './SmoothScroll';
 import './Tabs';
+import './YearCalendar';
 
 document.addEventListener('DOMContentLoaded', () => {
     initParallax('parallax-logo');

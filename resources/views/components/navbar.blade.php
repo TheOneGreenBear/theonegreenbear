@@ -12,6 +12,7 @@
       'anime' => ['Anime', 'anime'],
       'spotify' => ['Spotify', 'spotify'],
       'gym' => ['Gym', 'gym'],
+      'debrief' => ['Debrief', 'debrief'],
       'uses' => ['Uses', 'uses'],
       'guestbook' => ['Guestbook', 'guestbook'],
       'privacy' => ['Privacy', 'privacy'],

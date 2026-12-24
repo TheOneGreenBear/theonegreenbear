@@ -7,6 +7,7 @@ use App\Http\Controllers\AnimeController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataExportController;
+use App\Http\Controllers\DebriefController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
@@ -37,6 +38,7 @@ Route::middleware('page-cache')->group(function () {
     Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
     Route::get('uses', UsesController::class)->name('uses');
     Route::get('privacy', PrivacyController::class)->name('privacy');
+    Route::get('debrief/{year?}', DebriefController::class)->where('year', '20\d{2}')->name('debrief');
 
     Route::get('feed', FeedController::class)->name('feed');
     Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
