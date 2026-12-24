@@ -98,6 +98,9 @@ class FortifyServiceProvider extends ServiceProvider
             Limit::perHour(20)->by('hour|'.$request->session()->get('login.id')),
         ]);
 
+        // Nobody can guess a passkey, so this only keeps the load down.
+        RateLimiter::for('passkeys', fn (Request $request) => Limit::perMinute(30)->by(VisitorNetwork::key($request)));
+
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
             ->by(app(LoginRateLimiter::class)->throttleKeyFor($request)));
     }

@@ -1,7 +1,7 @@
 <x-layouts.auth>
     <div class="flex flex-col gap-6">
         <x-auth-header
-            :title="__('Confirm password')"
+            :title="__('Confirm it is you')"
             :description="__('This is a secure area of the application. Please confirm your password before continuing.')"
         />
 
@@ -24,5 +24,9 @@
                 {{ __('Confirm') }}
             </flux:button>
         </form>
+
+        @if (auth()->user()->hasPasskeysEnabled())
+            <x-passkey-button options="passkey.confirm-options" submit="passkey.confirm" />
+        @endif
     </div>
 </x-layouts.auth>

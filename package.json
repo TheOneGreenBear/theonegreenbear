@@ -9,6 +9,7 @@
     "dependencies": {
         "@fontsource/bodoni-moda": "^5.3.1",
         "@fontsource/instrument-sans": "^5.3.1",
+        "@laravel/passkeys": "^0.4.2",
         "@tailwindcss/vite": "^4.1.11",
         "concurrently": "^9.0.1",
         "highlight.js": "^11.13.0",

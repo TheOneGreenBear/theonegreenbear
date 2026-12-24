@@ -16,7 +16,7 @@
                 type="email"
                 required
                 autofocus
-                autocomplete="email"
+                autocomplete="email webauthn"
                 placeholder="email@example.com"
             />
 
@@ -46,6 +46,8 @@
                 {{ __('Log in') }}
             </flux:button>
         </form>
+
+        <x-passkey-button options="passkey.login-options" submit="passkey.login" autofill />
 
         @if (Route::has('register'))
             <div class="space-x-1 text-center font-mono text-xs text-ink/60 rtl:space-x-reverse">

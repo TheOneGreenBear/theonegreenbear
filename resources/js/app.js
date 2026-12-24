@@ -3,6 +3,7 @@ import './CodeBlocks';
 import { initCrosshair, initScramble } from './Hud';
 import './Navbar';
 import { initParallax } from './Parallax';
+import './Passkeys';
 import './QuickSearch';
 import './SmoothScroll';
 import './Tabs';

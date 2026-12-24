@@ -2,6 +2,8 @@
 
 use Laravel\Fortify\Features;
 
+$bareUrl = str_replace('://www.', '://', (string) env('APP_URL', 'http://localhost'));
+
 return [
 
     /*
@@ -117,6 +119,7 @@ return [
     'limiters' => [
         'login' => 'login',
         'two-factor' => 'two-factor',
+        'passkeys' => 'passkeys',
     ],
 
     /*
@@ -154,6 +157,25 @@ return [
             'confirmPassword' => true,
             // 'window' => 0,
         ]),
+        Features::passkeys([
+            'confirmPassword' => true,
+        ]),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Passkeys
+    |--------------------------------------------------------------------------
+    |
+    | A passkey belongs to a domain for good: change it, and everyone has to
+    | make new ones. So it is the site's address without "www.", which makes
+    | them work on both and survive a switch from one to the other.
+    |
+    */
+
+    'passkeys' => [
+        'relying_party_id' => parse_url($bareUrl, PHP_URL_HOST),
+        'allowed_origins' => [$bareUrl, str_replace('://', '://www.', $bareUrl)],
     ],
 
 ];

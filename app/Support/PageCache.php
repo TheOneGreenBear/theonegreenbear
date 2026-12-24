@@ -9,6 +9,7 @@ use App\Models\SyncRun;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Laravel\Passkeys\Passkey;
 
 /**
  * Finished public pages, cached for logged-out visitors (see the CachePublicPage middleware).
@@ -25,6 +26,7 @@ class PageCache
     /** Models whose changes never show on a cached page, so saving them needn't clear it. */
     public const IGNORED_MODELS = [
         ContactMessage::class,
+        Passkey::class,
         ServiceToken::class,
         // One arrives every few minutes; the station page catches up when its stored copy runs out.
         StationReading::class,

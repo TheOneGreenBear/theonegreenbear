@@ -20,7 +20,7 @@ class SiteGuards
 {
     /** Routes that stay reachable during maintenance so the owner can still log in. */
     private const MAINTENANCE_EXEMPT = [
-        'login', 'login.store', 'logout', 'two-factor.*', 'password.*', 'verification.*', 'user-password.*',
+        'login', 'login.store', 'logout', 'two-factor.*', 'passkey.*', 'password.*', 'verification.*', 'user-password.*',
     ];
 
     public function handle(Request $request, Closure $next): Response

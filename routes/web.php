@@ -61,9 +61,10 @@ Volt::route('contact', 'pages.contact')->name('contact');
 Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
 
 // Standard addresses: where to report a security problem, and where password managers send people
-// to change their password.
+// to change their password or add a passkey.
 Route::get('.well-known/security.txt', SecurityTxtController::class)->name('security.txt');
 Route::redirect('.well-known/change-password', '/settings/password');
+Route::get('.well-known/passkey-endpoints', fn () => response()->json(array_fill_keys(['enroll', 'manage'], route('passkeys.edit'))));
 
 /*
 | Logged-in visitors
@@ -87,6 +88,8 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/appearance', 'settings.appearance')->name('appearance.edit');
     Volt::route('settings/data', 'settings.data')->name('data.edit');
     Route::get('settings/data/download', DataExportController::class)->middleware('throttle:6,1')->name('data.export');
+
+    Volt::route('settings/passkeys', 'settings.passkeys')->middleware('password.confirm')->name('passkeys.edit');
 
     Volt::route('settings/two-factor', 'settings.two-factor')
         ->middleware(

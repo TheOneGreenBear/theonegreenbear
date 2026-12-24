@@ -28,7 +28,7 @@ class DataExportController extends Controller
     /** @return array<string, mixed> */
     public static function for(User $user): array
     {
-        $user->load(['comments.commentable', 'guestbookEntries', 'favourites.favouritable', 'reactions.reactable', 'recommendations', 'contactMessages']);
+        $user->load(['passkeys', 'comments.commentable', 'guestbookEntries', 'favourites.favouritable', 'reactions.reactable', 'recommendations', 'contactMessages']);
 
         return [
             'exported_at' => now()->toIso8601String(),
@@ -39,6 +39,11 @@ class DataExportController extends Controller
                 'two_factor_enabled' => $user->two_factor_confirmed_at !== null,
                 'created_at' => $user->created_at?->toIso8601String(),
             ],
+            'passkeys' => $user->passkeys->map(fn ($passkey) => [
+                'name' => $passkey->name,
+                'created_at' => $passkey->created_at?->toIso8601String(),
+                'last_used_at' => $passkey->last_used_at?->toIso8601String(),
+            ]),
             'comments' => $user->comments->map(fn ($comment) => [
                 'on' => self::label($comment->commentable),
                 'body' => $comment->body,

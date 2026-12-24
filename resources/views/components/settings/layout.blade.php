@@ -8,6 +8,7 @@
         $links[] = ['route' => 'two-factor.show', 'label' => __('Two-Factor Auth')];
     }
 
+    $links[] = ['route' => 'passkeys.edit', 'label' => __('Passkeys')];
     $links[] = ['route' => 'data.edit', 'label' => __('Your data')];
 @endphp
 
