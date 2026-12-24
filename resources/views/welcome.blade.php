@@ -73,10 +73,10 @@
 
             <!-- The bear: blurred grey ghost behind, the green bear in front, corner brackets around it. -->
             <div class="relative order-1 mx-auto md:order-2" style="width: min(380px, 62vw, 40vh);">
-                <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="" aria-hidden="true" class="bear-ghost pointer-events-none absolute inset-0 w-full translate-x-[14%] translate-y-[4%] scale-125">
+                <x-bear large aria-hidden="true" class="bear-ghost pointer-events-none absolute inset-0 w-full translate-x-[14%] translate-y-[4%] scale-125" />
 
                 <div class="parallax-logo relative">
-                    <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" id="parallax-logo" alt="" class="w-full">
+                    <x-bear large id="parallax-logo" fetchpriority="high" class="w-full" />
                 </div>
 
                 <span class="absolute -top-4 -left-4 size-4 border-t border-l border-ink/60" aria-hidden="true"></span>

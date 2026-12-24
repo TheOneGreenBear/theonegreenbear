@@ -44,7 +44,7 @@
       </div>
       <div class="flex flex-1 items-center justify-center lg:items-stretch lg:justify-start">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center transition hover:scale-105">
-          <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="{{ config('app.name') }}" class="h-10 w-auto">
+          <x-bear :alt="config('app.name')" class="h-10 w-auto" />
         </a>
         <div class="hidden lg:ml-6 lg:flex lg:items-center">
           <div class="flex items-center space-x-1">

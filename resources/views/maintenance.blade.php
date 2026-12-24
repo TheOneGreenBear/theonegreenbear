@@ -6,7 +6,7 @@
             <span class="hud-blink inline-block size-1.5 bg-azuki" aria-hidden="true"></span>
         </p>
 
-        <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="" class="mx-auto mt-8 w-28">
+        <x-bear class="mx-auto mt-8 w-28" />
 
         <h1 class="mt-8 font-display text-4xl uppercase leading-none text-ink md:text-5xl">{{ __('Back soon') }}<span class="text-azuki">.</span></h1>
         <p class="mx-auto mt-6 max-w-sm font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-ink/60">{{ $message }}</p>
