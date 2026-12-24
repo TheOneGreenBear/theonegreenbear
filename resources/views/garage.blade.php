@@ -239,7 +239,7 @@
 
         <aside class="mt-12 border-t border-ink/15 pt-6 font-mono text-xs leading-relaxed text-ink/70">
             <h2 class="{{ $small }} text-ink">{{ __('Before you pick up a spanner') }}</h2>
-            <p class="mt-2 max-w-3xl">{{ __("The model is drawn by hand, not from Jaguar's CAD. Parts are the right kind of thing in roughly the right place, but sizes, bolt counts and wire routes aren't exact. The turbo and exhaust side of the engine hasn't been checked against the car. Figures shown on a part come from Jaguar's handbook. Use the workshop manual for every other torque figure, and for anything to do with brakes, airbags or fuel.") }}</p>
+            <p class="mt-2 max-w-3xl">{{ __("The model is drawn by hand, not from Jaguar's CAD. The body follows the scale drawings in Jaguar's handbook to a couple of centimetres. The other parts are the right kind of thing in roughly the right place, but sizes, bolt counts and wire routes aren't exact. The turbo and exhaust side of the engine hasn't been checked against the car. Figures shown on a part come from Jaguar's handbook. Use the workshop manual for every other torque figure, and for anything to do with brakes, airbags or fuel.") }}</p>
             <p class="mt-2 max-w-3xl">{{ __('This is a hobby guide with no link to Jaguar. If you are not sure, ask a mechanic.') }}</p>
         </aside>
     </x-glass-panel>

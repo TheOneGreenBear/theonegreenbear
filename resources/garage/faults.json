@@ -797,8 +797,9 @@
             {
                 "part": "wheel-hubs",
                 "title": "Listen for a bearing",
-                "how": "A drone that changes as you steer left and right is a wheel bearing.",
-                "fix": "Replace the bearing on that side."
+                "how": "A drone that changes as you steer left and right is usually a wheel bearing.",
+                "fix": "Replace the bearing on that side. If it comes from the back, work through the rear drone checks.",
+                "goto": "rear-drone"
             },
             {
                 "part": "driveshafts",
@@ -817,6 +818,58 @@
                 "title": "Only when braking?",
                 "how": "Shaking through the steering wheel under braking is usually the front discs.",
                 "fix": "Replace the discs and pads as an axle set."
+            }
+        ]
+    },
+    "rear-drone": {
+        "title": "Whine or drone from the back",
+        "group": "Driving",
+        "urgency": "soon",
+        "summary": "A wub-wub that speeds up into a drone comes from something turning with the wheels: a tyre, a wheel bearing or the diff. Work through the free checks before buying parts.",
+        "safety": "Stop driving if you get grinding, clunking, a wobble, a burning smell or one wheel much hotter than the others. A failing diff or bearing can lock a wheel. Never work under the car on just the jack.",
+        "keywords": "whine whining wub wubwub hum humming drone droning rear back diff differential bearing tyre tyres noise road speed axle lift off",
+        "checks": [
+            {
+                "part": "diff",
+                "title": "Check the diff oil first",
+                "how": "With the car level and cold, check the level at the fill plug. Let a little oil out into a clean tub and look for metal. Fine grey paste is normal. Flakes or glitter are not.",
+                "fix": "Metal in the oil means don't drive it: have the diff rebuilt or replaced. If it was only low, top up with the oil named in the workshop manual and find the leak."
+            },
+            {
+                "part": "diff-seals",
+                "title": "Find out where the oil went",
+                "how": "Look for wet patches where the two driveshafts and the propshaft go into the diff.",
+                "fix": "Replace the leaking seal, then recheck the level after a week."
+            },
+            {
+                "part": "wheels",
+                "title": "Feel the tyres",
+                "how": "Run your hand round the tread both ways, inner edge too. Smooth one way and sharp the other means uneven wear, which drones. The noise often changes on smoother tarmac.",
+                "fix": "If all four are the same size and the tread direction allows it, swap front to back. If the noise moves, it's the tyres."
+            },
+            {
+                "part": "rear-toe-links",
+                "title": "Check the rear alignment",
+                "how": "Out-of-line wheels wear the tyres unevenly. The wear keeps droning after the alignment is fixed.",
+                "fix": "Get all four wheels aligned before fitting new tyres. If the rear won't adjust into range, look for a seized adjuster, worn bush or bent arm."
+            },
+            {
+                "part": "diff",
+                "title": "Lift off and listen",
+                "how": "On a quiet, flat road, hold a steady speed until you hear it, then lift off. Listen to the first second only.",
+                "fix": "If it changes straight away, suspect the diff. If it only fades as the car slows, it could still be a tyre, a bearing or the diff."
+            },
+            {
+                "part": "wheel-hubs",
+                "title": "Spin each rear wheel",
+                "how": "Chock the front wheels, put the rear on axle stands, release the parking brake and select neutral. Turn each wheel with a hand on the spring, then the diff. Rock it top to bottom for play.",
+                "fix": "Replace the bearing on the side that grumbles or has play. Not changing in bends doesn't rule a bearing out."
+            },
+            {
+                "part": "prop-coupling",
+                "title": "Check the propshaft",
+                "how": "Look for cracked rubber couplings and play in the centre bearing. Try to move the shaft up and down where it meets the diff.",
+                "fix": "Replace worn couplings. Up-and-down play at the diff means worn diff bearings."
             }
         ]
     },

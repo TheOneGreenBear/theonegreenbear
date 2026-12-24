@@ -1509,11 +1509,11 @@
         "specs": [
             {
                 "label": "Front alignment",
-                "value": "Toe +0.22°, castor 6.61°"
+                "value": "Total toe +0.22°, castor left 6.88°, right 6.33°"
             },
             {
                 "label": "Front camber",
-                "value": "Left -0.20°, right -0.40°"
+                "value": "Left -0.60°, right -0.20° (each within 0.75°)"
             }
         ]
     },
