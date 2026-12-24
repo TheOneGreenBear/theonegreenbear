@@ -31,6 +31,23 @@ test('the owner can open every admin page', function (string $route) {
     $this->actingAs(siteOwner())->get(route($route))->assertOk();
 })->with('admin pages');
 
+test('signing up with the owner\'s address gives no access until it is verified', function () {
+    $impostor = siteOwner(['email_verified_at' => null]);
+    $draft = Post::factory()->create(['published_at' => null]);
+
+    expect($impostor->isOwner())->toBeFalse();
+
+    $this->actingAs($impostor);
+    $this->get(route('admin.overview'))->assertRedirect(route('verification.notice'));
+    $this->get(route('spotify.connect'))->assertRedirect(route('verification.notice'));
+    $this->post(route('spotify.disconnect'))->assertRedirect(route('verification.notice'));
+    $this->get(route('blog.show', $draft))->assertNotFound();
+    Volt::test('admin.settings')->assertForbidden();
+
+    Setting::put('maintenance.enabled', true);
+    $this->get(route('about'))->assertStatus(503);
+});
+
 test('the overview lists what needs attention', function () {
     $post = Post::factory()->create();
     $post->comments()->create(['user_id' => User::factory()->create()->id, 'body' => 'Waiting']);

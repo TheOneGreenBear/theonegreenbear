@@ -47,10 +47,12 @@ class AppServiceProvider extends ServiceProvider
             : Password::min(8));
 
         // The site owner (SITE_OWNER_EMAIL) can use owner-only actions such as connecting Spotify.
+        // The address must be verified: anyone can type it into the sign-up form, but only the
+        // owner can open the email sent to it.
         Gate::define('site-owner', function (User $user): bool {
             $owner = config('site.owner_email');
 
-            return filled($owner) && strcasecmp($user->email, $owner) === 0;
+            return filled($owner) && strcasecmp($user->email, $owner) === 0 && $user->hasVerifiedEmail();
         });
 
         // Short names in the database for things visitors can favourite, react to or comment on,

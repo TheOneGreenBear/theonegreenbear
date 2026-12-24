@@ -91,7 +91,7 @@ Route::middleware(['auth'])->group(function () {
 /*
 | Owner-only
 */
-Route::middleware(['auth', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
+Route::middleware(['auth', 'verified', 'can:site-owner'])->prefix('spotify')->name('spotify.')->group(function () {
     Route::get('connect', [SpotifyController::class, 'connect'])->name('connect');
     Route::get('callback', [SpotifyController::class, 'callback'])->name('callback');
     Route::post('disconnect', [SpotifyController::class, 'disconnect'])->name('disconnect');
