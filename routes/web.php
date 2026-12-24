@@ -14,6 +14,7 @@ use App\Http\Controllers\GymController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\SecurityTxtController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
 use App\Http\Controllers\UsesController;
@@ -52,6 +53,11 @@ Route::get('blog/{post}', [BlogController::class, 'show'])->name('blog.show');
 
 Volt::route('contact', 'pages.contact')->name('contact');
 Volt::route('guestbook', 'pages.guestbook')->name('guestbook');
+
+// Standard addresses: where to report a security problem, and where password managers send people
+// to change their password.
+Route::get('.well-known/security.txt', SecurityTxtController::class)->name('security.txt');
+Route::redirect('.well-known/change-password', '/settings/password');
 
 /*
 | Logged-in visitors
