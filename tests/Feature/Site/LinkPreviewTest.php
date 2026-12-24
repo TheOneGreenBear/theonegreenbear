@@ -10,7 +10,7 @@ test('every public page describes itself for link previews', function (string $r
         ->assertSee('<meta property="og:image" content="'.asset('img/social-card.jpg').'">', false)
         ->assertSee('<link rel="canonical" href="'.route($route).'">', false)
         ->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
-})->with(['about', 'projects', 'games', 'anime', 'spotify', 'gym', 'debrief', 'uses', 'blog.index', 'contact', 'guestbook', 'privacy']);
+})->with(['about', 'projects', 'games', 'anime', 'spotify', 'gym', 'debrief', 'uses', 'station', 'blog.index', 'contact', 'guestbook', 'privacy']);
 
 test('the home page has one title and one canonical address', function () {
     config(['app.url' => 'https://www.example.com']);

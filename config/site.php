@@ -80,6 +80,8 @@ return [
         'guestbook.enabled' => true,
         'comments.enabled' => true,
         'recommendations.enabled' => true,
+        // The page about the computer the site runs on; its readings also stop when this is off.
+        'station.enabled' => true,
     ],
 
     /* Social networks the settings page offers, in display order. */

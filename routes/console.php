@@ -1,6 +1,9 @@
 <?php
 
 use App\Models\ContactMessage;
+use App\Models\Setting;
+use App\Models\StationReading;
+use App\Services\Machine;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +18,13 @@ Schedule::command('site:sync mal')->hourly()->withoutOverlapping();
 Schedule::command('site:sync github')->hourly()->withoutOverlapping();
 // More often, so "now playing" stays roughly current.
 Schedule::command('site:sync spotify')->everyFiveMinutes()->withoutOverlapping();
+
+Artisan::command('site:read-gauges', function (Machine $machine) {
+    StationReading::create($machine->measure());
+    $this->info('Reading stored.');
+})->purpose('Store how the computer the site runs on is doing, for the field station page');
+
+Schedule::command('site:read-gauges')->cron('*/'.StationReading::EVERY_MINUTES.' * * * *')->when(fn () => Setting::get('station.enabled'));
 
 Artisan::command('site:forget-ip-addresses', function () {
     $this->info(ContactMessage::forgetOldIpAddresses().' IP addresses removed.');

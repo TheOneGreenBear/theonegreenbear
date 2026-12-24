@@ -8,6 +8,7 @@ use App\Models\Post;
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Models\UsesItem;
+use App\Support\SitePages;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -18,23 +19,6 @@ use Illuminate\Support\Str;
  */
 class SearchIndex
 {
-    /** Public pages: route => name and what's there. */
-    public const PAGES = [
-        'home' => ['Home', 'Back to the start'],
-        'about' => ['About', 'Who I am and what I\'m up to now'],
-        'projects' => ['Projects', 'Things I\'ve built'],
-        'blog.index' => ['Blog', 'Notes, write-ups and the odd rant'],
-        'games' => ['Games', 'What I\'ve been playing'],
-        'anime' => ['Anime', 'What I\'m watching and what I\'ve watched'],
-        'spotify' => ['Spotify', 'What I\'m listening to'],
-        'gym' => ['Gym', 'Sessions, lifts and personal bests'],
-        'debrief' => ['Debrief', 'The year in review'],
-        'uses' => ['Uses', 'Hardware, software and desk kit'],
-        'guestbook' => ['Guestbook', 'Leave a note'],
-        'contact' => ['Contact', 'Send me a message'],
-        'privacy' => ['Privacy', 'What this site knows about you'],
-    ];
-
     private const ACCOUNT_PAGES = [
         'dashboard' => ['Your file', 'Favourites, comments and recommendations'],
         'recommend' => ['Recommend', 'Something I should watch, play or listen to'],
@@ -65,7 +49,7 @@ class SearchIndex
     public function groupsFor(?User $user): array
     {
         $groups = [
-            $this->group(__('Pages'), $this->pages(self::PAGES + ($user ? self::ACCOUNT_PAGES : [])), start: true),
+            $this->group(__('Pages'), $this->pages(SitePages::all() + ($user ? self::ACCOUNT_PAGES : [])), start: true),
             $this->group(__('Admin'), $this->pages($user?->can('site-owner') ? self::ADMIN_PAGES : []), start: true),
             $this->group(__('Posts'), $this->posts()),
             $this->group(__('Projects'), $this->projects()),

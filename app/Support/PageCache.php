@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\ContactMessage;
 use App\Models\ServiceToken;
+use App\Models\StationReading;
 use App\Models\SyncRun;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -25,6 +26,8 @@ class PageCache
     public const IGNORED_MODELS = [
         ContactMessage::class,
         ServiceToken::class,
+        // One arrives every few minutes; the station page catches up when its stored copy runs out.
+        StationReading::class,
         SyncRun::class,
         User::class,
     ];
