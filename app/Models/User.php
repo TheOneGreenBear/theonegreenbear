@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
@@ -56,8 +58,21 @@ class User extends Authenticatable implements MustVerifyEmail
     protected static function booted(): void
     {
         // Comments, favourites and the rest go with the account through the database. Contact
-        // messages only lose their link there, so they are erased here too (right to erasure).
-        static::deleting(fn (User $user) => $user->contactMessages()->delete());
+        // messages only lose their link there, so they are erased here too (right to erasure),
+        // along with any unused password reset link.
+        static::deleting(function (User $user) {
+            $user->contactMessages()->delete();
+            Password::deleteToken($user);
+        });
+    }
+
+    /**
+     * Sent once the page has been returned, so the wait for the mail server doesn't show that the
+     * address has an account.
+     */
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    {
+        defer(fn () => $this->notify(new ResetPassword($token)));
     }
 
     public function contactMessages(): HasMany

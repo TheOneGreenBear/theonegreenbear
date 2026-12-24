@@ -12,6 +12,7 @@ use App\Services\MyAnimeList\MyAnimeListClient;
 use App\Services\Spotify\SpotifyClient;
 use App\Services\Steam\SteamClient;
 use App\Support\PageCache;
+use App\Support\VisitorNetwork;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
@@ -67,7 +68,6 @@ class AppServiceProvider extends ServiceProvider
         // Any saved or deleted content clears the cached public pages (see PageCache).
         Event::listen(['eloquent.saved: *', 'eloquent.deleted: *'], fn (string $event, array $models) => PageCache::flushFor($models[0]));
 
-        RateLimiter::for('contact', fn (Request $request) => Limit::perHour(5)->by($request->user()?->id ?: $request->ip()));
-        RateLimiter::for('community', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('community', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: VisitorNetwork::key($request)));
     }
 }

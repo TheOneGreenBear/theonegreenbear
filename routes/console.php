@@ -40,3 +40,5 @@ Schedule::command('site:prune-cache')->hourly();
 // Drops old sync history (see SyncRun::KEEP_DAYS) and contact messages past their retention period.
 Schedule::command('model:prune')->daily();
 Schedule::command('site:forget-ip-addresses')->daily();
+// Password reset links that were never used; they hold an email address.
+Schedule::command('auth:clear-resets')->daily();

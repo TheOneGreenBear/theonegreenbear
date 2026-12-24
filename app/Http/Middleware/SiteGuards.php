@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Setting;
+use App\Support\VisitorNetwork;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -58,7 +59,7 @@ class SiteGuards
      */
     private function throttleRegistration(Request $request, Closure $next): Response
     {
-        $perIp = 'register:'.$request->ip();
+        $perIp = 'register:'.VisitorNetwork::key($request);
         $site = 'register:site';
 
         if (RateLimiter::tooManyAttempts($perIp, config('site.limits.registrations_per_ip_per_hour'))

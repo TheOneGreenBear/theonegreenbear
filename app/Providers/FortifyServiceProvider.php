@@ -4,12 +4,20 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Http\Responses\PasswordResetFailed;
+use App\Http\Responses\PasswordResetLinkRequested;
+use App\Models\User;
+use App\Support\VisitorNetwork;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
+use Laravel\Fortify\Contracts\FailedPasswordResetResponse;
+use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\LoginRateLimiter;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -18,7 +26,9 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(SuccessfulPasswordResetLinkRequestResponse::class, PasswordResetLinkRequested::class);
+        $this->app->bind(FailedPasswordResetLinkRequestResponse::class, PasswordResetLinkRequested::class);
+        $this->app->bind(FailedPasswordResetResponse::class, PasswordResetFailed::class);
     }
 
     /**
@@ -38,6 +48,13 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::createUsersUsing(CreateNewUser::class);
+
+        // A reset link is as good as a password, so it always points at the site's own address,
+        // never at whatever host name the request claimed to be for.
+        ResetPassword::createUrlUsing(fn (User $user, string $token) => rtrim(config('app.url'), '/').route('password.reset', [
+            'token' => $token,
+            'email' => $user->getEmailForPasswordReset(),
+        ], absolute: false));
     }
 
     /**
@@ -59,14 +76,29 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
+        // Every account form together (log in, sign up, forgotten password and so on), set in
+        // config/fortify.php. The limits below stop guesses at one account; this one stops
+        // somebody working through a list of accounts. Logging out always works.
+        RateLimiter::for('account-forms', function (Request $request) {
+            if ($request->isMethodSafe() || $request->routeIs('logout')) {
+                return Limit::none();
+            }
+
+            $visitor = VisitorNetwork::key($request);
+
+            return [
+                Limit::perMinute(20)->by('minute|'.$visitor),
+                Limit::perHour(100)->by('hour|'.$visitor),
+            ];
         });
 
-        RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+        // The hourly limit is there because a six-digit code can be guessed given enough time.
+        RateLimiter::for('two-factor', fn (Request $request) => [
+            Limit::perMinute(5)->by('minute|'.$request->session()->get('login.id')),
+            Limit::perHour(20)->by('hour|'.$request->session()->get('login.id')),
+        ]);
 
-            return Limit::perMinute(5)->by($throttleKey);
-        });
+        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
+            ->by(app(LoginRateLimiter::class)->throttleKeyFor($request)));
     }
 }
