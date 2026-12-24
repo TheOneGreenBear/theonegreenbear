@@ -31,6 +31,9 @@ new #[Layout('components.layouts.site')] class extends Component {
             'password' => $validated['password'],
         ]);
 
+        // The new password signs out every other device; this renews "remember me" on this one.
+        Auth::logoutOtherDevices($validated['password']);
+
         $this->reset('current_password', 'password', 'password_confirmation');
 
         $this->dispatch('password-updated');
@@ -41,7 +44,7 @@ new #[Layout('components.layouts.site')] class extends Component {
     <x-glass-panel class="p-6 md:p-10">
     @include('partials.settings-heading')
 
-    <x-settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
+    <x-settings.layout :heading="__('Update password')" :subheading="__('Use a long, random password. Changing it signs you out everywhere else.')">
         <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6">
             <flux:input
                 wire:model="current_password"

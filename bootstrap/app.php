@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Ties each login to the password it was made with, so changing or resetting a password
+        // signs out every other device, "remember me" included.
+        $middleware->authenticateSessions();
+
         $middleware->web(append: [
             SiteGuards::class,
             SecurityHeaders::class,
