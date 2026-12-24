@@ -8,7 +8,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('components.layouts.site')] #[Title('Recommend something')] class extends Component {
+new #[Layout('components.layouts.site', ['description' => 'Something I should watch, play or listen to? Send it over.'])] #[Title('Recommend something')] class extends Component {
     public string $category = 'anime';
     public string $title = '';
     public string $url = '';

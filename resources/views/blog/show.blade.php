@@ -1,16 +1,14 @@
-<x-layouts.site :title="$post->title" :description="$post->summary()">
+<x-layouts.site :title="$post->title" :description="$post->summary()" :image="$post->cover_url" type="article">
     @push('head')
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('feed') }}">
-        <meta property="og:type" content="article">
-        <meta property="og:title" content="{{ $post->title }}">
-        <meta property="og:description" content="{{ $post->summary() }}">
-        <meta property="og:url" content="{{ route('blog.show', $post) }}">
-        @if ($post->cover_url)
-            <meta property="og:image" content="{{ $post->cover_url }}">
-        @endif
         @if ($post->isPublished())
             <meta property="article:published_time" content="{{ $post->published_at->toIso8601String() }}">
+            <script type="application/ld+json">{{ $post->structuredData() }}</script>
         @endif
+    @endpush
+
+    @push('under-nav')
+        <div class="reading-progress" aria-hidden="true"></div>
     @endpush
 
     <x-glass-panel class="w-full max-w-4xl p-6 md:p-10">
@@ -35,8 +33,24 @@
             </span>
         @endif
 
-        <article class="file-prose">
-            {{ $post->html() }}
+        @if (count($article->headings) >= 3)
+            <nav aria-labelledby="contents-heading" class="mb-10 border border-ink/15 bg-sand/60 p-5 font-mono md:p-6">
+                <h2 id="contents-heading" class="text-[10px] uppercase tracking-[0.3em] text-ink/60">{{ __('Contents') }}</h2>
+                <ol class="mt-4 space-y-2 text-xs">
+                    @foreach ($article->headings as $heading)
+                        <li class="{{ $heading['level'] === 3 ? 'pl-9' : '' }}">
+                            <a href="#{{ $heading['id'] }}" class="group flex gap-3 text-ink/80 transition hover:text-azuki">
+                                <span class="w-6 shrink-0 text-ink/40 group-hover:text-azuki" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span>{{ $heading['title'] }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+            </nav>
+        @endif
+
+        <article class="file-prose" data-article>
+            {{ $article->html }}
         </article>
 
         <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-ink/15 py-5">
@@ -57,6 +71,17 @@
                 </div>
             @endif
         </div>
+
+        @if ($related->isNotEmpty())
+            <section class="mt-12" aria-labelledby="related-heading">
+                <h2 id="related-heading" class="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/60">{{ __('Related files') }}</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    @foreach ($related as $other)
+                        <x-post-card :post="$other" :index="$loop->index" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
 
         @if ($newer || $older)
             <nav class="mt-8 grid gap-4 font-mono sm:grid-cols-2" aria-label="{{ __('More posts') }}">

@@ -8,11 +8,13 @@
         $links[] = ['route' => 'two-factor.show', 'label' => __('Two-Factor Auth')];
     }
 
+    $links[] = ['route' => 'passkeys.edit', 'label' => __('Passkeys')];
+    $links[] = ['route' => 'devices.edit', 'label' => __('Devices')];
     $links[] = ['route' => 'data.edit', 'label' => __('Your data')];
 @endphp
 
 <div class="flex items-start gap-10 max-md:flex-col max-md:gap-6">
-    <nav class="no-scrollbar flex w-full gap-1 md:w-[200px] md:flex-col max-md:overflow-x-auto">
+    <nav class="flex w-full flex-wrap gap-1 md:w-[200px] md:flex-col">
         @foreach ($links as $link)
             @php($active = request()->routeIs($link['route']))
             <a

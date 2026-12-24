@@ -16,11 +16,17 @@ Flux and Tailwind CSS.
 | Spotify | `/spotify` | Now playing and top tracks (synced) |
 | Gym | `/gym` | Training log, 12-week consistency strip, personal bests |
 | Uses | `/uses` | Hardware, software and desk kit |
-| Blog | `/blog`, `/blog/tag/{tag}`, `/feed` | Markdown posts with tags, search, RSS, reactions and comments |
+| Blog | `/blog`, `/blog/tag/{tag}`, `/feed` | Markdown posts with a contents list, coloured code, tags, search, RSS, reactions and comments |
 | Guestbook | `/guestbook` | Notes from logged-in visitors (moderated) |
 | Contact | `/contact` | Contact form (rate limited, honeypot, stored + optional email) |
+| Debrief | `/debrief`, `/debrief/{year}` | A year in numbers: an activity calendar, biggest gains, best shows, most played games and music |
+| Field station | `/station` | The computer the site runs on: temperature, load, memory, uptime and when each sync last ran |
 
-`/sitemap.xml` lists the public pages and published posts.
+`/sitemap.xml` lists the public pages and published posts. Ctrl+K (or `/`) opens quick search from any
+page.
+
+Steam, MyAnimeList and GitHub only say how things stand now, so the syncs also keep a **daily log** of
+what moved on each day. The debrief is built from it: a year is complete if the site ran all through it.
 
 ## Accounts
 
@@ -43,7 +49,7 @@ Comments and guestbook notes wait for approval before they are public.
 - **Users**: search, verify, suspend, remove content or delete accounts
 - **Integrations**: sync status per provider and "Sync now"
 - **Site settings**: About and Now copy, social links, privacy notice details, and switches for
-  registration, comments, guestbook, recommendations and maintenance mode
+  registration, comments, guestbook, recommendations, the field station and maintenance mode
 
 ## Privacy and security
 
@@ -59,14 +65,28 @@ The site is set up for UK GDPR:
   IP addresses wiped after `SITE_KEEP_IP_ADDRESSES_DAYS` (30), both by the daily scheduler.
 - **No tracking**: only strictly necessary cookies, so no cookie banner.
 
-Security: security headers on every page (HSTS on an `https://` production site), secure session
-cookies when `APP_URL` is `https://`, 10+ character passwords checked against known breaches in
-production, rate-limited log-in, contact and community actions, and escaped Markdown. The admin
-overview warns about debug mode on the live site, a non-HTTPS `APP_URL`, the owner not using
+Security:
+
+- **Pages**: security headers (HSTS on an `https://` production site), secure session cookies when
+  `APP_URL` is `https://`, escaped Markdown, and a content security policy that only runs the site's
+  own scripts. New code therefore can't use inline `<script>` tags or `onclick` attributes: put it in
+  `resources/js`. Something from another host has to be allowed in `App\Support\ContentSecurityPolicy`.
+  If the policy ever breaks a page, `SITE_CSP_REPORT_ONLY=true` switches it to just logging.
+- **Accounts**: 10+ character passwords checked against known breaches in production, two-factor
+  authentication, and passkeys (Settings > Passkeys). Changing the password signs out every other
+  device; Settings > Devices lists them. People get an email when their account is used in a new
+  browser, when their password or email address changes, when a passkey is added and when two-factor
+  authentication is switched off.
+- **Limits** on log-in, sign-up, contact and community actions, per visitor and for the whole site.
+- **Packages**: a weekly check for known vulnerabilities, weekly update pull requests, and no code of
+  their own while they are being installed (`.npmrc`).
+
+The admin overview warns about debug mode on the live site, a non-HTTPS `APP_URL`, the owner not using
 two-factor authentication, and an unfinished privacy notice.
 
 For the live site, set `APP_ENV=production` and `APP_DEBUG=false`, and turn on two-factor
-authentication for the owner account.
+authentication for the owner account. Report a security problem as described in
+`/.well-known/security.txt`.
 
 ## Setup
 
@@ -80,6 +100,10 @@ php artisan migrate
 Set `SITE_OWNER_EMAIL`, then register with that email to get the admin area. The provider keys in
 `.env.example` turn on each sync. Contact-form emails use the normal `MAIL_*` settings and go to
 `SITE_CONTACT_EMAIL` (or the owner email).
+
+Passkeys only work on the address in `APP_URL` (with or without `www.`), port included, and only over
+HTTPS or on `localhost`. With `php artisan serve` that means `APP_URL=http://localhost:8000`, opened under
+that name.
 
 Syncs and housekeeping run from the scheduler, so production needs the usual cron entry:
 

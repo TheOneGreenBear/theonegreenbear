@@ -32,6 +32,7 @@ class AnimeEntry extends Model
         'episodes_watched',
         'is_rewatching',
         'list_updated_at',
+        'finished_on',
     ];
 
     protected function casts(): array
@@ -44,6 +45,7 @@ class AnimeEntry extends Model
             'episodes_watched' => 'integer',
             'is_rewatching' => 'boolean',
             'list_updated_at' => 'datetime',
+            'finished_on' => 'date',
         ];
     }
 

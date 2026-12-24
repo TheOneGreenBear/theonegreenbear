@@ -1,7 +1,11 @@
 @props([
     'title' => null,
-    // Meta description for search results and link previews; the About tagline when not given.
+    // For search results and link previews (see partials/meta): a description (the About tagline when
+    // not given), an image, the kind of page, and the page number of a list.
     'description' => null,
+    'image' => null,
+    'type' => 'website',
+    'page' => 1,
     // Centre the content vertically (single forms like login). Content pages align to the top, so their
     // heading and tabs stay put when the content below changes height.
     'centered' => false,
@@ -10,7 +14,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        @include('partials.head', ['forceDark' => true, 'description' => $description])
+        @include('partials.head', ['forceDark' => true])
         @stack('head')
     </head>
     {{-- Same framed look as the home page: a fog-paper window over the drifting fog, navbar on top, grain over everything. --}}
@@ -25,6 +29,7 @@
             <div class="relative flex min-h-full flex-col">
                 <div class="sticky top-0 z-40">
                     <x-navbar />
+                    @stack('under-nav')
                 </div>
 
                 @if (session('favourite_status'))
@@ -41,6 +46,8 @@
                 </main>
             </div>
         </div>
+
+        <x-quick-search />
 
         @fluxScripts
     </body>

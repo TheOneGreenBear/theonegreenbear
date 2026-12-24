@@ -8,3 +8,15 @@ Type=oneshot
 User=www-data
 UMask=0002
 ExecStart=/usr/bin/php /srv/theonegreenbear/current/artisan schedule:run --no-interaction
+# It only needs to write to the database and the logs. (Leave /proc and /sys readable: the field
+# station's gauges are in there.)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/theonegreenbear/shared
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes

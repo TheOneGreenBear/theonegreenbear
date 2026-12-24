@@ -26,6 +26,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     public bool $guestbook = true;
     public bool $comments = true;
     public bool $recommendations = true;
+    public bool $station = true;
     public bool $maintenance = false;
     public string $maintenanceMessage = '';
 
@@ -49,6 +50,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
         $this->guestbook = (bool) Setting::get('guestbook.enabled');
         $this->comments = (bool) Setting::get('comments.enabled');
         $this->recommendations = (bool) Setting::get('recommendations.enabled');
+        $this->station = (bool) Setting::get('station.enabled');
         $this->maintenance = (bool) Setting::get('maintenance.enabled');
         $this->maintenanceMessage = (string) Setting::get('maintenance.message');
     }
@@ -119,6 +121,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
             'guestbook.enabled' => $this->guestbook,
             'comments.enabled' => $this->comments,
             'recommendations.enabled' => $this->recommendations,
+            'station.enabled' => $this->station,
             'maintenance.enabled' => $this->maintenance,
             'maintenance.message' => $this->maintenanceMessage,
         ]);
@@ -197,6 +200,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
         <flux:switch wire:model="comments" :label="__('Allow blog comments')" align="left" />
         <flux:switch wire:model="guestbook" :label="__('Allow guestbook signing')" align="left" />
         <flux:switch wire:model="recommendations" :label="__('Allow recommendations')" align="left" />
+        <flux:switch wire:model="station" :label="__('Show the field station')" :description="__('A public page with the temperature, load and uptime of the computer this site runs on. No names, addresses or versions.')" align="left" />
 
         <flux:separator />
 

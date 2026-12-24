@@ -1,6 +1,8 @@
 @props(['repo', 'large' => false, 'index' => 0])
 
-<article style="--i: {{ min($index, 15) }}" class="card-lift group flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand">
+{{-- Quick search links to a card by its id. The Projects page repeats the cards in its language tabs, so
+     only the first one (in "All") gets it. --}}
+<article @once("project-{$repo->id}") id="project-{{ $repo->id }}" @endonce style="--i: {{ min($index, 15) }}" class="jump-target card-lift group flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand">
     {{-- Dark banner tinted with the project's language colour, in place of an image. --}}
     <a href="{{ $repo->html_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"
        class="relative flex {{ $large ? 'aspect-[3/1]' : 'aspect-[5/2]' }} items-center justify-center overflow-hidden border-b border-ink/10"
@@ -57,7 +59,10 @@
             @if ($repo->homepage)
                 <a href="{{ $repo->homepage }}" target="_blank" rel="noopener" class="rounded-sm bg-azuki px-2 py-1 text-paper transition hover:bg-azuki/80">{{ __('Live site') }}</a>
             @endif
-            <span class="ml-auto"><livewire:favourite-button :item="$repo" compact :key="'fav-repo-'.$repo->id" /></span>
+            {{-- Only when logged in: the logged-out page is cached, so it can't hold a live component. --}}
+            @auth
+                <span class="ml-auto"><livewire:favourite-button :item="$repo" compact :key="'fav-repo-'.$repo->id" /></span>
+            @endauth
         </div>
     </div>
 </article>

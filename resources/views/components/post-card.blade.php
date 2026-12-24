@@ -3,7 +3,7 @@
 <article style="--i: {{ min($index, 15) }}" class="card-lift group relative flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand {{ $large ? 'md:col-span-2 lg:col-span-2' : '' }}">
     @if ($post->cover_url)
         <span class="dither block {{ $large ? 'aspect-[21/9]' : 'aspect-[16/9]' }} w-full bg-sand-dark">
-            <img src="{{ $post->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.style.visibility='hidden'">
+            <img src="{{ $post->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover" data-hide-broken>
         </span>
     @endif
 

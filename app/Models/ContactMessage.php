@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\HtmlString;
 
 class ContactMessage extends Model
 {
@@ -21,6 +22,16 @@ class ContactMessage extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * The message exactly as it was typed, for the HTML email: line breaks kept, everything else
+     * plain text. Every line ends in <br>, because a blank line would let the Markdown mail
+     * template read the rest as formatting, remote images and links included.
+     */
+    public function bodyAsHtml(): HtmlString
+    {
+        return new HtmlString(preg_replace('/\R/u', "<br>\n", e($this->body)));
     }
 
     public function scopeUnread(Builder $query): Builder

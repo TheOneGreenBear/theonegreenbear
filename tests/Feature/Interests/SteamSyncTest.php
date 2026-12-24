@@ -1,6 +1,9 @@
 <?php
 
 use App\Models\SteamGame;
+use App\Models\SyncRun;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
@@ -80,6 +83,19 @@ test('a failed request keeps the existing games', function () {
     $this->artisan('site:sync steam')->assertFailed();
 
     expect(SteamGame::firstWhere('appid', 10)->playtime_2weeks)->toBe(120);
+});
+
+test('the api key never ends up in the sync history or the log', function () {
+    config(['services.steam.key' => 'made-up-steam-key']);
+    Exceptions::fake();
+    Http::fake(['api.steampowered.com/*' => Http::failedConnection()]);
+
+    $this->artisan('site:sync steam')->assertFailed();
+
+    expect(SyncRun::sole()->error)
+        ->toContain('Could not resolve host: api.steampowered.com')
+        ->not->toContain('made-up-steam-key');
+    Exceptions::assertReported(fn (ConnectionException $e) => ! str_contains((string) $e, 'made-up-steam-key'));
 });
 
 test('unknown providers are rejected', function () {

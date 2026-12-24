@@ -1,10 +1,13 @@
 <?php
 
 use App\Livewire\Actions\Logout;
+use App\Livewire\Concerns\ChecksPassword;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Volt\Component;
 
 new class extends Component {
+    use ChecksPassword;
+
     public string $password = '';
 
     /**
@@ -12,9 +15,7 @@ new class extends Component {
      */
     public function deleteUser(Logout $logout): void
     {
-        $this->validate([
-            'password' => ['required', 'string', 'current_password'],
-        ]);
+        $this->checkPassword('password');
 
         tap(Auth::user(), $logout(...))->delete();
 

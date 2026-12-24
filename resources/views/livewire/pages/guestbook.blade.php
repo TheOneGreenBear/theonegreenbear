@@ -8,7 +8,7 @@ use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 use Livewire\WithPagination;
 
-new #[Layout('components.layouts.site')] #[Title('Guestbook')] class extends Component {
+new #[Layout('components.layouts.site', ['description' => 'Leave a note. Say hi, share a rec, sign your name.'])] #[Title('Guestbook')] class extends Component {
     use WithPagination;
 
     public string $body = '';

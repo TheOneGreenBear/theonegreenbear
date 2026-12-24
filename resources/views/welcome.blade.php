@@ -3,17 +3,13 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ config('app.name') }}</title>
-        <meta name="description" content="{{ $about['tagline'] }}">
+        @include('partials.meta', ['description' => $about['tagline']])
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('feed') }}">
 
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|bodoni-moda:500,700" rel="stylesheet" />
-
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @include('partials.assets')
     </head>
     
 <body class="grain antialiased h-screen w-full relative overflow-hidden bg-sand text-ink">
@@ -76,10 +72,10 @@
 
             <!-- The bear: blurred grey ghost behind, the green bear in front, corner brackets around it. -->
             <div class="relative order-1 mx-auto md:order-2" style="width: min(380px, 62vw, 40vh);">
-                <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="" aria-hidden="true" class="bear-ghost pointer-events-none absolute inset-0 w-full translate-x-[14%] translate-y-[4%] scale-125">
+                <x-bear large aria-hidden="true" class="bear-ghost pointer-events-none absolute inset-0 w-full translate-x-[14%] translate-y-[4%] scale-125" />
 
                 <div class="parallax-logo relative">
-                    <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" id="parallax-logo" alt="" class="w-full">
+                    <x-bear large id="parallax-logo" fetchpriority="high" class="w-full" />
                 </div>
 
                 <span class="absolute -top-4 -left-4 size-4 border-t border-l border-ink/60" aria-hidden="true"></span>
@@ -189,6 +185,7 @@
                         </li>
                     @endforeach
                 </ol>
+                <a href="{{ route('debrief') }}" class="mt-6 inline-block font-mono text-xs uppercase tracking-[0.2em] text-azuki underline underline-offset-4">{{ __('The whole year') }} &rarr;</a>
             </div>
 
             <!-- scroll down arrow -->
@@ -261,4 +258,6 @@
 
     </div>
     </div>
+
+    <x-quick-search />
 </body>

@@ -10,14 +10,11 @@ class GamesController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $mostPlayed = SteamGame::visible()->where('playtime_forever', '>', 0)
-            ->orderByDesc('playtime_forever')
-            ->limit(10)
-            ->get();
+        $mostPlayed = SteamGame::visible()->mostPlayed()->get();
 
         return view('games', [
             'recent' => SteamGame::visible()->recentlyPlayed()->get(),
-            'pinned' => SteamGame::visible()->where('is_pinned', true)->orderBy('name')->get(),
+            'pinned' => SteamGame::visible()->pinned()->get(),
             'mostPlayed' => $mostPlayed,
             'maxMinutes' => max(1, (int) $mostPlayed->max('playtime_forever')),
             'gameCount' => SteamGame::visible()->count(),

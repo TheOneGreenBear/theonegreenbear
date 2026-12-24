@@ -21,4 +21,9 @@ trait Curatable
     {
         return $query->where($this->qualifyColumn('is_hidden'), false);
     }
+
+    public function isPubliclyVisible(): bool
+    {
+        return ! $this->is_hidden;
+    }
 }

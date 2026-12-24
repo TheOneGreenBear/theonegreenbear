@@ -34,7 +34,7 @@
                     <span class="absolute -top-px -left-px size-3 border-t-2 border-l-2 border-ink" aria-hidden="true"></span>
                     <span class="absolute -right-px -bottom-px size-3 border-r-2 border-b-2 border-ink" aria-hidden="true"></span>
 
-                    <img src="{{ asset('img/TheOneGreenBearLogo.png') }}" alt="" class="mx-auto w-32">
+                    <x-bear class="mx-auto w-32" />
 
                     <dl class="mt-6 space-y-3 text-xs">
                         @if ($role)

@@ -6,13 +6,16 @@ use App\Support\PageCache;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as IlluminateResponse;
-use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Serves a stored copy of a public page to logged-out visitors, and stores the page the first
  * time it's built. Only use it on pages whose logged-out version is the same for everyone, so
  * not on pages with Livewire components (their state is per visitor).
+ *
+ * A page with any query string is built fresh and never stored, so made-up addresses can't fill
+ * the cache. Lists split into numbered pages use "page-cache:paginated", which also stores ?page=2
+ * and so on; their controllers answer 404 past the last page, and only real pages are stored.
  *
  * The page is stored in terminate(), once the response is complete: Livewire adds its script
  * tag after the middleware has run, and the cached copy needs it too (it also starts Alpine).
@@ -22,23 +25,21 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class CachePublicPage
 {
-    /** Query parameters a cached page may have; anything else is built fresh and not stored. */
-    private const ALLOWED_QUERY = ['page'];
-
     private const TOKEN_PLACEHOLDER = '__PAGE_CACHE_CSRF_TOKEN__';
 
-    /** Request attribute holding the cache key of a page to store once it's complete. */
+    /** Request attribute holding the key and version of a page to store once it's complete. */
     private const STORE_AS = 'page_cache.store_as';
 
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string $paginated = ''): Response
     {
-        if (! $this->cacheable($request)) {
+        if (! $this->cacheable($request, $paginated === 'paginated')) {
             return $next($request);
         }
 
         $key = PageCache::key($request);
+        $version = PageCache::version();
 
-        if ($cached = Cache::get($key)) {
+        if ($cached = PageCache::get($key)) {
             return response(str_replace(self::TOKEN_PLACEHOLDER, $this->token($request), $cached['body']), 200, [
                 'Content-Type' => $cached['type'],
                 'X-Page-Cache' => 'HIT',
@@ -48,7 +49,7 @@ class CachePublicPage
         $response = $next($request);
 
         if ($response instanceof IlluminateResponse && $response->getStatusCode() === 200) {
-            $request->attributes->set(self::STORE_AS, $key);
+            $request->attributes->set(self::STORE_AS, [$key, $version]);
             $response->headers->set('X-Page-Cache', 'MISS');
         }
 
@@ -58,27 +59,37 @@ class CachePublicPage
     /** Runs after the response has been sent: store the finished page. */
     public function terminate(Request $request, Response $response): void
     {
-        $key = $request->attributes->get(self::STORE_AS);
+        [$key, $version] = $request->attributes->get(self::STORE_AS, [null, null]);
         $token = $this->token($request);
 
         if (! $key || $token === '' || ! $response instanceof IlluminateResponse || $response->getStatusCode() !== 200) {
             return;
         }
 
-        Cache::put($key, [
-            'body' => str_replace($token, self::TOKEN_PLACEHOLDER, $response->getContent()),
-            'type' => $response->headers->get('Content-Type', 'text/html; charset=UTF-8'),
-        ], config('site.page_cache.seconds'));
+        PageCache::put(
+            $key,
+            $version,
+            body: str_replace($token, self::TOKEN_PLACEHOLDER, $response->getContent()),
+            type: $response->headers->get('Content-Type', 'text/html; charset=UTF-8'),
+        );
     }
 
-    private function cacheable(Request $request): bool
+    private function cacheable(Request $request, bool $paginated): bool
     {
         return PageCache::enabled()
             && $request->isMethod('GET')
             && ! $request->user()
-            && array_diff(array_keys($request->query()), self::ALLOWED_QUERY) === []
+            && ($request->query() === [] || ($paginated && $this->hasOnlyPageNumber($request)))
             // A one-off message (e.g. "saved") is being shown, so this page isn't the usual one.
             && empty($request->session()->get('_flash.old'));
+    }
+
+    /** Whether the query string is exactly one plain page number (?page=2, not ?page=02 or ?page[]=2). */
+    private function hasOnlyPageNumber(Request $request): bool
+    {
+        return array_keys($request->query()) === ['page']
+            && is_string($request->query('page'))
+            && preg_match('/^[1-9]\d{0,5}$/', $request->query('page')) === 1;
     }
 
     private function token(Request $request): string

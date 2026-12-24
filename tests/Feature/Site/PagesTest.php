@@ -10,7 +10,7 @@ use App\Models\Workout;
 
 test('every public page loads for guests', function (string $route) {
     $this->get(route($route))->assertOk();
-})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'uses', 'blog.index', 'contact', 'guestbook']);
+})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'debrief', 'uses', 'station', 'blog.index', 'contact', 'guestbook']);
 
 test('now redirects to the now section of the about page', function () {
     $this->get('/now')->assertRedirect('/about#now');
@@ -81,6 +81,20 @@ test('pinned projects lead with the owner note', function () {
     GithubRepo::create(['github_id' => 1, 'name' => 'Pinned-Repo', 'full_name' => 'example/Pinned-Repo', 'html_url' => 'https://github.com/example/a', 'topics' => [], 'is_pinned' => true, 'owner_note' => 'My favourite build']);
 
     $this->get(route('projects'))->assertSee('Featured')->assertSee('My favourite build');
+});
+
+test('security.txt says where to report a problem and never goes out of date', function () {
+    $this->travelTo('2031-03-10 15:30:00');
+
+    $this->get('/.well-known/security.txt')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+        ->assertSee('Contact: '.route('contact'))
+        ->assertSee('Expires: 2031-09-10T00:00:00Z');
+});
+
+test('password managers are sent to the change password page', function () {
+    $this->get('/.well-known/change-password')->assertRedirect(route('user-password.edit'));
 });
 
 test('the sitemap lists pages and published posts only', function () {

@@ -3,7 +3,7 @@
 
 **From:** {{ $contactMessage->name }} ({{ $contactMessage->email }})
 
-{{ $contactMessage->body }}
+<p>{{ $contactMessage->bodyAsHtml() }}</p>
 
 <x-mail::button :url="route('admin.messages')">
 Open the inbox

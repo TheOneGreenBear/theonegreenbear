@@ -45,7 +45,7 @@ test('the admin sidebar shows the site name and logo, not the starter kit', func
 
     $this->actingAs(siteOwner())
         ->get(route('admin.integrations'))
-        ->assertSee(['TheOneGreenBear', 'img/TheOneGreenBearLogo.png'])
+        ->assertSee(['TheOneGreenBear', 'img/bear-256.webp'])
         ->assertDontSee('Laravel Starter Kit');
 });
 test('the owner sees the last run status, item count and error', function () {

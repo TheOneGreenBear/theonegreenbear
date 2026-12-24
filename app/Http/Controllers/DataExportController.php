@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -28,7 +29,7 @@ class DataExportController extends Controller
     /** @return array<string, mixed> */
     public static function for(User $user): array
     {
-        $user->load(['comments.commentable', 'guestbookEntries', 'favourites.favouritable', 'reactions.reactable', 'recommendations', 'contactMessages']);
+        $user->load(['passkeys', 'comments.commentable', 'guestbookEntries', 'favourites.favouritable', 'reactions.reactable', 'recommendations', 'contactMessages']);
 
         return [
             'exported_at' => now()->toIso8601String(),
@@ -39,6 +40,16 @@ class DataExportController extends Controller
                 'two_factor_enabled' => $user->two_factor_confirmed_at !== null,
                 'created_at' => $user->created_at?->toIso8601String(),
             ],
+            'devices' => $user->sessions()->orderByDesc('last_activity')->get()->map(fn (object $session) => [
+                'browser' => $session->user_agent,
+                'ip_address' => $session->ip_address,
+                'last_active_at' => Carbon::createFromTimestamp($session->last_activity)->toIso8601String(),
+            ]),
+            'passkeys' => $user->passkeys->map(fn ($passkey) => [
+                'name' => $passkey->name,
+                'created_at' => $passkey->created_at?->toIso8601String(),
+                'last_used_at' => $passkey->last_used_at?->toIso8601String(),
+            ]),
             'comments' => $user->comments->map(fn ($comment) => [
                 'on' => self::label($comment->commentable),
                 'body' => $comment->body,
@@ -80,8 +91,9 @@ class DataExportController extends Controller
         ];
     }
 
+    /** The item's name, or null when it has been deleted or taken off the site since. */
     private static function label(?Model $item): ?string
     {
-        return $item && method_exists($item, 'favouriteLabel') ? $item->favouriteLabel() : null;
+        return $item?->isPubliclyVisible() ? $item->favouriteLabel() : null;
     }
 }
