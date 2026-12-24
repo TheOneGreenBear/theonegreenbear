@@ -242,12 +242,16 @@
         "system": "engine",
         "name": "Engine block",
         "where": "Middle of the engine bay, mounted front to back.",
-        "does": "Holds the crankshaft and four cylinders. This is the 2.2 four-cylinder diesel, engine code 224DT (DW12C).",
+        "does": "Holds the crankshaft and four cylinders. This is the 2.2 four-cylinder diesel, engine code 224DT (DW12C). Jaguar calls it the AJ-i4D.",
         "signs": "Heavy knocking that rises with revs is serious. Stop the engine.",
         "specs": [
             {
                 "label": "Size",
                 "value": "2,179 cc, four cylinders, 15.8:1 compression"
+            },
+            {
+                "label": "Output",
+                "value": "190 PS, 450 Nm (332 lb ft)"
             }
         ]
     },
@@ -927,7 +931,7 @@
     "starter": {
         "system": "electrical",
         "name": "Starter motor",
-        "where": "Side of the engine, where it meets the gearbox.",
+        "where": "Passenger side of the engine by the gearbox, hidden under a moulded rubber cover.",
         "does": "Turns the engine to start it.",
         "signs": "A single click, or nothing, with a good battery."
     },
