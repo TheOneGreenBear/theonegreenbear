@@ -2,6 +2,7 @@
 
 namespace App\Services\Steam;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -53,15 +54,21 @@ class SteamClient
 
     private function get(string $endpoint, array $query = []): array
     {
-        return Http::timeout(10)
-            ->retry(2, 500, throw: false)
-            ->get(self::BASE_URL.'/'.$endpoint, [
-                'key' => $this->key,
-                'steamid' => $this->steamId,
-                'format' => 'json',
-                ...$query,
-            ])
-            ->throw()
-            ->json('response.games', []);
+        try {
+            return Http::timeout(10)
+                ->retry(2, 500, throw: false)
+                ->get(self::BASE_URL.'/'.$endpoint, [
+                    'key' => $this->key,
+                    'steamid' => $this->steamId,
+                    'format' => 'json',
+                    ...$query,
+                ])
+                ->throw()
+                ->json('response.games', []);
+        } catch (ConnectionException $e) {
+            // The message holds the full address, API key included, and would be kept in the log and
+            // the sync history. Pass on the reason without it, and without the original attached.
+            throw new ConnectionException(preg_replace('/\?\S*/', '', $e->getMessage()));
+        }
     }
 }
