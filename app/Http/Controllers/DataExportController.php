@@ -80,8 +80,9 @@ class DataExportController extends Controller
         ];
     }
 
+    /** The item's name, or null when it has been deleted or taken off the site since. */
     private static function label(?Model $item): ?string
     {
-        return $item && method_exists($item, 'favouriteLabel') ? $item->favouriteLabel() : null;
+        return $item?->isPubliclyVisible() ? $item->favouriteLabel() : null;
     }
 }

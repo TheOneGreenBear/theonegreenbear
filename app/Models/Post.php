@@ -65,6 +65,11 @@ class Post extends Model
         return $this->published_at !== null && $this->published_at->isPast();
     }
 
+    public function isPubliclyVisible(): bool
+    {
+        return $this->isPublished();
+    }
+
     public function status(): string
     {
         return match (true) {

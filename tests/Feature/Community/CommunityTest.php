@@ -4,10 +4,12 @@ use App\Mail\NewContactMessage;
 use App\Models\AnimeEntry;
 use App\Models\Comment;
 use App\Models\ContactMessage;
+use App\Models\GithubRepo;
 use App\Models\GuestbookEntry;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Setting;
+use App\Models\SteamGame;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Mail;
@@ -124,6 +126,23 @@ test('anime can be saved with the plain form', function () {
 
     expect($anime->isFavouritedBy($user))->toBeTrue();
 });
+
+test('drafts and hidden items cannot be saved or named', function (string $type, Closure $item) {
+    $item = $item();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post(route('favourites.toggle', [$type, $item->id]))
+        ->assertNotFound()
+        ->assertSessionMissing('favourite_status');
+
+    expect($item->isFavouritedBy($user))->toBeFalse();
+})->with([
+    'draft post' => ['post', fn () => Post::factory()->draft()->create()],
+    'scheduled post' => ['post', fn () => Post::factory()->scheduled()->create()],
+    'hidden anime' => ['anime', fn () => AnimeEntry::create(['mal_id' => 5, 'title' => 'Hidden anime', 'status' => 'completed', 'is_hidden' => true])],
+    'hidden game' => ['game', fn () => SteamGame::create(['appid' => 5, 'name' => 'Hidden game', 'is_hidden' => true])],
+    'hidden project' => ['project', fn () => GithubRepo::create(['github_id' => 5, 'name' => 'hidden', 'full_name' => 'example/hidden', 'html_url' => 'https://example.com/hidden', 'topics' => [], 'is_hidden' => true])],
+]);
 
 test('reactions toggle and count per type', function () {
     $post = Post::factory()->create();

@@ -80,7 +80,7 @@
                                 <li class="border-l-2 {{ $comment->isApproved() ? 'border-ink/20' : 'border-dashed border-azuki/60' }} pl-3 font-mono">
                                     <p class="line-clamp-2 text-xs text-ink/80">{{ $comment->body }}</p>
                                     <p class="mt-1 text-[10px] uppercase tracking-wider text-ink/50">
-                                        @if ($comment->commentable instanceof \App\Models\Post)
+                                        @if ($comment->commentable?->isPubliclyVisible())
                                             <a href="{{ route('blog.show', $comment->commentable) }}" class="hover:text-azuki">{{ Str::limit($comment->commentable->title, 30) }}</a> &middot;
                                         @endif
                                         {{ $comment->created_at->diffForHumans() }}
