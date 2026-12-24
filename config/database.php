@@ -38,10 +38,15 @@ return [
             'database' => env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
-            'busy_timeout' => null,
-            'journal_mode' => null,
-            'synchronous' => null,
-            'transaction_mode' => 'DEFERRED',
+            // Write-ahead logging: pages keep loading while something is being saved, and a small
+            // save (sessions, cache) takes far less work from the Pi's disk. A power cut can undo
+            // the last moments, never damage the file.
+            'journal_mode' => 'wal',
+            'synchronous' => 'normal',
+            // When two things are saved at once, the second waits for the first instead of failing.
+            // Inside a transaction that takes IMMEDIATE, which Laravel can do from PHP 8.4.
+            'busy_timeout' => 10_000,
+            'transaction_mode' => 'IMMEDIATE',
         ],
 
         'mysql' => [
