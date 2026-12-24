@@ -6,6 +6,7 @@
 # backups with it.
 
 set -Eeuo pipefail
+umask 077 # the backups hold everything the database does
 
 BASE=/srv/theonegreenbear
 KEEP_DAYS=14
@@ -17,7 +18,8 @@ trap 'ping_monitor /fail' ERR
 DB="$BASE/shared/database/database.sqlite"
 FILE="$BASE/backups/daily-$(date +%Y%m%d).sqlite"
 
-sqlite3 "$DB" ".backup '$FILE'"
+# Without a timeout, it gives up as soon as the site happens to be saving something.
+sqlite3 -cmd '.timeout 60000' "$DB" ".backup '$FILE'"
 sqlite3 "$FILE" "PRAGMA integrity_check;" | grep -qx ok
 gzip -f "$FILE"
 

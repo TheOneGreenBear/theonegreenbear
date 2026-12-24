@@ -73,7 +73,7 @@ php artisan package:discover --quiet
 # 3. Back up the database, migrate, cache config/routes/views.
 DB="$BASE/shared/database/database.sqlite"
 if [[ -s "$DB" ]]; then
-    sqlite3 "$DB" ".backup '$BASE/backups/pre-deploy-$(date +%Y%m%d%H%M%S)-${NEW:0:7}.sqlite'"
+    sqlite3 -cmd '.timeout 60000' "$DB" ".backup '$BASE/backups/pre-deploy-$(date +%Y%m%d%H%M%S)-${NEW:0:7}.sqlite'"
 fi
 php artisan migrate --force --no-interaction
 php artisan optimize --quiet
