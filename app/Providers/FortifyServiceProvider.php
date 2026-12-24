@@ -7,6 +7,7 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Http\Responses\PasswordResetFailed;
 use App\Http\Responses\PasswordResetLinkRequested;
 use App\Models\User;
+use App\Support\CanonicalUrl;
 use App\Support\VisitorNetwork;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -49,12 +50,11 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::createUsersUsing(CreateNewUser::class);
 
-        // A reset link is as good as a password, so it always points at the site's own address,
-        // never at whatever host name the request claimed to be for.
-        ResetPassword::createUrlUsing(fn (User $user, string $token) => rtrim(config('app.url'), '/').route('password.reset', [
+        // A reset link is as good as a password, so it always points at the site's own address.
+        ResetPassword::createUrlUsing(fn (User $user, string $token) => CanonicalUrl::route('password.reset', [
             'token' => $token,
             'email' => $user->getEmailForPasswordReset(),
-        ], absolute: false));
+        ]));
     }
 
     /**

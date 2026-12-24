@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
@@ -66,6 +67,15 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             $user->contactMessages()->delete();
             Password::deleteToken($user);
         });
+    }
+
+    /**
+     * Only a few an hour: the address may belong to someone who never asked for them. Sent once the
+     * page has been returned, so trouble with the mail server doesn't look like a failed sign-up.
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        RateLimiter::attempt("verification-email:{$this->id}", 5, fn () => defer(fn () => parent::sendEmailVerificationNotification()), 3600);
     }
 
     /**

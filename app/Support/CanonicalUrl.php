@@ -18,7 +18,17 @@ class CanonicalUrl
             return null;
         }
 
-        return rtrim(config('app.url'), '/')
-            .route($route->getName(), $route->parameters() + ($page > 1 ? ['page' => $page] : []), absolute: false);
+        return self::route($route->getName(), $route->parameters() + ($page > 1 ? ['page' => $page] : []));
+    }
+
+    /**
+     * A page on the site's own host, never on whatever host name the request claimed to be for.
+     * For links in emails.
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public static function route(string $name, array $parameters = []): string
+    {
+        return rtrim(config('app.url'), '/').route($name, $parameters, absolute: false);
     }
 }

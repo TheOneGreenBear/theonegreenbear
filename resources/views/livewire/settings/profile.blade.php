@@ -1,15 +1,21 @@
 <?php
 
+use App\Livewire\Concerns\ChecksPassword;
 use App\Models\User;
+use App\Notifications\AccountNotice;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
 
 new #[Layout('components.layouts.site')] class extends Component {
+    use ChecksPassword;
+
     public string $name = '';
     public string $email = '';
+    public string $currentPassword = '';
 
     /**
      * Mount the component.
@@ -40,15 +46,31 @@ new #[Layout('components.layouts.site')] class extends Component {
             ],
         ]);
 
-        $user->fill($validated);
-
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
+        if ($validated['email'] !== $user->email) {
+            $this->changeEmail($user, $validated['email']);
         }
 
-        $user->save();
+        $user->update(['name' => $validated['name']]);
 
         $this->dispatch('profile-updated', name: $user->name);
+    }
+
+    /** Whoever holds the address holds the account, so a new one takes more than being logged in. */
+    private function changeEmail(User $user, string $email): void
+    {
+        $this->checkPassword('currentPassword');
+
+        if ($user->hasVerifiedEmail()) {
+            $notice = AccountNotice::emailChanged();
+            $oldAddress = Notification::route('mail', $user->email);
+            defer(fn () => $oldAddress->notify($notice));
+        }
+
+        $user->forceFill(['email' => $email, 'email_verified_at' => null])->save();
+        $user->sendEmailVerificationNotification();
+
+        $this->reset('currentPassword');
+        Session::flash('status', 'verification-link-sent');
     }
 
     /**
@@ -96,7 +118,16 @@ new #[Layout('components.layouts.site')] class extends Component {
             <div>
                 <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
 
-                @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail &&! auth()->user()->hasVerifiedEmail())
+                @if (auth()->user()->isOwner())
+                    <flux:text class="mt-2 text-xs">{{ __('This address makes you the owner of the site. If you change it here, change SITE_OWNER_EMAIL as well, or you lose the admin area.') }}</flux:text>
+                @endif
+
+                {{-- The key makes it start afresh, and so hide again, once a new address has been saved. --}}
+                <div wire:key="password-for-{{ md5(auth()->user()->email) }}" x-data x-cloak x-show="$wire.email !== @js(auth()->user()->email)" class="mt-6">
+                    <flux:input wire:model="currentPassword" :label="__('Current password')" :description="__('Needed to change your email address. We also let the old address know.')" type="password" autocomplete="current-password" />
+                </div>
+
+                @if (! auth()->user()->hasVerifiedEmail())
                     <div>
                         <flux:text class="mt-4">
                             {{ __('Your email address is unverified.') }}
