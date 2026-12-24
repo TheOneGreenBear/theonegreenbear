@@ -19,13 +19,15 @@ const pads = (axle, back, size) => both((s) => piece([0.08 * back, 0.05, 0.75 * 
     box('dark', [0.062 * size, 0.13 * size, 0.005], [axle + back * 0.11, WHEEL_RADIUS + 0.03, (z + (z > 0.735 ? 0.008 : -0.008)) * s], 0.001),
 ])));
 
-/** A thin rubber seal round a door, just inside the skin: `front` and `back` are the door's edges. */
-const doorSeal = (front, back, windowFront, windowBack, s) => {
-    const steps = (count, build) => Array.from({ length: count + 1 }, (_, i) => build(i / count));
+/** A thin rubber seal round a door and its window, just inside the skin. */
+const doorSeal = (front, back, window, s) => {
+    const heights = [0.3, 0.5, 0.7, 0.92];
+    const glass = [0.05, 0.25, 0.4, 0.5, 0.55];
     const loop = [
-        ...steps(4, (t) => skin.side(front, 0.12 + t * 0.86)),
-        ...steps(8, (t) => skin.house(windowFront + (windowBack - windowFront) * t, 0.53)),
-        ...steps(4, (t) => skin.side(back, 0.98 - t * 0.86)),
+        ...heights.map((y) => skin.side(front(y), y)),
+        ...glass.map((f) => skin.house(window.front(f), f)),
+        ...[...glass].reverse().map((f) => skin.house(window.back(f), f)),
+        ...[...heights].reverse().map((y) => skin.side(back(y), y)),
     ];
     return pipe('rubber', 0.008, [...loop, loop[0]].map(([x, y, z]) => [x, y, (z - 0.022) * s]), 6);
 };
@@ -39,17 +41,17 @@ const strut = (from, to) => [
 export const detailParts = {
     // ---------------------------------------------------------------------------------- Body
     'engine-undertray': () => one([0.1, -0.5, 0], box('plastic', [1.15, 0.008, 1.0], [1.62, 0.165, 0], 0.003), bolts([1.12, 1.6, 2.1].flatMap((x) => SIDES.map((s) => [x, 0.158, 0.46 * s])), 'y', 0.008)),
-    'crash-beams': () => [piece([0.55, 0, 0], box('dark', [0.06, 0.1, 1.2], [2.28, 0.5, 0], 0.02), SIDES.map((s) => box('dark', [0.14, 0.08, 0.07], [2.2, 0.48, 0.48 * s], 0.01))), piece([-0.55, 0, 0], box('dark', [0.06, 0.1, 1.2], [-2.36, 0.5, 0], 0.02))],
+    'crash-beams': () => [piece([0.55, 0, 0], box('dark', [0.06, 0.1, 1.0], [2.22, 0.5, 0], 0.02), SIDES.map((s) => box('dark', [0.14, 0.08, 0.07], [2.13, 0.48, 0.42 * s], 0.01))), piece([-0.55, 0, 0], box('dark', [0.06, 0.1, 1.05], [-2.36, 0.5, 0], 0.02))],
     'bonnet-catch': () => one([0.15, 0.55, 0], SIDES.map((s) => [box('steel', [0.05, 0.06, 0.08], [2.12, 0.66, 0.42 * s], 0.008), ring('steel', 0.016, 0.004, 'x', [2.12, 0.705, 0.42 * s])]), box('steel', [0.05, 0.02, 0.03], [2.2, 0.7, 0], 0.005), pipe('rubber', 0.004, [[2.1, 0.66, 0.42], [2.12, 0.64, 0], [2.1, 0.66, -0.42], [1.9, 0.74, -0.62], [1.4, 0.82, -0.76], [0.95, 0.8, -0.72], [0.7, 0.5, -0.72]], 6), box('dark', [0.03, 0.09, 0.02], [0.69, 0.47, -0.72], 0.005)),
     'bonnet-struts': both((s) => piece([0, 0.6, 0.15 * s], strut([1.12, 0.8, 0.74 * s], [1.5, 0.87, 0.74 * s]))),
     'boot-struts': both((s) => piece([-0.15, 0.6, 0.1 * s], strut([-1.76, 0.8, 0.62 * s], [-2.05, 0.93, 0.64 * s]), pipe('dark', 0.014, [[-1.88, 0.85, 0.58 * s], [-1.9, 0.94, 0.58 * s], [-2.08, 0.97, 0.58 * s]]))),
-    'door-seals': both((s) => piece([0, 0.1, 0.45 * s], doorSeal(0.93, -0.09, 0.8, -0.06, s), doorSeal(-0.15, -0.97, -0.18, -1.46, s))),
+    'door-seals': both((s) => piece([0, 0.1, 0.45 * s], doorSeal(() => skin.DOOR.front - 0.03, () => skin.DOOR.split + 0.03, skin.frontWindow, s), doorSeal(() => skin.DOOR.split - 0.03, (y) => skin.doorBack(y) + 0.03, skin.rearWindow, s))),
     'boot-seal': () => {
-        const edge = [[-1.95, 1], [-1.95, 0.55], [-1.96, 0.16], [-2.15, 0.14], [-2.34, 0.2], [-2.39, 0.55], [-2.39, 1]].map(([x, q]) => skin.top(x, q, -0.02));
+        const edge = [[-2.05, 1], [-2.05, 0.6], [-2.07, 0.33], [-2.2, 0.24], [-2.36, 0.2], [-2.42, 0.55], [-2.42, 1]].map(([x, q]) => skin.top(x, q, -0.02));
         return one([-0.2, 0.5, 0], SIDES.map((s) => pipe('rubber', 0.009, edge.map(([x, y, z]) => [x, y, z * s]), 6)));
     },
-    'fuel-flap': () => one([0, 0.2, 0.75], cyl('paint', 0.075, 0.008, 'z', [-1.6, 0.86, 0.915]), cyl('dark', 0.034, 0.03, 'z', [-1.6, 0.86, 0.87])),
-    'towing-eye': () => one([0.9, 0.05, 0], ring('steel', 0.028, 0.008, 'y', [skin.noseX(0.5) + 0.035, 0.36, 0.5]), cyl('steel', 0.009, 0.12, 'x', [skin.noseX(0.5) - 0.055, 0.36, 0.5])),
+    'fuel-flap': () => one([0, 0.2, 0.75], cyl('paint', 0.085, 0.008, 'z', [-1.6, 0.87, skin.side(-1.6, 0.87)[2] + 0.001]), cyl('dark', 0.034, 0.03, 'z', [-1.6, 0.87, 0.86])),
+    'towing-eye': () => one([0.9, 0.05, 0], ring('steel', 0.028, 0.008, 'y', [skin.noseX(0.5, 1, 0.36) + 0.035, 0.36, 0.5]), cyl('steel', 0.009, 0.12, 'x', [skin.noseX(0.5, 1, 0.36) - 0.055, 0.36, 0.5])),
     'jacking-points': () => [0.92, -0.9].flatMap((x) => SIDES.map((s) => piece([0, -0.3, 0.15 * s], box('rubber', [0.1, 0.025, 0.05], [x, 0.185, 0.78 * s], 0.006)))),
     'spare-wheel': () => one([-0.1, 0.75, -0.1], turned('rubber', [[0.2, -0.05], [0.29, -0.06], [0.305, 0], [0.29, 0.06], [0.2, 0.05]], 'y', [-2.02, 0.39, -0.3]), cyl('steel', 0.2, 0.03, 'y', [-2.02, 0.4, -0.3]), box('dark', [0.22, 0.05, 0.07], [-2.02, 0.445, -0.3], 0.01)),
     glovebox: () => one([-0.2, 0.45, -0.1], box('trim', [0.1, 0.17, 0.38], [0.53, 0.72, -0.42], 0.02), box('steel', [0.006, 0.012, 0.06], [0.477, 0.77, -0.42])),
@@ -118,20 +120,20 @@ export const detailParts = {
     horn: () => one([0.45, 0, 0.15], [0.42, 0.5].map((z) => [cyl('dark', 0.042, 0.025, 'x', [2.2, 0.44, z]), cyl('steel', 0.012, 0.03, 'x', [2.18, 0.44, z])])),
     'wiper-motor': () => one([0.05, 0.7, 0.1], cyl('dark', 0.032, 0.11, 'z', [1.02, 0.9, 0.2]), pipe('steel', 0.008, [[1.02, 0.92, 0.45], [1.03, 0.92, 0.1], [1.02, 0.92, -0.35]]), [0.45, -0.35].map((z) => cyl('steel', 0.01, 0.09, 'y', [1.02, 0.96, z]))),
     wipers: () => one([0.05, 1.0, 0], [[0.45, 0.02], [-0.35, -0.42]].map(([z, tip]) => {
-        const at = (x, side) => { const y = 1.05 + (0.95 - x) * 0.42; return [x, y, side]; };
+        const at = (x, side) => { const y = 1.09 + (0.95 - x) * 0.48; return [x, y, side]; };
         return [pipe('dark', 0.007, [[1.02, 1.03, z], at(0.93, z - 0.12), at(0.86, (z + tip) / 2 - 0.05)]), pipe('rubber', 0.006, [at(0.92, z + 0.02), at(0.87, (z + tip) / 2 - 0.05), at(0.86, tip - 0.12)])];
     })),
     'rain-sensor': () => one([0.05, 0.85, 0], box('dark', [0.03, 0.04, 0.05], [0.42, 1.24, 0], 0.008), box('trim', [0.03, 0.07, 0.22], [0.36, 1.2, 0], 0.02), box('glass', [0.005, 0.055, 0.2], [0.343, 1.2, 0])),
-    'parking-sensors': () => [1, -1].map((end) => piece([0.85 * end, 0, 0], [0.62, 0.26, -0.26, -0.62].map((z) => cyl('dark', 0.013, 0.05, 'x', [skin.noseX(z, end) - 0.02 * end, 0.48 - 0.1 * (end < 0), z])))),
+    'parking-sensors': () => [1, -1].map((end) => piece([0.85 * end, 0, 0], [0.62, 0.26, -0.26, -0.62].map((z) => cyl('dark', 0.013, 0.05, 'x', [skin.noseX(z, end, 0.5) - 0.02 * end, 0.5, z])))),
     'airbag-module': () => one([0, 0.4, 0], box('alloy', [0.12, 0.035, 0.09], [0.4, 0.5, 0], 0.006), box('fuel', [0.03, 0.03, 0.08], [0.47, 0.5, 0], 0.004)),
     airbags: () => [piece([-0.2, 0.7, 0], cyl('fuel', 0.05, 0.03, 'x', [0.365, 0.84, 0.38]), box('fuel', [0.12, 0.09, 0.26], [0.66, 0.94, -0.4], 0.02)), ...SIDES.map((s) => piece([0, 0.7, 0.15 * s], pipe('fuel', 0.013, [[0.45, 1.13, 0.56 * s], [0, 1.28, 0.5 * s], [-0.8, 1.32, 0.47 * s], [-1.35, 1.2, 0.5 * s]]), box('fuel', [0.05, 0.26, 0.04], [-0.29, 0.82, 0.62 * s], 0.012)))],
     'seat-belts': both((s) => piece([0, 0.45, 0.25 * s], cyl('dark', 0.032, 0.05, 'x', [-0.12, 0.38, 0.72 * s]), pipe('trim', 0.009, [[-0.12, 0.42, 0.72 * s], [-0.14, 0.9, 0.7 * s], [-0.16, 1.14, 0.6 * s]]), pipe('trim', 0.009, [[-0.16, 1.14, 0.6 * s], [-0.16, 0.95, 0.42 * s], [0.0, 0.6, 0.18 * s]]), box('lampRed', [0.03, 0.07, 0.03], [-0.02, 0.56, 0.16 * s], 0.006))),
     'headlight-bulbs': both((s) => piece([0.42, 0.3, 0.1 * s], [[2.12, 0.63, 0.68], [2.2, 0.61, 0.56]].map(([x, y, z]) => [cyl('glass', 0.008, 0.05, 'x', [x, y, z * s]), cyl('steel', 0.02, 0.02, 'x', [x - 0.035, y, z * s])]), box('plastic', [0.05, 0.03, 0.04], [2.1, 0.57, 0.64 * s], 0.006))),
-    'brake-light-high': () => one([-0.15, 0.9, 0], box('lampRed', [0.02, 0.022, 0.24], [-1.02, 1.37, 0], 0.005)),
-    'number-plate-lights': () => one([-0.5, 0.7, 0], SIDES.map((s) => box('lamp', [0.02, 0.012, 0.05], [-2.545, 0.78, 0.12 * s], 0.003))),
+    'brake-light-high': () => one([-0.15, 0.9, 0], box('lampRed', [0.02, 0.022, 0.24], [-1.37, 1.305, 0], 0.005)),
+    'number-plate-lights': () => one([-0.5, 0.7, 0], SIDES.map((s) => box('lamp', [0.02, 0.012, 0.05], [skin.noseX(0.12, -1, 0.862) - 0.012, 0.862, 0.12 * s], 0.003))),
     'interior-lights': () => one([0, 0.75, 0], [0.12, -0.75].map((x) => [box('trim', [0.12, 0.02, 0.16], [x, x > 0 ? 1.33 : 1.4, 0], 0.006), SIDES.map((s) => box('lamp', [0.05, 0.022, 0.05], [x, x > 0 ? 1.328 : 1.398, 0.045 * s], 0.004))])),
     'rear-screen-heater': () => one([-0.1, 0.95, 0], Array.from({ length: 9 }, (_, i) => {
-        const x = -1.1 - i * 0.085;
+        const x = -1.4 - i * 0.07;
         return pipe('copper', 0.0018, [0.72, 0.85, 1].map((f) => skin.house(x, f)).concat([0.85, 0.72].map((f) => { const [a, b, c] = skin.house(x, f); return [a, b, -c]; })), 4);
     })),
     'outside-temp-sensor': () => one([0.6, -0.05, -0.1], cyl('plastic', 0.007, 0.04, 'x', [2.32, 0.36, -0.2]), plug(2.29, 0.36, -0.2)),

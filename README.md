@@ -26,7 +26,9 @@ Flux and Tailwind CSS.
 
 `/garage` shows the car in 3D next to a fault finder: search a symptom or fault code, then work through
 the checks while the model points at each part. The 3D view is drawn in code with
-[three.js](https://threejs.org), so there are no model files. It's a simplified guide, not Jaguar CAD.
+[three.js](https://threejs.org), so there are no model files. The body follows
+the scale drawings in Jaguar's handbook to a couple of centimetres. The mechanical parts are simplified
+shapes in roughly the right place, not Jaguar CAD.
 
 To add to it, edit the JSON in `resources/garage` (the format is described in
 `app/Support/CarManual.php`). Faults and codes need nothing else. A new part also needs a shape with the
