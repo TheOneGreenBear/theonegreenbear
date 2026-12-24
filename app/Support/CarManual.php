@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * The garage page's reference data for the car: parts, faults and fault codes.
+ *
+ * It lives in resources/garage/*.json so it can be added to without touching code:
+ *  - systems.json: system key => name;
+ *  - parts.json: part key => system, name, where, does, signs. Each part also needs a shape with the same
+ *    key in resources/js/garage (body.js or mechanics.js);
+ *  - faults.json: fault key => title, group, urgency (stop, soon or plan), summary, safety, keywords and
+ *    checks in the order to do them. A check's optional "goto" is the key of another fault;
+ *  - codes.json: diagnostic code => meaning and the fault to open.
+ */
+final class CarManual
+{
+    /** @return array<string, string> */
+    public static function systems(): array
+    {
+        return self::read('systems');
+    }
+
+    /** @return array<string, array{system: string, name: string, where: string, does: string, signs: string}> */
+    public static function parts(): array
+    {
+        return self::read('parts');
+    }
+
+    /** @return array<string, array{title: string, group: string, urgency: string, summary: string, safety: ?string, keywords: string, checks: list<array{part: string, title: string, how: string, fix: string, goto?: string}>}> */
+    public static function faults(): array
+    {
+        return self::read('faults');
+    }
+
+    /** @return array<string, array{meaning: string, fault: string}> */
+    public static function codes(): array
+    {
+        return self::read('codes');
+    }
+
+    private static function read(string $file): array
+    {
+        return json_decode((string) file_get_contents(resource_path("garage/{$file}.json")), true, flags: JSON_THROW_ON_ERROR);
+    }
+}

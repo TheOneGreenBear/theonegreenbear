@@ -1,0 +1,482 @@
+{
+    "P0016": {
+        "meaning": "Crankshaft and camshaft are out of step",
+        "fault": "timing-belt"
+    },
+    "P0045": {
+        "meaning": "Turbo boost control circuit: open",
+        "fault": "low-power"
+    },
+    "P0046": {
+        "meaning": "Turbo boost control circuit: range or performance",
+        "fault": "low-power"
+    },
+    "P0047": {
+        "meaning": "Turbo boost control circuit: low",
+        "fault": "low-power"
+    },
+    "P0048": {
+        "meaning": "Turbo boost control circuit: high",
+        "fault": "low-power"
+    },
+    "P0049": {
+        "meaning": "Turbo spinning too fast",
+        "fault": "low-power"
+    },
+    "P0069": {
+        "meaning": "Boost pressure and outside air pressure don't agree",
+        "fault": "low-power"
+    },
+    "P0087": {
+        "meaning": "Fuel rail pressure too low",
+        "fault": "cranks-no-start"
+    },
+    "P0088": {
+        "meaning": "Fuel rail pressure too high",
+        "fault": "cranks-no-start"
+    },
+    "P0089": {
+        "meaning": "Fuel pressure regulator performance",
+        "fault": "cranks-no-start"
+    },
+    "P0093": {
+        "meaning": "Large fuel system leak detected",
+        "fault": "cranks-no-start"
+    },
+    "P0101": {
+        "meaning": "Air flow sensor: range or performance",
+        "fault": "low-power"
+    },
+    "P0102": {
+        "meaning": "Air flow sensor: signal low",
+        "fault": "low-power"
+    },
+    "P0103": {
+        "meaning": "Air flow sensor: signal high",
+        "fault": "low-power"
+    },
+    "P0116": {
+        "meaning": "Coolant temperature sensor: range or performance",
+        "fault": "cold-start"
+    },
+    "P0117": {
+        "meaning": "Coolant temperature sensor: signal low",
+        "fault": "cold-start"
+    },
+    "P0118": {
+        "meaning": "Coolant temperature sensor: signal high",
+        "fault": "cold-start"
+    },
+    "P0121": {
+        "meaning": "Throttle or pedal position sensor A: range or performance",
+        "fault": "low-power"
+    },
+    "P0122": {
+        "meaning": "Throttle or pedal position sensor A: signal low",
+        "fault": "low-power"
+    },
+    "P0123": {
+        "meaning": "Throttle or pedal position sensor A: signal high",
+        "fault": "low-power"
+    },
+    "P0128": {
+        "meaning": "Engine not getting up to temperature (thermostat)",
+        "fault": "dpf-full"
+    },
+    "P0191": {
+        "meaning": "Fuel rail pressure sensor: range or performance",
+        "fault": "cranks-no-start"
+    },
+    "P0192": {
+        "meaning": "Fuel rail pressure sensor: signal low",
+        "fault": "cranks-no-start"
+    },
+    "P0193": {
+        "meaning": "Fuel rail pressure sensor: signal high",
+        "fault": "cranks-no-start"
+    },
+    "P0201": {
+        "meaning": "Injector circuit: cylinder 1",
+        "fault": "rough-idle"
+    },
+    "P0202": {
+        "meaning": "Injector circuit: cylinder 2",
+        "fault": "rough-idle"
+    },
+    "P0203": {
+        "meaning": "Injector circuit: cylinder 3",
+        "fault": "rough-idle"
+    },
+    "P0204": {
+        "meaning": "Injector circuit: cylinder 4",
+        "fault": "rough-idle"
+    },
+    "P0217": {
+        "meaning": "Engine too hot",
+        "fault": "overheating"
+    },
+    "P0234": {
+        "meaning": "Turbo boost too high",
+        "fault": "low-power"
+    },
+    "P0236": {
+        "meaning": "Boost pressure sensor: range or performance",
+        "fault": "low-power"
+    },
+    "P0237": {
+        "meaning": "Boost pressure sensor: signal low",
+        "fault": "low-power"
+    },
+    "P0238": {
+        "meaning": "Boost pressure sensor: signal high",
+        "fault": "low-power"
+    },
+    "P0263": {
+        "meaning": "Cylinder 1 not contributing evenly",
+        "fault": "rough-idle"
+    },
+    "P0266": {
+        "meaning": "Cylinder 2 not contributing evenly",
+        "fault": "rough-idle"
+    },
+    "P0269": {
+        "meaning": "Cylinder 3 not contributing evenly",
+        "fault": "rough-idle"
+    },
+    "P0272": {
+        "meaning": "Cylinder 4 not contributing evenly",
+        "fault": "rough-idle"
+    },
+    "P0299": {
+        "meaning": "Turbo boost too low",
+        "fault": "low-power"
+    },
+    "P0300": {
+        "meaning": "Misfire on more than one cylinder",
+        "fault": "rough-idle"
+    },
+    "P0301": {
+        "meaning": "Misfire: cylinder 1",
+        "fault": "rough-idle"
+    },
+    "P0302": {
+        "meaning": "Misfire: cylinder 2",
+        "fault": "rough-idle"
+    },
+    "P0303": {
+        "meaning": "Misfire: cylinder 3",
+        "fault": "rough-idle"
+    },
+    "P0304": {
+        "meaning": "Misfire: cylinder 4",
+        "fault": "rough-idle"
+    },
+    "P0335": {
+        "meaning": "Crankshaft sensor circuit",
+        "fault": "cranks-no-start"
+    },
+    "P0336": {
+        "meaning": "Crankshaft sensor: range or performance",
+        "fault": "cranks-no-start"
+    },
+    "P0340": {
+        "meaning": "Camshaft sensor circuit",
+        "fault": "cranks-no-start"
+    },
+    "P0341": {
+        "meaning": "Camshaft sensor: range or performance",
+        "fault": "cranks-no-start"
+    },
+    "P0380": {
+        "meaning": "Glow plug circuit A",
+        "fault": "cold-start"
+    },
+    "P0401": {
+        "meaning": "EGR flow too low",
+        "fault": "egr-fault"
+    },
+    "P0402": {
+        "meaning": "EGR flow too high",
+        "fault": "egr-fault"
+    },
+    "P0403": {
+        "meaning": "EGR control circuit",
+        "fault": "egr-fault"
+    },
+    "P0404": {
+        "meaning": "EGR control: range or performance",
+        "fault": "egr-fault"
+    },
+    "P0405": {
+        "meaning": "EGR position sensor: signal low",
+        "fault": "egr-fault"
+    },
+    "P0406": {
+        "meaning": "EGR position sensor: signal high",
+        "fault": "egr-fault"
+    },
+    "P0480": {
+        "meaning": "Cooling fan 1 control circuit",
+        "fault": "overheating"
+    },
+    "P0481": {
+        "meaning": "Cooling fan 2 control circuit",
+        "fault": "overheating"
+    },
+    "P0489": {
+        "meaning": "EGR control circuit: low",
+        "fault": "egr-fault"
+    },
+    "P0490": {
+        "meaning": "EGR control circuit: high",
+        "fault": "egr-fault"
+    },
+    "P0500": {
+        "meaning": "Vehicle speed sensor",
+        "fault": "abs-dsc"
+    },
+    "P0501": {
+        "meaning": "Vehicle speed sensor: range or performance",
+        "fault": "abs-dsc"
+    },
+    "P0520": {
+        "meaning": "Oil pressure sensor or switch circuit",
+        "fault": "oil-pressure"
+    },
+    "P0521": {
+        "meaning": "Oil pressure sensor: range or performance",
+        "fault": "oil-pressure"
+    },
+    "P0522": {
+        "meaning": "Oil pressure sensor: signal low",
+        "fault": "oil-pressure"
+    },
+    "P0523": {
+        "meaning": "Oil pressure sensor: signal high",
+        "fault": "oil-pressure"
+    },
+    "P0524": {
+        "meaning": "Oil pressure too low",
+        "fault": "oil-pressure"
+    },
+    "P0544": {
+        "meaning": "Exhaust temperature sensor circuit (bank 1, sensor 1)",
+        "fault": "dpf-full"
+    },
+    "P0545": {
+        "meaning": "Exhaust temperature sensor: signal low (bank 1, sensor 1)",
+        "fault": "dpf-full"
+    },
+    "P0546": {
+        "meaning": "Exhaust temperature sensor: signal high (bank 1, sensor 1)",
+        "fault": "dpf-full"
+    },
+    "P0560": {
+        "meaning": "System voltage",
+        "fault": "battery-charging"
+    },
+    "P0562": {
+        "meaning": "System voltage low",
+        "fault": "no-crank"
+    },
+    "P0563": {
+        "meaning": "System voltage high",
+        "fault": "battery-charging"
+    },
+    "P0571": {
+        "meaning": "Brake switch circuit",
+        "fault": "abs-dsc"
+    },
+    "P0606": {
+        "meaning": "Engine computer processor fault",
+        "fault": "electrical-gremlins"
+    },
+    "P0615": {
+        "meaning": "Starter relay circuit",
+        "fault": "no-crank"
+    },
+    "P0622": {
+        "meaning": "Alternator field control circuit",
+        "fault": "battery-charging"
+    },
+    "P0627": {
+        "meaning": "Fuel pump control circuit: open",
+        "fault": "cranks-no-start"
+    },
+    "P0670": {
+        "meaning": "Glow plug control unit circuit",
+        "fault": "cold-start"
+    },
+    "P0671": {
+        "meaning": "Glow plug circuit: cylinder 1",
+        "fault": "cold-start"
+    },
+    "P0672": {
+        "meaning": "Glow plug circuit: cylinder 2",
+        "fault": "cold-start"
+    },
+    "P0673": {
+        "meaning": "Glow plug circuit: cylinder 3",
+        "fault": "cold-start"
+    },
+    "P0674": {
+        "meaning": "Glow plug circuit: cylinder 4",
+        "fault": "cold-start"
+    },
+    "P0683": {
+        "meaning": "Glow plug control unit not talking to the engine computer",
+        "fault": "cold-start"
+    },
+    "P0700": {
+        "meaning": "Gearbox has stored a fault of its own",
+        "fault": "gearbox-shift"
+    },
+    "P0711": {
+        "meaning": "Gearbox fluid temperature sensor: range or performance",
+        "fault": "gearbox-shift"
+    },
+    "P0715": {
+        "meaning": "Gearbox input speed sensor circuit",
+        "fault": "gearbox-shift"
+    },
+    "P0720": {
+        "meaning": "Gearbox output speed sensor circuit",
+        "fault": "gearbox-shift"
+    },
+    "P0730": {
+        "meaning": "Wrong gear ratio",
+        "fault": "gearbox-shift"
+    },
+    "P0741": {
+        "meaning": "Torque converter clutch: performance or stuck off",
+        "fault": "gearbox-shift"
+    },
+    "P2002": {
+        "meaning": "DPF efficiency below limit",
+        "fault": "dpf-full"
+    },
+    "P2015": {
+        "meaning": "Inlet manifold flap position sensor: range or performance",
+        "fault": "egr-fault"
+    },
+    "P2122": {
+        "meaning": "Accelerator pedal sensor D: signal low",
+        "fault": "low-power"
+    },
+    "P2123": {
+        "meaning": "Accelerator pedal sensor D: signal high",
+        "fault": "low-power"
+    },
+    "P2138": {
+        "meaning": "Accelerator pedal sensors don't agree",
+        "fault": "low-power"
+    },
+    "P2263": {
+        "meaning": "Turbo boost system performance",
+        "fault": "low-power"
+    },
+    "P2279": {
+        "meaning": "Intake air leak",
+        "fault": "boost-leak"
+    },
+    "P2280": {
+        "meaning": "Air restriction or leak between the air filter and air flow sensor",
+        "fault": "boost-leak"
+    },
+    "P2425": {
+        "meaning": "EGR cooler valve circuit: open",
+        "fault": "egr-fault"
+    },
+    "P242F": {
+        "meaning": "DPF blocked with ash",
+        "fault": "dpf-full"
+    },
+    "P244A": {
+        "meaning": "DPF pressure difference too low",
+        "fault": "dpf-full"
+    },
+    "P244B": {
+        "meaning": "DPF pressure difference too high",
+        "fault": "dpf-full"
+    },
+    "P2452": {
+        "meaning": "DPF pressure sensor circuit",
+        "fault": "dpf-full"
+    },
+    "P2453": {
+        "meaning": "DPF pressure sensor: range or performance",
+        "fault": "dpf-full"
+    },
+    "P2454": {
+        "meaning": "DPF pressure sensor: signal low",
+        "fault": "dpf-full"
+    },
+    "P2455": {
+        "meaning": "DPF pressure sensor: signal high",
+        "fault": "dpf-full"
+    },
+    "P2458": {
+        "meaning": "DPF cleaning cycle takes too long",
+        "fault": "dpf-full"
+    },
+    "P2459": {
+        "meaning": "DPF cleaning too often",
+        "fault": "dpf-full"
+    },
+    "P2463": {
+        "meaning": "DPF full of soot",
+        "fault": "dpf-full"
+    },
+    "P2563": {
+        "meaning": "Turbo actuator position sensor: range or performance",
+        "fault": "low-power"
+    },
+    "C0035": {
+        "meaning": "Left front wheel speed sensor",
+        "fault": "abs-dsc"
+    },
+    "C0040": {
+        "meaning": "Right front wheel speed sensor",
+        "fault": "abs-dsc"
+    },
+    "C0045": {
+        "meaning": "Left rear wheel speed sensor",
+        "fault": "abs-dsc"
+    },
+    "C0050": {
+        "meaning": "Right rear wheel speed sensor",
+        "fault": "abs-dsc"
+    },
+    "U0001": {
+        "meaning": "High-speed network fault",
+        "fault": "electrical-gremlins"
+    },
+    "U0073": {
+        "meaning": "Control unit network is off",
+        "fault": "electrical-gremlins"
+    },
+    "U0100": {
+        "meaning": "Lost contact with the engine computer",
+        "fault": "electrical-gremlins"
+    },
+    "U0101": {
+        "meaning": "Lost contact with the gearbox computer",
+        "fault": "electrical-gremlins"
+    },
+    "U0121": {
+        "meaning": "Lost contact with the ABS unit",
+        "fault": "abs-dsc"
+    },
+    "U0128": {
+        "meaning": "Lost contact with the parking brake unit",
+        "fault": "parking-brake"
+    },
+    "U0140": {
+        "meaning": "Lost contact with the body control unit",
+        "fault": "electrical-gremlins"
+    },
+    "U0155": {
+        "meaning": "Lost contact with the instrument cluster",
+        "fault": "electrical-gremlins"
+    }
+}

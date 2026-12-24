@@ -885,120 +885,44 @@ a:focus-visible .dither::after {
     color: rgb(20 20 20 / 0.4);
 }
 
-/* Buttons on the pages that only hold a message (components/notice-page, errors/500). */
-.notice-button {
-    display: inline-block;
-    cursor: pointer;
-    border: 1px solid rgb(20 20 20 / 0.3);
-    padding: 0.7rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    line-height: 1;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    transition: background-color 150ms ease, color 150ms ease;
-}
-.notice-button:first-child {
-    border-color: var(--color-azuki);
-    background: var(--color-azuki);
-    color: var(--color-paper);
-}
-.notice-button:hover {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-paper);
-}
-
 /* ---------------------------------------------------------------------------------------------
- * Tricks: the surprises hidden in quick search (JS in Tricks.js)
+ * Garage: 3D car and fault finder (markup in garage.blade.php, JS in Garage.js)
  * ------------------------------------------------------------------------------------------- */
 
-.bear-peek {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    z-index: 90;
-    width: min(380px, 70vw);
-    pointer-events: none;
-    animation: bear-peek 3.2s cubic-bezier(0.3, 0, 0.2, 1) both;
+/* Drawing-board backdrop behind the car. */
+.garage-stage {
+    background-color: var(--color-sand);
+    background-image:
+        radial-gradient(60% 60% at 50% 45%, rgb(255 255 255 / 0.55), transparent 75%),
+        linear-gradient(rgb(20 20 20 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(20 20 20 / 0.05) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
 }
 
-@keyframes bear-peek {
-    0%,
-    100% {
-        transform: translate(-50%, 105%);
-    }
-    22%,
-    40% {
-        transform: translate(-50%, 45%);
-    }
-    /* A growl. */
-    44%,
-    52%,
-    60% {
-        transform: translate(-51.5%, 38%) rotate(-1.5deg);
-    }
-    48%,
-    56% {
-        transform: translate(-48.5%, 38%) rotate(1.5deg);
-    }
-    64%,
-    80% {
-        transform: translate(-50%, 45%);
-    }
+/* Without JavaScript every section is listed and the buttons that need it are left out. */
+[data-garage]:not(.is-live) .garage-live-only {
+    display: none;
 }
 
-.is-glitching {
-    animation: window-glitch 900ms steps(1, end);
+[data-garage]:not(.is-live) [data-view] + [data-view] {
+    margin-top: 3rem;
 }
 
-@keyframes window-glitch {
-    0%,
-    100% {
-        transform: none;
-        filter: none;
-    }
-    12% {
-        transform: translateX(-10px) skewX(-2deg);
-        filter: contrast(1.6) hue-rotate(40deg);
-    }
-    26% {
-        transform: translateX(8px);
-        filter: invert(1);
-    }
-    34% {
-        transform: translateY(-6px) skewX(3deg);
-        filter: grayscale(1) contrast(2);
-    }
-    52% {
-        transform: translateX(-4px);
-        filter: none;
-    }
-    70% {
-        transform: translateX(12px) skewX(-1deg);
-        filter: hue-rotate(-60deg);
-    }
+[data-garage].is-live [data-view]:not(.is-open),
+[data-garage].is-live [data-check]:not(.is-found) [data-fix] {
+    display: none;
 }
 
-/* Reduced motion: the bear just fades in and out, and the window stays still. */
-@media (prefers-reduced-motion: reduce) {
-    .bear-peek {
-        transform: translate(-50%, 40%);
-        animation-name: bear-fade;
-    }
+/* A check: a marker on the one being looked at, struck through once it's ruled out. */
+.is-live .garage-check {
+    border-left: 3px solid transparent;
+}
 
-    @keyframes bear-fade {
-        0%,
-        100% {
-            opacity: 0;
-        }
-        25%,
-        75% {
-            opacity: 1;
-        }
-    }
+.is-live .garage-check.is-current {
+    border-left-color: var(--color-azuki);
+}
 
-    .is-glitching {
-        animation: none;
-    }
+.garage-check.is-fine .garage-check-title {
+    color: rgb(20 20 20 / 0.55);
+    text-decoration: line-through;
 }

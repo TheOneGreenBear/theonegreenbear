@@ -1,0 +1,1179 @@
+{
+    "timing-belt": {
+        "title": "Timing belt due, or age unknown",
+        "group": "Service",
+        "urgency": "soon",
+        "summary": "This engine has a timing belt, not a chain. If it snaps, the valves hit the pistons and the engine is usually wrecked. Quoted intervals vary between 7 and 10 years, so an original belt on a 2012 car is past all of them.",
+        "safety": "If the belt has no proof of being changed, treat it as overdue and get it booked in. Never crank the engine if you think the belt has slipped or snapped.",
+        "keywords": "cambelt cam belt service interval history snapped age years",
+        "checks": [
+            {
+                "part": "timing-belt",
+                "title": "Look for proof",
+                "how": "Go through the service history for an invoice that names the timing belt, with a date and mileage. A dealer stamp alone doesn't prove it.",
+                "fix": "No proof means it's due. Fit a full kit: belt, tensioner, idlers and water pump."
+            },
+            {
+                "part": "timing-cover",
+                "title": "Look for leaks at the front",
+                "how": "With the engine off and cold, look for oil or coolant around the timing cover.",
+                "fix": "Fix the leak before fitting a new belt, or the new one will be ruined too."
+            },
+            {
+                "part": "aux-belt",
+                "title": "Check the auxiliary belt",
+                "how": "Look for cracks, fraying and missing ribs.",
+                "fix": "Replace the belt and check its tensioner. A shredded one can take the timing belt with it."
+            },
+            {
+                "part": "water-pump",
+                "title": "Check the water pump",
+                "how": "Look for dried coolant below the pump and listen for a rumble at the front of the engine.",
+                "fix": "Change the pump and timing belt together, because the belt drives the pump."
+            }
+        ]
+    },
+    "dpf-full": {
+        "title": "\"DPF full\" message",
+        "group": "Engine",
+        "urgency": "soon",
+        "summary": "The soot filter needs a longer drive to clean itself, or something is stopping it. Short trips are the usual cause.",
+        "safety": "If the message is red, or the car is in restricted performance, don't keep driving to clear it. Get it read first. The exhaust gets extremely hot while cleaning, so don't park on long grass.",
+        "keywords": "particulate filter regeneration regen soot blocked amber red warning short trips",
+        "checks": [
+            {
+                "part": "dpf",
+                "title": "Give it a proper run",
+                "how": "If the message is amber and nothing else is wrong, warm the engine up and drive steadily at 40 to 70 mph for 10 to 20 minutes, where it's safe and legal.",
+                "fix": "If the message clears, the filter has cleaned itself. Do a run like this every week or two."
+            },
+            {
+                "part": "sump",
+                "title": "Check the oil level",
+                "how": "Check it on level ground as the handbook says. Failed cleaning cycles can put diesel in the oil and raise the level.",
+                "fix": "Above maximum or smelling of diesel: change the oil and filter before driving far."
+            },
+            {
+                "part": "dpf-pressure-sensor",
+                "title": "Check the pressure pipes",
+                "how": "With the exhaust cold, look for split, melted or blocked pipes between the DPF and its sensor.",
+                "fix": "Replace the pipes or sensor, then reset the reading with a suitable diagnostic tool."
+            },
+            {
+                "part": "exhaust-temp-sensors",
+                "title": "Read the exhaust temperatures",
+                "how": "With live data on a cold engine, all the exhaust sensors should read close to the air temperature.",
+                "fix": "Replace the one that reads wrong. The car won't clean the DPF without it."
+            },
+            {
+                "part": "thermostat",
+                "title": "Check the engine gets hot enough",
+                "how": "Watch coolant temperature on live data. It should warm up and hold steady, not drop on the motorway.",
+                "fix": "Replace the thermostat. A cold engine won't start a cleaning cycle."
+            },
+            {
+                "part": "egr-valve",
+                "title": "Look for what's making the soot",
+                "how": "Read codes for EGR, boost and injectors. A fault there fills the DPF again and again.",
+                "fix": "Fix that fault first, or a clean or new DPF will block again."
+            }
+        ]
+    },
+    "low-power": {
+        "title": "\"Restricted performance\" or loss of power",
+        "group": "Engine",
+        "urgency": "soon",
+        "summary": "The engine has cut its power to protect itself. The code it stored tells you which system to start with, so read it before clearing anything.",
+        "safety": "If you also have a red warning, heavy smoke or a new knocking noise, stop and switch off.",
+        "keywords": "limp mode home slow sluggish no power amber engine management light wont rev acceleration underboost overboost",
+        "checks": [
+            {
+                "part": "obd-port",
+                "title": "Read the codes first",
+                "how": "Plug a code reader into the port under the dashboard. Write down every code, then search for each one here.",
+                "fix": "Follow the page for that code. Codes for sensors often point to wiring or a leak, not the sensor itself."
+            },
+            {
+                "part": "boost-hoses",
+                "title": "Check the boost hoses",
+                "how": "With the engine off, squeeze and twist each hose from the turbo to the intercooler and engine. Look for splits, loose clips and oily marks.",
+                "fix": "Replace the hose or refit the clip, clear the codes and road test."
+            },
+            {
+                "part": "air-filter",
+                "title": "Check the air filter",
+                "how": "Take the filter out and hold it up to the light. Check the box and pipe for leaves.",
+                "fix": "Fit a new filter and make sure the lid seals all the way round."
+            },
+            {
+                "part": "map-sensor",
+                "title": "Check the boost pressure sensor",
+                "how": "Remove it and look for soot on the tip. With the ignition on and engine off, it should read close to normal air pressure.",
+                "fix": "Clean it with electrical contact cleaner or replace it."
+            },
+            {
+                "part": "turbo-actuator",
+                "title": "Check the turbo actuator moves",
+                "how": "With a diagnostic tool, command the actuator and watch it. It should move smoothly through its full travel.",
+                "fix": "A sticking or dead actuator may be replaceable on its own. Check before buying a turbo."
+            },
+            {
+                "part": "dpf",
+                "title": "Check the DPF isn't blocked",
+                "how": "Compare DPF pressure at idle and at higher revs on live data.",
+                "fix": "The next steps are on another page.",
+                "goto": "dpf-full"
+            },
+            {
+                "part": "fuel-filter",
+                "title": "Check the fuel filter",
+                "how": "Check when it was last changed. A blocked filter starves the engine under load.",
+                "fix": "Fit a new filter and prime the system before cranking."
+            }
+        ]
+    },
+    "boost-leak": {
+        "title": "Hiss or whistle when accelerating",
+        "group": "Engine",
+        "urgency": "plan",
+        "summary": "Air is escaping between the turbo and the engine. You may also notice black smoke and less pull.",
+        "safety": null,
+        "keywords": "noise air leak split hose pipe intercooler whoosh boost whistle flat",
+        "checks": [
+            {
+                "part": "boost-hoses",
+                "title": "Check every hose and clip",
+                "how": "Engine off and cool. Look underneath the hoses too, where splits hide. Fresh oily dirt marks the spot.",
+                "fix": "Replace the hose. Tape won't hold boost pressure."
+            },
+            {
+                "part": "intercooler",
+                "title": "Check the intercooler",
+                "how": "Look through the lower grille for stone damage and oily patches, especially at the ends.",
+                "fix": "Replace the intercooler and drain any oil from the pipes."
+            },
+            {
+                "part": "throttle-body",
+                "title": "Check the joint at the throttle flap",
+                "how": "Look for a soot trail or oil around the seals where the pipe joins the engine.",
+                "fix": "Clean the faces and fit a new seal."
+            },
+            {
+                "part": "exhaust-manifold",
+                "title": "Rule out an exhaust leak",
+                "how": "Listen on a cold start. Ticking that fades as it warms is exhaust, not boost.",
+                "fix": "The next steps are on another page.",
+                "goto": "exhaust-leak"
+            },
+            {
+                "part": "turbo",
+                "title": "Check the turbo itself",
+                "how": "Engine off and cold, intake pipe removed: the wheel should spin freely and not touch the housing. A tiny side-to-side movement is normal, in-and-out movement isn't.",
+                "fix": "Get the turbo rebuilt or replaced, and find out why it failed. Check its oil feed too."
+            },
+            {
+                "part": "boost-hoses",
+                "title": "Get a smoke test",
+                "how": "If you can't find it, a garage can fill the intake with smoke and see where it comes out.",
+                "fix": "Fix the leak they find, clear the codes and road test."
+            }
+        ]
+    },
+    "egr-fault": {
+        "title": "Hesitation, lumpy idle and EGR codes",
+        "group": "Engine",
+        "urgency": "plan",
+        "summary": "Soot builds up in the EGR valve and intake until the valve sticks or the airflow is wrong.",
+        "safety": "Let the engine cool fully. These parts sit next to the exhaust and share the coolant.",
+        "keywords": "egr carbon soot stutter surge exhaust gas recirculation jerky idle hunting",
+        "checks": [
+            {
+                "part": "egr-valve",
+                "title": "Check the EGR valve moves",
+                "how": "With a diagnostic tool, command the valve open and closed and compare it with its actual position.",
+                "fix": "Remove and clean it, or replace it. Heavily sooted valves often stick again after cleaning."
+            },
+            {
+                "part": "egr-valve",
+                "title": "Check the plug and wiring",
+                "how": "Unplug it and look for green corrosion, bent pins or oil.",
+                "fix": "Clean or repair the connector before buying a valve."
+            },
+            {
+                "part": "boost-hoses",
+                "title": "Rule out an air leak",
+                "how": "An intake leak upsets the airflow reading and sets the same codes.",
+                "fix": "The next steps are on another page.",
+                "goto": "boost-leak"
+            },
+            {
+                "part": "maf-sensor",
+                "title": "Check the air flow sensor",
+                "how": "Look for dirt on the sensor and check the pipe after it is sealed.",
+                "fix": "Use proper air flow sensor cleaner, or replace it."
+            },
+            {
+                "part": "inlet-manifold",
+                "title": "Look inside the intake",
+                "how": "With the EGR pipe off, look for thick soot in the inlet manifold and check the swirl flaps aren't loose.",
+                "fix": "Remove the manifold to clean it. Don't let lumps of soot fall into the engine."
+            },
+            {
+                "part": "egr-cooler",
+                "title": "Check for coolant loss",
+                "how": "A drop in coolant with no puddle can be the EGR cooler leaking inside.",
+                "fix": "Pressure test the cooling system and replace the cooler if it fails."
+            }
+        ]
+    },
+    "cold-start": {
+        "title": "Hard to start when cold",
+        "group": "Starting",
+        "urgency": "plan",
+        "summary": "It cranks normally but takes too long to fire, then runs rough with white smoke for a minute. Glow plugs are the first suspect.",
+        "safety": null,
+        "keywords": "glow plugs winter morning white smoke long crank cold weather",
+        "checks": [
+            {
+                "part": "battery",
+                "title": "Check cranking speed",
+                "how": "If it cranks slowly, test the battery first. A diesel needs a fast crank to start.",
+                "fix": "Charge or replace the battery, then see if the problem is still there."
+            },
+            {
+                "part": "glow-plugs",
+                "title": "Test the glow plugs",
+                "how": "Ignition off, wires off the plugs. Measure from each tip to the engine with a multimeter. A good plug reads very low, about 1 ohm. No reading means it's dead.",
+                "fix": "Replace them as a set. Use the correct torque and work slowly on a warm engine, because they snap."
+            },
+            {
+                "part": "glow-module",
+                "title": "Check they're getting power",
+                "how": "With a cold engine, have someone switch the ignition on while you check for voltage at the plugs.",
+                "fix": "No voltage: check the fuse and wiring, then the control unit."
+            },
+            {
+                "part": "coolant-temp-sensor",
+                "title": "Check the temperature reading",
+                "how": "On a car left overnight, coolant temperature on live data should match the air temperature.",
+                "fix": "Replace the sensor. If it reads hot, the glow plugs won't switch on."
+            },
+            {
+                "part": "leak-off-pipes",
+                "title": "Check for air getting in",
+                "how": "Look for damp leak-off pipes. If it starts badly after standing at any temperature, fuel may be draining back.",
+                "fix": "Replace the pipes and seals, then prime the system."
+            }
+        ]
+    },
+    "cranks-no-start": {
+        "title": "Cranks but won't start",
+        "group": "Starting",
+        "urgency": "soon",
+        "summary": "The starter turns the engine but it never fires. It's usually missing fuel pressure or a crankshaft signal.",
+        "safety": "If it cut out while driving and now spins faster or sounds smoother than usual, stop cranking. The timing belt may have snapped. Never loosen a high-pressure fuel pipe to check for fuel: the jet can go through skin.",
+        "keywords": "wont start turns over no fire dead fuel cuts out stalls stalling",
+        "checks": [
+            {
+                "part": "timing-belt",
+                "title": "Rule out the timing belt",
+                "how": "Listen while it cranks. An even whirr with no puffing means the belt may have gone. Take the top of the timing cover off and look.",
+                "fix": "Don't crank it again. The engine needs to be inspected inside before a new belt goes on."
+            },
+            {
+                "part": "fuel-tank",
+                "title": "Check the easy things",
+                "how": "Check it has fuel, and that it's diesel. Don't trust the gauge alone.",
+                "fix": "Wrong fuel: don't switch the ignition on. Have it drained."
+            },
+            {
+                "part": "crank-sensor",
+                "title": "Watch the rev counter",
+                "how": "On live data, engine speed should show 200 rpm or so while cranking.",
+                "fix": "No speed shown: check the crankshaft sensor, its plug and its wiring."
+            },
+            {
+                "part": "rail-pressure-sensor",
+                "title": "Watch the rail pressure",
+                "how": "On live data, compare actual fuel rail pressure with what the computer asks for while cranking.",
+                "fix": "If it never climbs, work back through the filter, pipes and pump. If it reads oddly with the engine off, suspect the sensor."
+            },
+            {
+                "part": "fuel-filter",
+                "title": "Check the fuel filter and priming",
+                "how": "Has the filter just been changed, or did it run out of fuel? Air in the system stops it starting.",
+                "fix": "Prime the system the way the manual says. Don't just keep cranking."
+            },
+            {
+                "part": "lift-pump",
+                "title": "Check the tank pump plug",
+                "how": "Burnt pins in this plug have been reported on the 2.2. Check it for heat damage.",
+                "fix": "Repair the plug with the correct parts, not a twist and tape."
+            },
+            {
+                "part": "injectors",
+                "title": "Do a leak-off test",
+                "how": "A test kit compares how much fuel each injector sends back. One that returns far more than the rest is worn.",
+                "fix": "Have that injector tested, then repaired or replaced and coded to the car."
+            }
+        ]
+    },
+    "no-crank": {
+        "title": "Nothing or just a click when you press start",
+        "group": "Starting",
+        "urgency": "plan",
+        "summary": "The engine doesn't turn at all. Start with the battery, even if the lights work.",
+        "safety": null,
+        "keywords": "dead wont turn over click clicking flat battery start button park key fob",
+        "checks": [
+            {
+                "part": "battery",
+                "title": "Test the battery",
+                "how": "Left for a few hours, a healthy battery shows about 12.6 V. Below about 12.2 V it needs charging. It should stay above about 9.6 V while cranking.",
+                "fix": "Charge it and have it load tested. A new battery must be the right type, and may need registering to the car."
+            },
+            {
+                "part": "earth-straps",
+                "title": "Check terminals and earths",
+                "how": "Look for loose, furry or green terminals at the battery, body and engine.",
+                "fix": "Disconnect the negative lead first, clean to bright metal and tighten."
+            },
+            {
+                "part": "brake-switch",
+                "title": "Check the brake lights",
+                "how": "It won't start unless it sees the brake pedal. Check the brake lights come on, and try starting in Neutral.",
+                "fix": "No brake lights: check the fuse and then the pedal switch."
+            },
+            {
+                "part": "fusebox-engine",
+                "title": "Check fuses and relays",
+                "how": "Check the starter fuse and relay against the fuse chart in the handbook.",
+                "fix": "Replace with the same rating only. If it blows again, find the short."
+            },
+            {
+                "part": "starter",
+                "title": "Test the starter",
+                "how": "With a good battery and earths, check the starter gets power when you press start.",
+                "fix": "Power but no crank: replace the starter. No power: trace the control wire."
+            }
+        ]
+    },
+    "rough-idle": {
+        "title": "Rough running, misfire or knocking",
+        "group": "Engine",
+        "urgency": "soon",
+        "summary": "One cylinder isn't doing its share. On a diesel that usually means an injector, its seal or its wiring.",
+        "safety": "A heavy metallic knock that follows engine speed can be a failing bearing. Switch off and don't restart. The injectors run on high voltage and very high fuel pressure, so don't touch them with the engine running.",
+        "keywords": "shake shaking misfire injector rattle knock diesel vibration idle lumpy chuffing",
+        "checks": [
+            {
+                "part": "injectors",
+                "title": "Look around the injectors",
+                "how": "Engine cover off, engine off. Black tar around an injector, or a chuffing noise beforehand, means its seal is leaking.",
+                "fix": "Remove the injector, clean the seat and fit a new seal and bolt. Leaving it makes removal much harder."
+            },
+            {
+                "part": "injectors",
+                "title": "Compare injector corrections",
+                "how": "On live data, look at the fuel correction for each cylinder at warm idle. One far from the others is your suspect.",
+                "fix": "Do a leak-off test on it before buying a new one."
+            },
+            {
+                "part": "wiring-loom",
+                "title": "Check the injector plugs",
+                "how": "Look for oil, broken clips and rubbed wires at each injector plug.",
+                "fix": "Repair the wiring and retest."
+            },
+            {
+                "part": "egr-valve",
+                "title": "Rule out the EGR valve",
+                "how": "A valve stuck open gives a lumpy idle that smooths out as you rev.",
+                "fix": "The next steps are on another page.",
+                "goto": "egr-fault"
+            },
+            {
+                "part": "engine-mounts",
+                "title": "Check the engine mounts",
+                "how": "If it runs smoothly but the cabin shakes, watch the engine while someone goes from Drive to Reverse with their foot on the brake. Stand to the side, never in front.",
+                "fix": "Replace the mounts."
+            },
+            {
+                "part": "pistons",
+                "title": "Test compression",
+                "how": "If one cylinder is still down, have a garage do a compression test.",
+                "fix": "Low compression means internal damage. Get a quote before spending on injectors."
+            }
+        ]
+    },
+    "smoke": {
+        "title": "Black, blue or white smoke",
+        "group": "Engine",
+        "urgency": "soon",
+        "summary": "The colour tells you where to look. Black is too much fuel or too little air, blue is oil, and white is unburnt fuel or coolant.",
+        "safety": "Heavy blue smoke with the revs rising on their own means the engine is running on its own oil. Stop, hold the brakes and switch off. If it won't stop, get well away.",
+        "keywords": "exhaust smoke burning oil black smoke blue smoke white smoke steam",
+        "checks": [
+            {
+                "part": "boost-hoses",
+                "title": "Black smoke: check for air leaks",
+                "how": "Check the boost hoses and air filter first. They're the cheapest causes.",
+                "fix": "Fix the leak or fit a filter, then drive it hard once warm to clear the soot."
+            },
+            {
+                "part": "egr-valve",
+                "title": "Black smoke: check the EGR valve",
+                "how": "A valve stuck open swaps clean air for exhaust gas.",
+                "fix": "Clean or replace the valve."
+            },
+            {
+                "part": "turbo",
+                "title": "Blue smoke: check the turbo",
+                "how": "Look for pools of oil in the boost pipes and play in the turbo shaft. A light film of oil is normal.",
+                "fix": "Repair the turbo, and drain the oil from the intercooler before starting it."
+            },
+            {
+                "part": "sump",
+                "title": "Blue smoke: check the oil level",
+                "how": "Overfilling makes it burn oil too.",
+                "fix": "Drain it to the right level."
+            },
+            {
+                "part": "glow-plugs",
+                "title": "White smoke when cold only",
+                "how": "If it clears in a minute or two, it's unburnt fuel.",
+                "fix": "The next steps are on another page.",
+                "goto": "cold-start"
+            },
+            {
+                "part": "cylinder-head",
+                "title": "White smoke that won't clear",
+                "how": "If it smells sweet and the coolant drops, coolant is getting into the engine.",
+                "fix": "Test for exhaust gas in the coolant. It could be the head gasket or the EGR cooler."
+            }
+        ]
+    },
+    "overheating": {
+        "title": "Overheating",
+        "group": "Cooling",
+        "urgency": "stop",
+        "summary": "The engine is hotter than it should be. A few minutes of this can wreck it.",
+        "safety": "Stop as soon as it's safe and switch off. Never open the coolant cap while it's hot. Wait until you can rest your hand on the top hose.",
+        "keywords": "hot temperature gauge red boiling steam coolant fan",
+        "checks": [
+            {
+                "part": "expansion-tank",
+                "title": "Check the coolant level",
+                "how": "Fully cold, check the level against the marks on the tank.",
+                "fix": "Low: top up with the right coolant.",
+                "goto": "coolant-loss"
+            },
+            {
+                "part": "cooling-fan",
+                "title": "Check the fan runs",
+                "how": "If it only overheats in traffic, the fan is the suspect. Command it on with a diagnostic tool. Keep your hands clear, as it can start with the engine off.",
+                "fix": "Check its fuse and plug, then replace the fan."
+            },
+            {
+                "part": "thermostat",
+                "title": "Check the thermostat opens",
+                "how": "As it warms up, the hose to the radiator should go from cold to hot.",
+                "fix": "Stays cold while the engine is hot: replace the thermostat."
+            },
+            {
+                "part": "radiator",
+                "title": "Check the radiator is clear",
+                "how": "Look between the condenser and radiator for leaves, mud and bent fins.",
+                "fix": "Clean gently from the engine side with low-pressure water."
+            },
+            {
+                "part": "water-pump",
+                "title": "Check the water pump",
+                "how": "Look for coolant at the front of the engine, and for weak flow and a cold heater when the engine is hot.",
+                "fix": "Replace it together with the timing belt."
+            },
+            {
+                "part": "cylinder-head",
+                "title": "Test for a head gasket fault",
+                "how": "A chemical test at the expansion tank shows exhaust gas in the coolant.",
+                "fix": "Don't drive it. The head has to come off to be checked."
+            }
+        ]
+    },
+    "coolant-loss": {
+        "title": "Losing coolant",
+        "group": "Cooling",
+        "urgency": "soon",
+        "summary": "Coolant doesn't get used up. If you're topping up, it's leaking somewhere.",
+        "safety": "Open the cap only when the engine is fully cold. Coolant is poisonous to pets, so clean up spills.",
+        "keywords": "leak low coolant antifreeze puddle pink orange sweet smell topping up",
+        "checks": [
+            {
+                "part": "expansion-tank",
+                "title": "Check the tank and cap",
+                "how": "Look for hairline cracks and dried crust around the seams, cap and sensor.",
+                "fix": "Replace the tank or cap. Both are cheap."
+            },
+            {
+                "part": "coolant-hoses",
+                "title": "Check the hoses",
+                "how": "Feel for soft or swollen hoses and look for crust at the joints and plastic connectors.",
+                "fix": "Replace the hose and its clip."
+            },
+            {
+                "part": "radiator",
+                "title": "Check the radiator",
+                "how": "Look at the side tanks and lower corners from underneath. Support the car on axle stands.",
+                "fix": "Replace the radiator."
+            },
+            {
+                "part": "water-pump",
+                "title": "Check the water pump",
+                "how": "Look for a dried trail below the front of the engine.",
+                "fix": "Replace it now. Coolant on the timing belt can end the engine."
+            },
+            {
+                "part": "heater-matrix",
+                "title": "Check the cabin",
+                "how": "Sweet smell, greasy film on the windscreen or damp front carpets point to the heater matrix.",
+                "fix": "Replace the matrix."
+            },
+            {
+                "part": "egr-cooler",
+                "title": "No leak outside?",
+                "how": "If it stays dry everywhere, have the system pressure tested, including the EGR cooler.",
+                "fix": "Replace the EGR cooler if it fails. If it passes, test for a head gasket fault."
+            }
+        ]
+    },
+    "oil-pressure": {
+        "title": "Red oil light or low oil pressure message",
+        "group": "Engine",
+        "urgency": "stop",
+        "summary": "The engine may have no oil pressure. Carrying on can destroy it in under a minute.",
+        "safety": "Pull over, switch off and don't restart until you know why.",
+        "keywords": "oil light red warning pressure lubrication",
+        "checks": [
+            {
+                "part": "sump",
+                "title": "Check the oil level",
+                "how": "On level ground, after a few minutes. Look under the car for a fresh leak too.",
+                "fix": "Low: top up with the right grade, find the leak, and only restart if the light goes out straight away."
+            },
+            {
+                "part": "oil-filter",
+                "title": "Check the filter",
+                "how": "If it was serviced recently, check the filter and housing for leaks and the right part.",
+                "fix": "Refit or replace the filter and seal."
+            },
+            {
+                "part": "oil-pressure-switch",
+                "title": "Measure the pressure",
+                "how": "Have a mechanical gauge fitted where the switch goes. Never assume it's just the switch.",
+                "fix": "Good pressure on the gauge: replace the switch."
+            },
+            {
+                "part": "pistons",
+                "title": "Low on the gauge too",
+                "how": "True low pressure means a worn oil pump, blocked pickup or worn bearings.",
+                "fix": "Don't run it. It needs opening up."
+            }
+        ]
+    },
+    "oil-rising": {
+        "title": "Oil level going up",
+        "group": "Engine",
+        "urgency": "soon",
+        "summary": "Diesel or coolant is getting into the oil. Thin oil wears out the turbo and bearings.",
+        "safety": "Don't drive far with the oil above maximum. In the worst case, the engine can start running on it.",
+        "keywords": "oil dilution diesel in oil overfull too much oil dipstick",
+        "checks": [
+            {
+                "part": "dpf",
+                "title": "Think about your trips",
+                "how": "Lots of short drives stop the DPF finishing its cleaning cycle, and the extra diesel ends up in the oil.",
+                "fix": "Change the oil and filter, then take it on a longer run each week."
+            },
+            {
+                "part": "sump",
+                "title": "Smell and look at the oil",
+                "how": "Thin and smelling of diesel is fuel. Creamy like mayonnaise is coolant.",
+                "fix": "Creamy oil: don't run it. Test for a head gasket or oil cooler fault."
+            },
+            {
+                "part": "exhaust-temp-sensors",
+                "title": "Check for DPF faults",
+                "how": "Read the codes. A failed sensor can leave it trying to clean the DPF over and over.",
+                "fix": "The next steps are on another page.",
+                "goto": "dpf-full"
+            },
+            {
+                "part": "injectors",
+                "title": "Check for a leaking injector",
+                "how": "A worn injector can dribble fuel into the cylinder.",
+                "fix": "Do a leak-off test and compare the corrections."
+            }
+        ]
+    },
+    "oil-leak": {
+        "title": "Oil leak or burning oil smell",
+        "group": "Engine",
+        "urgency": "plan",
+        "summary": "Oil runs down and back as you drive, so the drip is rarely where the leak is. Clean it first, then look again.",
+        "safety": "Hold off driving if oil is dripping on to the exhaust, as it can catch fire.",
+        "keywords": "drip puddle oil spots driveway burning smell",
+        "checks": [
+            {
+                "part": "cam-cover",
+                "title": "Start at the top",
+                "how": "Look round the edge of the cam cover for fresh oil.",
+                "fix": "Replace the gasket and tighten the bolts evenly to the manual's figure."
+            },
+            {
+                "part": "oil-filter",
+                "title": "Check the filter housing",
+                "how": "Look for oil below the filter, especially after a service.",
+                "fix": "Fit new seals."
+            },
+            {
+                "part": "vacuum-pump",
+                "title": "Check the vacuum pump",
+                "how": "Look for oil at the end of the cylinder head.",
+                "fix": "Reseal or replace the pump."
+            },
+            {
+                "part": "turbo",
+                "title": "Check the turbo oil pipes",
+                "how": "Look at both pipes, top and bottom.",
+                "fix": "Replace the pipes and washers. Don't reuse the old washers."
+            },
+            {
+                "part": "timing-cover",
+                "title": "Check the front of the engine",
+                "how": "Oil from behind the timing cover is a leaking seal.",
+                "fix": "Fix it soon, with a new timing belt if oil has reached it."
+            },
+            {
+                "part": "sump",
+                "title": "Check the sump",
+                "how": "Look at the gasket, drain plug and for damage.",
+                "fix": "Fit a new plug washer, or reseal the sump."
+            }
+        ]
+    },
+    "exhaust-leak": {
+        "title": "Ticking noise or exhaust smell",
+        "group": "Engine",
+        "urgency": "soon",
+        "summary": "Exhaust gas is escaping before it reaches the back of the car.",
+        "safety": "Exhaust fumes can kill. If you smell them inside, drive with the windows open and only as far as you must. Never run the engine in a closed garage.",
+        "keywords": "fumes smell tick ticking blowing exhaust cabin",
+        "checks": [
+            {
+                "part": "exhaust-manifold",
+                "title": "Listen from cold",
+                "how": "A tick on a cold start that fades is usually the manifold gasket or a broken stud. Look for black streaks.",
+                "fix": "Replace the gasket and studs."
+            },
+            {
+                "part": "injectors",
+                "title": "Check the injector seals",
+                "how": "Leaking seals also chuff and smell, and leave black tar.",
+                "fix": "Fit new seals before the injector gets stuck."
+            },
+            {
+                "part": "egr-cooler",
+                "title": "Check the EGR pipes",
+                "how": "Look for soot at each joint.",
+                "fix": "Fit new gaskets and clamps."
+            },
+            {
+                "part": "dpf",
+                "title": "Check the DPF joints",
+                "how": "Look for soot around the clamps and sensor threads.",
+                "fix": "Fit a new clamp or gasket."
+            },
+            {
+                "part": "exhaust-pipe",
+                "title": "Check under the car",
+                "how": "On axle stands, with a cold exhaust, look for holes and broken hangers.",
+                "fix": "Replace the section or hanger."
+            }
+        ]
+    },
+    "fuel-leak": {
+        "title": "Diesel smell or leak",
+        "group": "Engine",
+        "urgency": "stop",
+        "summary": "Diesel on a hot engine can catch fire, and on the road it's lethal to motorbikes.",
+        "safety": "Switch off, don't drive it and keep flames away. Never feel for a leak by hand: high-pressure diesel can go through skin, and that's a hospital emergency even if it looks minor.",
+        "keywords": "fuel smell diesel leak drip wet",
+        "checks": [
+            {
+                "part": "leak-off-pipes",
+                "title": "Check the leak-off pipes",
+                "how": "Engine off. Look for wet pipes along the tops of the injectors.",
+                "fix": "Replace the pipes, clips and seals."
+            },
+            {
+                "part": "fuel-filter",
+                "title": "Check the filter",
+                "how": "Look for wet joints, especially after a filter change.",
+                "fix": "Refit with new seals and prime the system."
+            },
+            {
+                "part": "fuel-rail",
+                "title": "Check the rail and hard pipes",
+                "how": "Leave it an hour after switching off. Look for wetness at the unions.",
+                "fix": "Have it repaired with new pipes. High-pressure pipes should never be bent or reused after a leak."
+            },
+            {
+                "part": "fuel-tank",
+                "title": "Check the tank and pipes",
+                "how": "Look under the back seat area and along the floor. Smells after filling up point to the filler pipe or pump seal.",
+                "fix": "Replace the damaged part."
+            }
+        ]
+    },
+    "gearbox-shift": {
+        "title": "Jerky, slipping or late gear changes",
+        "group": "Driving",
+        "urgency": "soon",
+        "summary": "Many gearbox complaints turn out to be old fluid, a mount or an engine fault.",
+        "safety": "If it slips badly or drops into Neutral, stop driving. Towing needs care on an automatic, so use a flatbed.",
+        "keywords": "gearbox transmission automatic shudder slipping flare judder gear fault clunk",
+        "checks": [
+            {
+                "part": "obd-port",
+                "title": "Read the gearbox codes",
+                "how": "You need a reader that can see the gearbox, not just the engine.",
+                "fix": "Follow the code. Fix any engine codes first, because low power upsets the gear changes too."
+            },
+            {
+                "part": "gearbox-sump",
+                "title": "Check for leaks and fluid age",
+                "how": "Look for red or brown oil under the gearbox. Find out if the fluid has ever been changed.",
+                "fix": "Have the fluid and filter changed by someone who can set the level at the right temperature."
+            },
+            {
+                "part": "gearbox-mount",
+                "title": "Check the mounts",
+                "how": "A single thump when pulling away is often a mount or coupling, not the gearbox.",
+                "fix": "Replace the mount."
+            },
+            {
+                "part": "torque-converter",
+                "title": "Shudder at steady speed",
+                "how": "A rumble strip feeling at light throttle in a high gear points to the torque converter.",
+                "fix": "Try a fluid change first. If it stays, see a gearbox specialist."
+            },
+            {
+                "part": "battery",
+                "title": "Check the battery",
+                "how": "Low voltage makes gearboxes do strange things.",
+                "fix": "Charge or replace the battery, clear the codes and try again."
+            }
+        ]
+    },
+    "vibration": {
+        "title": "Vibration or droning at speed",
+        "group": "Driving",
+        "urgency": "soon",
+        "summary": "Note when it happens. With road speed it's wheels, bearings or the propshaft. With engine speed, it's the engine.",
+        "safety": "If the shake starts suddenly, stop and check the wheel nuts.",
+        "keywords": "wobble shake hum drone wheel bearing steering wheel shaking balance clunk pulling away",
+        "checks": [
+            {
+                "part": "wheels",
+                "title": "Check the wheels and tyres",
+                "how": "Look for bulges, uneven wear, dents and lost balance weights. Check the pressures.",
+                "fix": "Have the wheels balanced and straightened. A bulging tyre must be replaced."
+            },
+            {
+                "part": "wheel-hubs",
+                "title": "Listen for a bearing",
+                "how": "A drone that changes as you steer left and right is a wheel bearing.",
+                "fix": "Replace the bearing on that side."
+            },
+            {
+                "part": "driveshafts",
+                "title": "Check the driveshafts",
+                "how": "Look for split boots and grease flung around. Shaking only under power points here.",
+                "fix": "Replace the boot early, or the shaft if the joint is worn."
+            },
+            {
+                "part": "prop-coupling",
+                "title": "Check the propshaft couplings",
+                "how": "On axle stands, look for cracks in the rubber and play in the centre bearing.",
+                "fix": "Replace it, and mark the shaft first so it goes back the same way round."
+            },
+            {
+                "part": "front-discs",
+                "title": "Only when braking?",
+                "how": "Shaking through the steering wheel under braking is usually the front discs.",
+                "fix": "Replace the discs and pads as an axle set."
+            }
+        ]
+    },
+    "brake-noise": {
+        "title": "Squealing, grinding or shaking when braking",
+        "group": "Brakes",
+        "urgency": "soon",
+        "summary": "A light squeal can be harmless. Grinding means metal on metal.",
+        "safety": "If it grinds, don't drive it until it's fixed. Always work with the car on axle stands, never just a jack.",
+        "keywords": "brakes pads discs judder squeak grind metal worn",
+        "checks": [
+            {
+                "part": "front-calipers",
+                "title": "Check the front pads",
+                "how": "Look through the wheel at the pad thickness on both sides of the disc. The inner pad often wears faster.",
+                "fix": "Replace pads in axle sets. 3 mm or less is due."
+            },
+            {
+                "part": "front-discs",
+                "title": "Check the front discs",
+                "how": "Look for deep grooves, cracks, blue marks and a lip at the edge. The minimum thickness is marked on the disc.",
+                "fix": "Replace both discs and pads together."
+            },
+            {
+                "part": "rear-calipers",
+                "title": "Check the rear pads",
+                "how": "Rear pads need the electronic parking brake put into service mode first. Forcing the piston back breaks it.",
+                "fix": "Fit new pads with the parking brake in service mode, then take it out again."
+            },
+            {
+                "part": "rear-discs",
+                "title": "Check the rear discs",
+                "how": "Light rust after rain is normal. Deep ridges aren't.",
+                "fix": "Replace both discs and pads."
+            },
+            {
+                "part": "front-calipers",
+                "title": "Check for a sticking caliper",
+                "how": "After a drive with little braking, one wheel much hotter than the rest means it's dragging. Don't touch the disc.",
+                "fix": "Clean and grease the sliders, or replace the caliper."
+            }
+        ]
+    },
+    "brake-pedal": {
+        "title": "Soft, sinking or hard brake pedal",
+        "group": "Brakes",
+        "urgency": "stop",
+        "summary": "The brakes may not stop you. This is one to fix before the car moves.",
+        "safety": "Don't drive it. Have it recovered if you can't find and fix the cause.",
+        "keywords": "brakes spongy pedal floor no brakes brake fluid low red brake warning",
+        "checks": [
+            {
+                "part": "brake-servo",
+                "title": "Check the fluid level",
+                "how": "Look at the reservoir under the bonnet.",
+                "fix": "Low fluid means worn pads or a leak. Find out which before topping up."
+            },
+            {
+                "part": "brake-lines",
+                "title": "Look for leaks",
+                "how": "Check every pipe, hose and the inside of each wheel for wetness.",
+                "fix": "Replace the pipe or hose, then bleed the brakes."
+            },
+            {
+                "part": "vacuum-pump",
+                "title": "Hard pedal: check the vacuum",
+                "how": "Engine off, pump the pedal until hard, hold it and start the engine. It should sink slightly.",
+                "fix": "Doesn't sink: check the vacuum hose, pump and servo."
+            },
+            {
+                "part": "brake-servo",
+                "title": "Sinking pedal, no leak",
+                "how": "A pedal that slowly sinks under steady pressure points to the master cylinder.",
+                "fix": "Replace the master cylinder and bleed the brakes."
+            }
+        ]
+    },
+    "parking-brake": {
+        "title": "Parking brake fault",
+        "group": "Brakes",
+        "urgency": "soon",
+        "summary": "The electronic parking brake won't go on, won't come off or shows a fault.",
+        "safety": "Park on level ground in Park, with chocks at the wheels, until it's fixed.",
+        "keywords": "handbrake epb electronic parking brake stuck wont release park brake message",
+        "checks": [
+            {
+                "part": "battery",
+                "title": "Check the battery",
+                "how": "Low voltage is a common trigger.",
+                "fix": "Charge it, then put the parking brake on and off with your foot on the brake."
+            },
+            {
+                "part": "epb-actuator",
+                "title": "Listen for the motors",
+                "how": "With the engine running, work the switch while someone listens at the back wheels.",
+                "fix": "One side silent: check its plug and wiring, then the motor."
+            },
+            {
+                "part": "rear-calipers",
+                "title": "Check the rear brakes",
+                "how": "Seized calipers and worn pads make the motors strain.",
+                "fix": "Free or replace the caliper. Use service mode."
+            },
+            {
+                "part": "fusebox-cabin",
+                "title": "Check for water",
+                "how": "Parking brake faults alongside odd locks or lights suggest water in the cabin junction box.",
+                "fix": "The next steps are on another page.",
+                "goto": "electrical-gremlins"
+            }
+        ]
+    },
+    "abs-dsc": {
+        "title": "ABS or stability control warning",
+        "group": "Brakes",
+        "urgency": "soon",
+        "summary": "Usually one wheel sensor. The normal brakes still work, but the wheels can lock if you brake hard.",
+        "safety": "If the red brake light is on too, stop and check the fluid.",
+        "keywords": "abs dsc traction light skid wheel sensor cruise not available",
+        "checks": [
+            {
+                "part": "obd-port",
+                "title": "Find out which wheel",
+                "how": "Use a reader that can see the ABS unit. The code names the corner.",
+                "fix": "Go straight to that wheel."
+            },
+            {
+                "part": "wheel-speed-sensors",
+                "title": "Check the sensor and cable",
+                "how": "Wheel off, car on stands. Look for a rubbed cable, a broken clip and rust pushing the sensor out.",
+                "fix": "Clean the seat and refit, or replace the sensor."
+            },
+            {
+                "part": "wheel-hubs",
+                "title": "Check the bearing",
+                "how": "Many cars read the speed from a magnetic ring in the bearing. Rock the wheel and feel for play.",
+                "fix": "Replace the bearing. Fit it the right way round, or the sensor can't read it."
+            },
+            {
+                "part": "brake-switch",
+                "title": "Check the brake lights",
+                "how": "A faulty pedal switch can set stability and cruise faults.",
+                "fix": "Replace the switch."
+            },
+            {
+                "part": "abs-module",
+                "title": "Check the ABS unit last",
+                "how": "Check its fuses, power and earth first.",
+                "fix": "These can often be repaired by a specialist for much less than a new one."
+            }
+        ]
+    },
+    "suspension-knock": {
+        "title": "Knocking or clunking over bumps",
+        "group": "Driving",
+        "urgency": "soon",
+        "summary": "Something in the suspension has play in it. The drop links are the first place to look.",
+        "safety": "Support the car on axle stands. Never undo a damper's top nut while the spring is squeezed: it can kill.",
+        "keywords": "noise clunk knock bang suspension bump speed bump creak",
+        "checks": [
+            {
+                "part": "anti-roll-bars",
+                "title": "Check the drop links",
+                "how": "Grab each link and shake it. Any click is wear.",
+                "fix": "Replace them in pairs. It's a cheap, common fix."
+            },
+            {
+                "part": "front-arms",
+                "title": "Check the front arm bushes",
+                "how": "Lever gently between the arm and subframe and look for torn rubber and play. Check the ball joint boots.",
+                "fix": "Replace the arm or bush, then have the wheels aligned."
+            },
+            {
+                "part": "front-struts",
+                "title": "Check the front springs and dampers",
+                "how": "Look for a snapped coil, often at the very bottom, and oil down the damper.",
+                "fix": "Replace in pairs. Have a garage swap the spring over."
+            },
+            {
+                "part": "rear-arms",
+                "title": "Check the rear arms",
+                "how": "Look for split bushes and rust.",
+                "fix": "Replace the arm and have it aligned."
+            },
+            {
+                "part": "rear-dampers",
+                "title": "Check the rear springs and dampers",
+                "how": "Look for leaks and broken coils.",
+                "fix": "Replace in pairs."
+            },
+            {
+                "part": "subframes",
+                "title": "Check the subframe",
+                "how": "Look for torn bushes, rust and loose bolts.",
+                "fix": "Have it repaired before the next MOT."
+            }
+        ]
+    },
+    "steering-pull": {
+        "title": "Pulls to one side or wears tyres unevenly",
+        "group": "Driving",
+        "urgency": "soon",
+        "summary": "Start with the tyres. Most pulling is pressure, wear or alignment.",
+        "safety": "If the steering suddenly gets heavy, stiff or loose, stop driving it.",
+        "keywords": "alignment tracking steering vague heavy groan tyre wear pulling power steering",
+        "checks": [
+            {
+                "part": "wheels",
+                "title": "Check pressures and wear",
+                "how": "Set all four cold. Look at the inner edges with the wheels turned.",
+                "fix": "Uneven wear: replace the tyres and find the cause below."
+            },
+            {
+                "part": "front-calipers",
+                "title": "Check for a dragging brake",
+                "how": "See if the front wheel on the side it pulls to is hotter.",
+                "fix": "Free or replace the caliper."
+            },
+            {
+                "part": "track-rods",
+                "title": "Check the track rod ends",
+                "how": "Car on stands, rock the wheel side to side while someone watches the joint.",
+                "fix": "Replace the worn end, then align the wheels."
+            },
+            {
+                "part": "front-arms",
+                "title": "Check the front arms",
+                "how": "Worn bushes let the wheel move when you brake.",
+                "fix": "Replace them, then align."
+            },
+            {
+                "part": "pas-pump",
+                "title": "Heavy or groaning?",
+                "how": "Check the power steering fluid and look for leaks at the pump, hoses and rack boots.",
+                "fix": "Fix the leak and refill with the fluid named on the cap or in the handbook."
+            },
+            {
+                "part": "wheels",
+                "title": "Get a four-wheel alignment",
+                "how": "The back wheels are adjustable too, so ask for all four.",
+                "fix": "Keep the printout so you can compare next time."
+            }
+        ]
+    },
+    "battery-charging": {
+        "title": "Flat battery or battery warning",
+        "group": "Electrics",
+        "urgency": "soon",
+        "summary": "Either the battery is worn out, it isn't being charged, or something is draining it.",
+        "safety": "If the red battery light comes on while driving, you may have only a few minutes before things shut down. Turn off what you can and find somewhere safe.",
+        "keywords": "battery light drain charge low battery alternator stop start not working eco dead overnight",
+        "checks": [
+            {
+                "part": "battery",
+                "title": "Test the battery",
+                "how": "Have it load tested, or measure it after a night standing. About 12.6 V is full.",
+                "fix": "Replace it with the same type and size. Have it registered to the car if needed."
+            },
+            {
+                "part": "alternator",
+                "title": "Check the charging",
+                "how": "With the engine running, the battery usually shows about 13.5 to 14.8 V. It varies on this car, because the computer controls charging.",
+                "fix": "Stuck near 12 V: check the belt, plug and main cable, then replace the alternator."
+            },
+            {
+                "part": "aux-belt",
+                "title": "Check the belt",
+                "how": "A loose or missing belt stops the charging.",
+                "fix": "Replace the belt and check the tensioner."
+            },
+            {
+                "part": "earth-straps",
+                "title": "Check the earths and terminals",
+                "how": "Look for corrosion and loose nuts.",
+                "fix": "Clean and tighten."
+            },
+            {
+                "part": "fusebox-boot",
+                "title": "Look for a drain",
+                "how": "Lock the car and leave it for an hour to go to sleep, then measure the current at the battery. A few hundredths of an amp is normal.",
+                "fix": "If it stays high, pull fuses one at a time until it drops. That circuit has the fault."
+            }
+        ]
+    },
+    "electrical-gremlins": {
+        "title": "Random electrical faults",
+        "group": "Electrics",
+        "urgency": "soon",
+        "summary": "Several unrelated faults at once usually have one cause: low voltage, a bad earth or water.",
+        "safety": "Airbag wiring is usually yellow. Leave it alone.",
+        "keywords": "electrics locks windows lights warning messages gremlins water damp flickering central locking communication",
+        "checks": [
+            {
+                "part": "battery",
+                "title": "Test the battery first",
+                "how": "A weak battery causes long lists of false codes.",
+                "fix": "Charge or replace it, clear the codes and see which come back."
+            },
+            {
+                "part": "fusebox-cabin",
+                "title": "Check for water in the cabin junction box",
+                "how": "Disconnect the battery, open the footwell panel and look for damp or green pins.",
+                "fix": "Dry and clean it, then find where the water came from. Badly corroded units need replacing."
+            },
+            {
+                "part": "washer-pump",
+                "title": "Check the washer pump",
+                "how": "A leaking pump is a reported cause on the XF, because fluid can creep along the wiring to the junction box. Look for wet pins in its plug.",
+                "fix": "Replace the pump and dry the wiring."
+            },
+            {
+                "part": "boot-lid",
+                "title": "Check the boot",
+                "how": "Lift the boot floor and look for water around the battery and fuse box.",
+                "fix": "Dry it out and fix the seal, light gasket or drain that let it in."
+            },
+            {
+                "part": "earth-straps",
+                "title": "Check the earths",
+                "how": "Look at the earth points nearest the faults.",
+                "fix": "Clean to bright metal and refit."
+            },
+            {
+                "part": "doors",
+                "title": "Only one door?",
+                "how": "Check the rubber tube between the door and body for broken wires.",
+                "fix": "Repair each wire with a proper joint, not tape."
+            }
+        ]
+    },
+    "ac-not-cold": {
+        "title": "Air con not cold",
+        "group": "Cabin",
+        "urgency": "plan",
+        "summary": "It's usually low on gas, which means there's a leak.",
+        "safety": "Never open the pipes yourself. The gas causes frostbite, and in the UK only certified people can handle it.",
+        "keywords": "aircon air conditioning climate heater blowing warm gas regas",
+        "checks": [
+            {
+                "part": "condenser",
+                "title": "Look at the condenser",
+                "how": "Look through the grille for stone damage and oily patches.",
+                "fix": "Replace it, then have the system regassed."
+            },
+            {
+                "part": "ac-compressor",
+                "title": "Check the compressor",
+                "how": "With the air con on, listen for noise at the compressor.",
+                "fix": "Have the gas level checked before replacing it. Too little gas stops it running."
+            },
+            {
+                "part": "cooling-fan",
+                "title": "Check the fan",
+                "how": "Cold on the move but warm in traffic points to the fan.",
+                "fix": "The next steps are on another page.",
+                "goto": "overheating"
+            },
+            {
+                "part": "heater-matrix",
+                "title": "Hot on one side?",
+                "how": "If one side blows hot, a flap behind the dashboard may be stuck.",
+                "fix": "Read the climate codes to find which flap motor."
+            }
+        ]
+    }
+}

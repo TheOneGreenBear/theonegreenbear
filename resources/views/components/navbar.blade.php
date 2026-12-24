@@ -12,7 +12,7 @@
       'anime' => ['Anime', 'anime'],
       'spotify' => ['Spotify', 'spotify'],
       'gym' => ['Gym', 'gym'],
-      'debrief' => ['Debrief', 'debrief'],
+      'garage' => ['Garage', 'garage'],
       'uses' => ['Uses', 'uses'],
       ...(\App\Models\Setting::get('station.enabled') ? ['station' => ['Station', 'station']] : []),
       'guestbook' => ['Guestbook', 'guestbook'],

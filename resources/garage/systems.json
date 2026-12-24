@@ -1,0 +1,12 @@
+{
+    "body": "Body and cabin",
+    "engine": "Engine",
+    "air": "Air, turbo and EGR",
+    "exhaust": "Exhaust and DPF",
+    "fuel": "Fuel",
+    "cooling": "Cooling and air con",
+    "electrical": "Electrics",
+    "drivetrain": "Gearbox and drive",
+    "brakes": "Brakes",
+    "suspension": "Suspension and steering"
+}
