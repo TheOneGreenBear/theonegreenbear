@@ -1500,11 +1500,18 @@
     },
     "front-arms": {
         "system": "suspension",
-        "name": "Front suspension arms",
-        "where": "From the front subframe to each wheel hub.",
+        "name": "Front top and straight lower arms",
+        "where": "From the front subframe and body to each wheel hub. The curved lower arms are listed as banana arms.",
         "does": "Locate the front wheels.",
-        "signs": "Worn bushes and ball joints knock over bumps and wear tyres.",
-        "done": "Curved lower arms (banana arms) replaced.",
+        "signs": "Worn bushes and ball joints knock over bumps and wear tyres."
+    },
+    "banana-arms": {
+        "system": "suspension",
+        "name": "Banana arms (front curved lower arms)",
+        "where": "Low down on the inside of each front wheel, one each side. They run forward from the bottom of the hub carrier to the front subframe, ahead of the straight lower arm.",
+        "does": "Stop the wheels moving backwards and forwards. They curve so the tyre clears them on full lock.",
+        "signs": "Clunks over bumps or under braking, or steering that wanders. Look for torn rubber in the big bush at the subframe end.",
+        "done": "Replaced.",
         "checked": "owner"
     },
     "anti-roll-bars": {
@@ -2455,10 +2462,11 @@
     },
     "electric-heater": {
         "system": "cooling",
-        "name": "Electric cabin heater",
-        "where": "In the heater box, next to the heater matrix.",
+        "name": "Auxiliary heater",
+        "where": "Behind the dashboard near the passenger footwell. It slides into the side of the heater box.",
         "does": "Warms the cabin with electricity until the engine is hot enough. Diesels warm up slowly.",
-        "signs": "Takes much longer than usual to blow warm on a cold morning."
+        "signs": "Takes much longer than usual to blow warm on a cold morning, or a fault code for the auxiliary heater. Disconnect the battery before unplugging it: it draws a lot of current.",
+        "checked": "owner"
     },
     "cabin-air-vents": {
         "system": "body",
