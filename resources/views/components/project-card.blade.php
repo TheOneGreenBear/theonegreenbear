@@ -3,10 +3,10 @@
 {{-- Quick search links to a card by its id. The Projects page repeats the cards in its language tabs, so
      only the first one (in "All") gets it. --}}
 <article @once("project-{$repo->id}") id="project-{{ $repo->id }}" @endonce style="--i: {{ min($index, 15) }}" class="jump-target card-lift group flex flex-col overflow-hidden rounded-md border border-ink/10 bg-sand">
-    {{-- Dark banner tinted with the project's language colour, in place of an image. --}}
+    {{-- Banner tinted with the project's language colour, in place of an image. --}}
     <a href="{{ $repo->html_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"
        class="relative flex {{ $large ? 'aspect-[3/1]' : 'aspect-[5/2]' }} items-center justify-center overflow-hidden border-b border-ink/10"
-       style="background: radial-gradient(circle at 15% 20%, {{ $repo->languageColor() }}66, transparent 55%), radial-gradient(circle at 90% 110%, #BB3F3F33, transparent 50%), #EBE7E0;">
+       style="background: radial-gradient(circle at 15% 20%, {{ $repo->languageColor() }}66, transparent 55%), radial-gradient(circle at 90% 110%, #BB3F3F33, transparent 50%), var(--project-cover, #EBE7E0);">
         <svg class="size-12 text-ink/15 transition group-hover:text-azuki/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
         </svg>

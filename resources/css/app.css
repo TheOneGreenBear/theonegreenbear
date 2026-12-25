@@ -135,7 +135,7 @@ select:focus[data-flux-control] {
 /* The site window: a hairline ink frame with a soft shadow underneath. */
 .window-frame {
     box-shadow:
-        0 0 0 1px rgb(20 20 20 / 0.35),
+        0 0 0 1px color-mix(in srgb, var(--color-ink) 35%, transparent),
         0 30px 60px -30px rgb(20 20 20 / 0.4);
 }
 
@@ -254,7 +254,7 @@ select:focus[data-flux-control] {
 /* A pale band that sweeps down the hero every few seconds. */
 .hud-scan {
     background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.35) 50%, transparent);
-    border-bottom: 1px solid rgb(20 20 20 / 0.08);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
     transform: translateY(-100%);
     animation: hud-scan 8s cubic-bezier(0.5, 0, 0.5, 1) 2s infinite;
 }
@@ -302,11 +302,11 @@ select:focus[data-flux-control] {
         transform: none;
     }
     93% {
-        text-shadow: 3px 0 var(--color-azuki), -3px 0 rgb(20 20 20 / 0.35);
+        text-shadow: 3px 0 var(--color-azuki), -3px 0 color-mix(in srgb, var(--color-ink) 35%, transparent);
         transform: translateX(-3px);
     }
     95% {
-        text-shadow: -2px 0 var(--color-azuki), 2px 0 rgb(20 20 20 / 0.35);
+        text-shadow: -2px 0 var(--color-azuki), 2px 0 color-mix(in srgb, var(--color-ink) 35%, transparent);
         transform: translateX(2px) skewX(-4deg);
     }
     97% {
@@ -554,7 +554,7 @@ a:focus-visible .dither::after {
  * structure (headings, lists, code), sans for reading, red only for links and markers.
  * ------------------------------------------------------------------------------------------- */
 .file-prose {
-    color: rgb(20 20 20 / 0.85);
+    color: color-mix(in srgb, var(--color-ink) 85%, transparent);
     font-size: 1rem;
     line-height: 1.8;
 }
@@ -632,7 +632,7 @@ a:focus-visible .dither::after {
 .file-prose ol > li::marker {
     font-family: var(--font-mono);
     font-size: 0.75em;
-    color: rgb(20 20 20 / 0.5);
+    color: color-mix(in srgb, var(--color-ink) 50%, transparent);
 }
 
 .file-prose li + li {
@@ -643,13 +643,13 @@ a:focus-visible .dither::after {
     border-left: 2px solid var(--color-azuki);
     padding-left: 1em;
     font-style: italic;
-    color: rgb(20 20 20 / 0.7);
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 }
 
 .file-prose code {
     font-family: var(--font-mono);
     font-size: 0.85em;
-    background: rgb(20 20 20 / 0.07);
+    background: color-mix(in srgb, var(--color-ink) 7%, transparent);
     padding: 0.1em 0.35em;
 }
 
@@ -670,12 +670,12 @@ a:focus-visible .dither::after {
 
 .file-prose img {
     max-width: 100%;
-    border: 1px solid rgb(20 20 20 / 0.15);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
 }
 
 .file-prose hr {
     border: 0;
-    border-top: 1px dashed rgb(20 20 20 / 0.25);
+    border-top: 1px dashed color-mix(in srgb, var(--color-ink) 25%, transparent);
     margin: 2.5em 0;
 }
 
@@ -688,7 +688,7 @@ a:focus-visible .dither::after {
 
 .file-prose th,
 .file-prose td {
-    border-bottom: 1px solid rgb(20 20 20 / 0.12);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
     padding: 0.5em 0.75em;
     text-align: left;
 }
@@ -697,7 +697,7 @@ a:focus-visible .dither::after {
     text-transform: uppercase;
     letter-spacing: 0.15em;
     font-size: 0.7rem;
-    color: rgb(20 20 20 / 0.6);
+    color: color-mix(in srgb, var(--color-ink) 60%, transparent);
 }
 
 /* Posts: a # after each heading links to it (shown on hover), and landing on one leaves room for the navbar. */
@@ -835,7 +835,7 @@ a:focus-visible .dither::after {
     width: 100%;
     height: 1.5rem;
     appearance: none;
-    background: linear-gradient(rgb(20 20 20 / 0.4), rgb(20 20 20 / 0.4)) center / 100% 1px no-repeat;
+    background: linear-gradient(color-mix(in srgb, var(--color-ink) 40%, transparent), color-mix(in srgb, var(--color-ink) 40%, transparent)) center / 100% 1px no-repeat;
     cursor: ew-resize;
     touch-action: pan-y;
 }
@@ -866,7 +866,7 @@ a:focus-visible .dither::after {
 /* Forms on the framed pages: flat paper inputs with an ink hairline, matching the auth pages. */
 .file-input {
     width: 100%;
-    border: 1px solid rgb(20 20 20 / 0.2);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
     background: var(--color-sand);
     padding: 0.65rem 0.8rem;
     font-family: var(--font-mono);
@@ -882,7 +882,7 @@ a:focus-visible .dither::after {
 }
 
 .file-input::placeholder {
-    color: rgb(20 20 20 / 0.4);
+    color: color-mix(in srgb, var(--color-ink) 40%, transparent);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -894,8 +894,8 @@ a:focus-visible .dither::after {
     background-color: var(--color-sand);
     background-image:
         radial-gradient(60% 60% at 50% 45%, rgb(255 255 255 / 0.55), transparent 75%),
-        linear-gradient(rgb(20 20 20 / 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(20 20 20 / 0.05) 1px, transparent 1px);
+        linear-gradient(color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
     background-size: auto, 28px 28px, 28px 28px;
 }
 
@@ -930,6 +930,6 @@ a:focus-visible .dither::after {
 }
 
 .garage-check.is-fine .garage-check-title {
-    color: rgb(20 20 20 / 0.55);
+    color: color-mix(in srgb, var(--color-ink) 55%, transparent);
     text-decoration: line-through;
 }
