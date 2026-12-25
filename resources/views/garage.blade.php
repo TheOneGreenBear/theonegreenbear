@@ -252,7 +252,7 @@
                                     @endforeach
                                 </tbody>
                             </table>
-                            <p class="mt-3 text-[11px] text-ink/60">{{ __('Numbers are from parts sellers that list them for the 2.2 diesel, not from Jaguar. Later numbers can replace these, so give the seller your VIN before you order.') }}</p>
+                            <p class="mt-3 text-[11px] text-ink/60">{{ __('Numbers are from sellers that list them for the 2.2 diesel, including Jaguar\'s own parts shop for a few. Later numbers can replace these, so give the seller your VIN before you order.') }}</p>
                         @endisset
                         @if ($faultsByPart[$key]->isNotEmpty())
                             <h3 class="{{ $small }} mt-6 text-ink/60">{{ __('Faults that check this part') }}</h3>

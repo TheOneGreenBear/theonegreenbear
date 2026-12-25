@@ -51,7 +51,7 @@ test('parts show their handbook figures and fuses', function () {
 });
 
 test('part numbers belong to parts that exist and name the sellers that list them', function () {
-    $sellers = ['Rimmer Bros', 'British Parts', 'Jaguar Spares North East'];
+    $sellers = ['Rimmer Bros', 'British Parts', 'Jaguar Spares North East', 'Jaguar'];
 
     foreach (CarManual::numbers() as $part => $numbers) {
         expect(CarManual::parts())->toHaveKey($part)
@@ -97,6 +97,12 @@ test('parts say when their place was checked in the workshop manual', function (
     $this->get(route('garage'))
         ->assertSee("Another {$manual->whereNull('checked')->count()} have their place checked")
         ->assertSeeInOrder(['id="part-crank-sensor"', 'The manual shows it fitted in a different car.', 'id="part-audio-amplifier"', 'its place matches the XF pages.'], escape: false);
+});
+
+test('a shake at idle leads to the engine mounts and the vacuum that softens them', function () {
+    expect(array_column(CarManual::faults()['rough-idle']['checks'], 'part'))->toContain('engine-mounts', 'mount-valve');
+
+    $this->get(route('garage'))->assertSeeInOrder(['id="part-mount-valve"', 'C2Z13434'], escape: false);
 });
 
 test('stop/start trouble leads to both batteries', function () {

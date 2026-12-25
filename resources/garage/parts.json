@@ -421,8 +421,8 @@
         "system": "engine",
         "name": "Engine mounts",
         "where": "Either side of the engine.",
-        "does": "Hold the engine and soak up vibration.",
-        "signs": "Vibration at idle and a clunk when you go from Drive to Reverse.",
+        "does": "Hold the engine and soak up vibration. They go softer at idle, switched by vacuum.",
+        "signs": "Vibration at idle that smooths out as you rev, and a clunk when you go from Drive to Reverse.",
         "specs": [
             {
                 "label": "Lower nut",
@@ -434,7 +434,7 @@
         "system": "engine",
         "name": "Vacuum pump",
         "where": "End of the cylinder head.",
-        "does": "Makes vacuum for the brake servo.",
+        "does": "Makes vacuum for the brake servo, the engine mounts and the EGR cooler bypass.",
         "signs": "A hard brake pedal or an oil leak at the back of the head.",
         "specs": [
             {
@@ -3625,5 +3625,19 @@
         "does": "Tells the engine computer how warm the fuel is, because warm fuel is thinner.",
         "signs": "A fault code for fuel temperature.",
         "manual": "engine"
+    },
+    "mount-valve": {
+        "system": "engine",
+        "name": "Engine mount vacuum valve",
+        "where": "Near the back of the engine, on its own bracket. Its hose comes off the brake vacuum pipe.",
+        "does": "An electric valve, worked by the engine computer. At idle it sends vacuum to the engine mounts to make them soft.",
+        "signs": "Shaking through the seat and steering wheel at idle, gone as soon as you rev. A hiss or a hard brake pedal means a leak, because it shares the brakes' vacuum."
+    },
+    "mount-hoses": {
+        "system": "engine",
+        "name": "Engine mount vacuum hoses",
+        "where": "From the vacuum valve to one engine mount, then under the engine to the other. The exact route isn't confirmed.",
+        "does": "Carry vacuum to both engine mounts.",
+        "signs": "Splits and loose ends make the car shake at idle. Don't leave a hose open: it takes vacuum from the brakes."
     }
 }
