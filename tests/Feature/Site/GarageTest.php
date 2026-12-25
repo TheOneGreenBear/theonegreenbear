@@ -24,7 +24,7 @@ test('every part belongs to a system and is complete', function () {
 });
 
 test('every part has a shape in the 3d model, and the other way round', function () {
-    $files = ['body', 'mechanics', 'details', 'trim', 'cabin', 'fittings', 'running'];
+    $files = ['body', 'mechanics', 'details', 'trim', 'cabin', 'fittings', 'running', 'modules'];
     $code = implode(PHP_EOL, array_map(fn ($file) => file_get_contents(resource_path("js/garage/{$file}.js")), $files));
     preg_match_all("/^    '?([a-z-]+)'?: (?:\(\) =>|both\(|pads\(|eachDamper\()/m", $code, $shapes);
 
@@ -86,6 +86,17 @@ test('parts checked on this car are ticked and counted', function () {
     $this->get('/garage')
         ->assertSee("{$checked->count()} parts are ticked.")
         ->assertSeeInOrder(['id="part-fuel-filter"', 'Checked on this car', 'Yes, in a photo.', 'id="part-shift-paddles"', 'Yes, by the owner.'], escape: false);
+});
+
+test('parts say when their place was checked in the workshop manual', function () {
+    $manual = collect(CarManual::parts())->whereNotNull('manual');
+
+    expect($manual)->not->toBeEmpty()
+        ->and($manual->pluck('manual')->unique()->diff(['car', 'engine']))->toBeEmpty();
+
+    $this->get(route('garage'))
+        ->assertSee("Another {$manual->whereNull('checked')->count()} have their place checked")
+        ->assertSeeInOrder(['id="part-crank-sensor"', 'The manual shows it fitted in a different car.', 'id="part-audio-amplifier"', 'its place matches the XF pages.'], escape: false);
 });
 
 test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {

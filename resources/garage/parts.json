@@ -75,14 +75,26 @@
         "where": "Cabin.",
         "does": "Front seats, moved by hand, with side airbags.",
         "signs": "An airbag light after moving a seat is often the plug underneath. Leave it to a specialist.",
-        "checked": "owner"
+        "checked": "owner",
+        "specs": [
+            {
+                "label": "Bolts to the floor",
+                "value": "47 Nm (35 lb ft)"
+            }
+        ]
     },
     "dashboard": {
         "system": "body",
         "name": "Dashboard",
         "where": "Front of the cabin.",
         "does": "Holds the instruments, screen, vents and controls.",
-        "signs": "Write down the exact message and its colour before you clear anything."
+        "signs": "Write down the exact message and its colour before you clear anything.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "20 Nm (15 lb ft)"
+            }
+        ]
     },
     "headlights": {
         "system": "body",
@@ -101,6 +113,10 @@
             {
                 "label": "Type",
                 "value": "LED units, replaced as a whole"
+            },
+            {
+                "label": "Bolts",
+                "value": "3 Nm"
             }
         ]
     },
@@ -109,21 +125,39 @@
         "name": "Engine undertray",
         "where": "Under the engine bay.",
         "does": "Keeps water and grit off the engine and smooths the airflow.",
-        "signs": "Missing screws let it drag. It has to come off for most jobs under the engine."
+        "signs": "Missing screws let it drag. It has to come off for most jobs under the engine.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "7 Nm"
+            }
+        ]
     },
     "crash-beams": {
         "system": "body",
         "name": "Crash beams",
         "where": "Behind both bumpers.",
         "does": "Take the force of a low-speed knock.",
-        "signs": "Bent brackets push the bumper gaps out of line."
+        "signs": "Bent brackets push the bumper gaps out of line.",
+        "specs": [
+            {
+                "label": "Bumper beam bolts",
+                "value": "25 Nm (18 lb ft)"
+            }
+        ]
     },
     "bonnet-catch": {
         "system": "body",
         "name": "Bonnet catches and cable",
         "where": "Front edge of the engine bay. The release handle is in the left footwell.",
         "does": "Two catches hold the bonnet shut, with a safety catch in the middle.",
-        "signs": "A dry catch sticks. Grease it before the cable snaps."
+        "signs": "A dry catch sticks. Grease it before the cable snaps.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "Catch 10 Nm (7 lb ft), striker 22 Nm (16 lb ft)"
+            }
+        ]
     },
     "bonnet-struts": {
         "system": "body",
@@ -158,7 +192,13 @@
         "name": "Door mirrors",
         "where": "Front of each front door.",
         "does": "Rear view, with heating and indicators.",
-        "signs": "A mirror that won't fold or heat is often a broken wire in the door hinge."
+        "signs": "A mirror that won't fold or heat is often a broken wire in the door hinge.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "8 Nm"
+            }
+        ]
     },
     "door-handles": {
         "system": "body",
@@ -253,6 +293,18 @@
             {
                 "label": "Output",
                 "value": "190 PS, 450 Nm (332 lb ft)"
+            },
+            {
+                "label": "Cylinder numbers",
+                "value": "Number 1 is at the gearbox end. They fire 1, 3, 4, 2."
+            },
+            {
+                "label": "Bore and stroke",
+                "value": "85 by 96 mm"
+            },
+            {
+                "label": "Engine number",
+                "value": "Stamped low on the passenger side of the block, by the oil filter"
             }
         ]
     },
@@ -268,7 +320,13 @@
         "name": "Cam cover",
         "where": "Top of the engine, under the plastic cover.",
         "does": "Seals the top of the engine and keeps oil in.",
-        "signs": "A leaking gasket drips oil down the engine and smells of burning."
+        "signs": "A leaking gasket drips oil down the engine and smells of burning.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "5 Nm, then 11 Nm (8 lb ft)"
+            }
+        ]
     },
     "engine-cover": {
         "system": "engine",
@@ -289,7 +347,13 @@
         "name": "Sump",
         "where": "Bottom of the engine.",
         "does": "Holds the oil, about 5.9 litres with a filter change.",
-        "signs": "Oil leaks from the gasket or drain plug. Check for scrapes."
+        "signs": "Oil leaks from the gasket or drain plug. Check for scrapes.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "5 Nm, then 9 Nm"
+            }
+        ]
     },
     "oil-filter": {
         "system": "engine",
@@ -302,7 +366,8 @@
                 "label": "Oil and filter change",
                 "value": "5.86 litres"
             }
-        ]
+        ],
+        "manual": "engine"
     },
     "timing-belt": {
         "system": "engine",
@@ -318,63 +383,121 @@
         "name": "Timing cover",
         "where": "Front of the engine.",
         "does": "Keeps dirt and oil off the timing belt.",
-        "signs": "Oil or coolant behind it will ruin the belt. Find the leak first."
+        "signs": "Oil or coolant behind it will ruin the belt. Find the leak first.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "5 Nm"
+            }
+        ]
     },
     "crank-pulley": {
         "system": "engine",
         "name": "Crankshaft pulley",
         "where": "Bottom front of the engine.",
         "does": "Drives the auxiliary belt and damps vibration through its rubber centre.",
-        "signs": "Perished rubber makes a squeal, a wobble or a rattle."
+        "signs": "Perished rubber makes a squeal, a wobble or a rattle.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "70 Nm (52 lb ft) then 82°"
+            }
+        ]
     },
     "aux-belt": {
         "system": "engine",
         "name": "Auxiliary belt and tensioner",
         "where": "Front of the engine.",
         "does": "Drives the alternator and other pumps from the crankshaft.",
-        "signs": "Squealing, cracks or frayed edges. A shredded belt can get into the timing belt."
+        "signs": "Squealing, cracks or frayed edges. A shredded belt can get into the timing belt.",
+        "specs": [
+            {
+                "label": "Tensioner bolt",
+                "value": "45 Nm (33 lb ft)"
+            }
+        ]
     },
     "engine-mounts": {
         "system": "engine",
         "name": "Engine mounts",
         "where": "Either side of the engine.",
         "does": "Hold the engine and soak up vibration.",
-        "signs": "Vibration at idle and a clunk when you go from Drive to Reverse."
+        "signs": "Vibration at idle and a clunk when you go from Drive to Reverse.",
+        "specs": [
+            {
+                "label": "Lower nut",
+                "value": "63 Nm (46 lb ft)"
+            }
+        ]
     },
     "vacuum-pump": {
         "system": "engine",
         "name": "Vacuum pump",
         "where": "End of the cylinder head.",
         "does": "Makes vacuum for the brake servo.",
-        "signs": "A hard brake pedal or an oil leak at the back of the head."
+        "signs": "A hard brake pedal or an oil leak at the back of the head.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "9 Nm"
+            }
+        ],
+        "manual": "engine"
     },
     "crank-sensor": {
         "system": "engine",
         "name": "Crankshaft sensor",
-        "where": "Low on the engine, next to the crankshaft.",
+        "where": "Front of the engine, low on the driver's side, next to the crankshaft pulley.",
         "does": "Tells the engine computer how fast the engine is turning.",
-        "signs": "Cranks but won't start, or cuts out when hot."
+        "signs": "Cranks but won't start, or cuts out when hot.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "8 Nm"
+            }
+        ],
+        "manual": "engine"
     },
     "cam-sensor": {
         "system": "engine",
         "name": "Camshaft sensor",
         "where": "On the cylinder head.",
         "does": "Tells the engine computer which cylinder is due to fire.",
-        "signs": "Long cranking before it starts."
+        "signs": "Long cranking before it starts.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "6 Nm"
+            }
+        ],
+        "manual": "engine"
     },
     "oil-pressure-switch": {
         "system": "engine",
         "name": "Oil pressure switch",
-        "where": "On the engine block.",
+        "where": "Passenger side of the engine, on the oil filter housing.",
         "does": "Turns on the red oil light when pressure is low.",
-        "signs": "Can fail or leak, but always prove the oil pressure is good before blaming it."
+        "signs": "Can fail or leak, but always prove the oil pressure is good before blaming it.",
+        "specs": [
+            {
+                "label": "Torque",
+                "value": "29 Nm (21 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "camshafts": {
         "system": "engine",
         "name": "Camshafts",
         "where": "Under the cam cover.",
         "does": "Open and close the valves in time with the pistons.",
-        "signs": "Ticking from the top of the engine that doesn't fade once warm."
+        "signs": "Ticking from the top of the engine that doesn't fade once warm.",
+        "specs": [
+            {
+                "label": "Pulley bolt",
+                "value": "20 Nm (15 lb ft) then 60°"
+            }
+        ]
     },
     "valves": {
         "system": "engine",
@@ -402,14 +525,30 @@
         "name": "Oil pump and pickup",
         "where": "Inside the engine, in the sump.",
         "does": "Sucks oil from the sump and pushes it round the engine.",
-        "signs": "Low oil pressure. A blocked pickup does the same."
+        "signs": "Low oil pressure. A blocked pickup does the same.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "7 Nm, then 9 Nm"
+            },
+            {
+                "label": "Oil pressure when hot",
+                "value": "1.6 bar at 1,750 rpm, 3.1 bar at 4,000 rpm"
+            }
+        ]
     },
     "oil-cooler": {
         "system": "engine",
         "name": "Oil cooler",
         "where": "On the engine, next to the oil filter.",
         "does": "Uses coolant to cool the oil.",
-        "signs": "An internal leak mixes oil and coolant."
+        "signs": "An internal leak mixes oil and coolant.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "20 Nm (15 lb ft)"
+            }
+        ]
     },
     "oil-filler": {
         "system": "engine",
@@ -428,29 +567,51 @@
     "oil-level-sensor": {
         "system": "engine",
         "name": "Oil level sensor",
-        "where": "In the sump.",
+        "where": "Passenger side of the sump, about halfway along.",
         "does": "Measures the oil level and shows it on the dash. The 2.2 diesel has no dipstick.",
         "signs": "The message ENGINE OIL LEVEL MONITOR SYSTEM FAULT, or a level that never appears.",
         "specs": [
             {
                 "label": "How to check the level",
                 "value": "Engine hot, level ground, engine off for 10 minutes. Turn the ignition on without starting, stay in Park, then press the button on the end of the light stalk until the oil can appears."
+            },
+            {
+                "label": "Torque",
+                "value": "27 Nm (20 lb ft)"
             }
-        ]
+        ],
+        "manual": "engine"
     },
     "sump-plug": {
         "system": "engine",
         "name": "Sump plug",
-        "where": "Lowest point of the sump.",
+        "where": "At the back of the sump, on the driver's side.",
         "does": "Drains the oil.",
-        "signs": "A weep after a service means the washer wasn't changed. The thread strips if it's overtightened."
+        "signs": "A weep after a service means the washer wasn't changed. The thread strips if it's overtightened.",
+        "specs": [
+            {
+                "label": "Torque",
+                "value": "20 Nm (15 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "timing-tensioner": {
         "system": "engine",
         "name": "Timing belt tensioner and idler",
         "where": "Front of the engine, behind the timing cover.",
         "does": "Keep the timing belt tight and on track.",
-        "signs": "A rumble or chirp from the timing cover. Always change them with the belt."
+        "signs": "A rumble or chirp from the timing cover. Always change them with the belt.",
+        "specs": [
+            {
+                "label": "Tensioner bolt",
+                "value": "25 Nm (18 lb ft)"
+            },
+            {
+                "label": "Idler bolt",
+                "value": "47 Nm (35 lb ft) then 80°"
+            }
+        ]
     },
     "breather": {
         "system": "engine",
@@ -479,7 +640,13 @@
         "where": "Driver's side of the engine, low down below the cam cover.",
         "does": "Uses exhaust gas to push more air into the engine.",
         "signs": "Whining, blue smoke, oil in the pipes or low boost.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Nuts and bolts",
+                "value": "24 Nm (18 lb ft), new ones"
+            }
+        ]
     },
     "turbo-actuator": {
         "system": "air",
@@ -507,35 +674,68 @@
         "name": "Boost pressure sensor",
         "where": "On the intake, after the intercooler.",
         "does": "Measures boost pressure.",
-        "signs": "Soot covers the tip, so it reads wrong."
+        "signs": "Soot covers the tip, so it reads wrong.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "4 Nm"
+            }
+        ],
+        "manual": "engine"
     },
     "throttle-body": {
         "system": "air",
         "name": "Throttle flap",
         "where": "Where the air enters the inlet manifold.",
         "does": "Helps EGR and DPF cleaning, and shuts the engine down smoothly.",
-        "signs": "Sticks with soot. The engine may shudder as it stops."
+        "signs": "Sticks with soot. The engine may shudder as it stops.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "8 to 9 Nm"
+            }
+        ],
+        "manual": "engine"
     },
     "inlet-manifold": {
         "system": "air",
         "name": "Inlet manifold and swirl flaps",
         "where": "Passenger side of the cylinder head.",
         "does": "Shares air between the cylinders.",
-        "signs": "Clogs with soot. Worn swirl flaps cause faults and rough running."
+        "signs": "Clogs with soot. Worn swirl flaps cause faults and rough running.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "9 Nm"
+            }
+        ]
     },
     "egr-valve": {
         "system": "air",
         "name": "EGR valve",
-        "where": "Front of the engine on the driver's side, behind the bend in the intake pipe.",
+        "where": "Driver's side of the engine, on the end of the EGR cooler. It's drawn at the front, from a photo of the engine bay. The manual's drawing of this engine in another car has it at the back, so follow the cooler to find yours.",
         "does": "Feeds some exhaust back into the engine to cut emissions.",
-        "signs": "Sticks with carbon: rough idle, hesitation, smoke or restricted performance."
+        "signs": "Sticks with carbon: rough idle, hesitation, smoke or restricted performance.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "8 Nm"
+            }
+        ]
     },
     "egr-cooler": {
         "system": "air",
         "name": "EGR cooler",
         "where": "Driver's side of the engine, next to the EGR valve.",
         "does": "Cools the exhaust gas with engine coolant.",
-        "signs": "An internal leak loses coolant with no puddle and can make white smoke."
+        "signs": "An internal leak loses coolant with no puddle and can make white smoke.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "intake-duct": {
         "system": "air",
@@ -571,14 +771,30 @@
         "name": "Turbo oil pipes",
         "where": "Top and bottom of the turbo.",
         "does": "Feed oil to the turbo bearings and drain it back.",
-        "signs": "A blocked feed kills a new turbo. Change it with the turbo."
+        "signs": "A blocked feed kills a new turbo. Change it with the turbo.",
+        "specs": [
+            {
+                "label": "Oil feed bolt",
+                "value": "29 Nm (21 lb ft)"
+            },
+            {
+                "label": "Oil return bolts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ]
     },
     "turbo-heatshield": {
         "system": "air",
         "name": "Turbo heat shield",
         "where": "Over the turbo and manifold.",
         "does": "Keeps heat off the wiring and pipes.",
-        "signs": "A tinny rattle at certain revs."
+        "signs": "A tinny rattle at certain revs.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ]
     },
     "swirl-actuator": {
         "system": "air",
@@ -599,12 +815,18 @@
         "name": "Exhaust manifold",
         "where": "Driver's side of the cylinder head.",
         "does": "Collects exhaust gas and feeds the turbo.",
-        "signs": "A ticking noise when cold that fades as it warms up."
+        "signs": "A ticking noise when cold that fades as it warms up.",
+        "specs": [
+            {
+                "label": "Nuts",
+                "value": "24 Nm (18 lb ft)"
+            }
+        ]
     },
     "dpf": {
         "system": "exhaust",
         "name": "Diesel particulate filter (DPF)",
-        "where": "In the exhaust, after the turbo.",
+        "where": "In the exhaust, after the turbo and catalytic converter.",
         "does": "Traps soot, then burns it off on longer drives.",
         "signs": "Blocks up on short trips. A cracked one leaves black soot in the tailpipe.",
         "specs": [
@@ -619,14 +841,26 @@
         "name": "DPF pressure sensor",
         "where": "Near the DPF, joined to it by two small pipes.",
         "does": "Measures how blocked the DPF is.",
-        "signs": "Split or blocked pipes give false DPF warnings."
+        "signs": "Split or blocked pipes give false DPF warnings.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "6 Nm"
+            }
+        ]
     },
     "exhaust-temp-sensors": {
         "system": "exhaust",
         "name": "Exhaust temperature sensors",
         "where": "Screwed into the exhaust before and after the DPF.",
         "does": "Tell the engine computer when it's safe to clean the DPF.",
-        "signs": "A failed sensor stops the DPF from cleaning itself."
+        "signs": "A failed sensor stops the DPF from cleaning itself.",
+        "specs": [
+            {
+                "label": "Torque at the DPF",
+                "value": "35 Nm (26 lb ft)"
+            }
+        ]
     },
     "exhaust-pipe": {
         "system": "exhaust",
@@ -712,28 +946,52 @@
         "name": "High-pressure fuel pump",
         "where": "On the engine, driven by it.",
         "does": "Raises fuel to very high pressure for the injectors.",
-        "signs": "Hard starting and low rail pressure. Metal flakes in the filter mean it's breaking up."
+        "signs": "Hard starting and low rail pressure. Metal flakes in the filter mean it's breaking up.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "22 Nm (16 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "fuel-rail": {
         "system": "fuel",
         "name": "Fuel rail",
         "where": "Along the cylinder head.",
         "does": "Stores high-pressure fuel for all four injectors.",
-        "signs": "Never loosen anything here with the engine running or just stopped."
+        "signs": "Never loosen anything here with the engine running or just stopped.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "22 Nm (16 lb ft)"
+            }
+        ]
     },
     "rail-pressure-sensor": {
         "system": "fuel",
         "name": "Rail pressure sensor",
         "where": "On the fuel rail.",
         "does": "Tells the engine computer the fuel pressure.",
-        "signs": "A bad reading causes no-start or restricted performance."
+        "signs": "A bad reading causes no-start or restricted performance.",
+        "manual": "engine"
     },
     "injectors": {
         "system": "fuel",
         "name": "Injectors",
         "where": "In the top of the cylinder head, one per cylinder.",
         "does": "Spray fuel into the engine.",
-        "signs": "Knocking, rough idle and smoke."
+        "signs": "Knocking, rough idle and smoke.",
+        "specs": [
+            {
+                "label": "Fuel pressure",
+                "value": "230 to 1,600 bar. Never loosen a pipe to check for fuel."
+            },
+            {
+                "label": "Fitting new ones",
+                "value": "Each has a 10-digit code that has to be entered with a diagnostic tool."
+            }
+        ]
     },
     "leak-off-pipes": {
         "system": "fuel",
@@ -756,21 +1014,43 @@
         "name": "Injector seals",
         "where": "Under each injector.",
         "does": "Stop burnt gas escaping past the injector.",
-        "signs": "Chuffing, a smell, then hard black tar round the injector."
+        "signs": "Chuffing, a smell, then hard black tar round the injector.",
+        "specs": [
+            {
+                "label": "Copper washers",
+                "value": "Fit new ones every time an injector comes out."
+            }
+        ]
     },
     "injector-clamps": {
         "system": "fuel",
         "name": "Injector clamps and bolts",
         "where": "Next to each injector.",
         "does": "Hold the injectors down.",
-        "signs": "Use new bolts each time and the exact torque from the manual."
+        "signs": "Use new bolts each time and the exact torque from the manual.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "5 Nm then 130°"
+            }
+        ]
     },
     "fuel-pipes-hp": {
         "system": "fuel",
         "name": "High-pressure fuel pipes",
         "where": "From the pump to the rail, and from the rail to each injector.",
         "does": "Carry fuel at very high pressure.",
-        "signs": "Treat them as single use. Never slacken one with the engine running."
+        "signs": "Treat them as single use. Never slacken one with the engine running.",
+        "specs": [
+            {
+                "label": "Unions",
+                "value": "22 Nm (16 lb ft), then 25 Nm (18 lb ft)"
+            },
+            {
+                "label": "Reuse",
+                "value": "Never. Fit new pipes each time."
+            }
+        ]
     },
     "fuel-metering-valve": {
         "system": "fuel",
@@ -814,14 +1094,32 @@
         "does": "Pushes coolant round the engine.",
         "signs": "Weeping coolant, a noisy bearing or overheating. Change it with the timing belt.",
         "done": "Replaced.",
-        "checked": "owner"
+        "checked": "owner",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "16 Nm (12 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "thermostat": {
         "system": "cooling",
         "name": "Thermostat",
         "where": "On the engine, at a main coolant hose.",
         "does": "Keeps the engine at the right temperature.",
-        "signs": "Stuck open: runs cold and the DPF may not clean. Stuck shut: overheats."
+        "signs": "Stuck open: runs cold and the DPF may not clean. Stuck shut: overheats.",
+        "specs": [
+            {
+                "label": "Opens at",
+                "value": "Between 82 and 90 °C"
+            },
+            {
+                "label": "Bolts",
+                "value": "9 Nm"
+            }
+        ],
+        "manual": "engine"
     },
     "expansion-tank": {
         "system": "cooling",
@@ -852,21 +1150,29 @@
         "name": "Coolant temperature sensor",
         "where": "On the engine, near the thermostat.",
         "does": "Tells the engine computer how hot the engine is.",
-        "signs": "A wrong reading causes bad cold starts or a fan that never stops."
+        "signs": "A wrong reading causes bad cold starts or a fan that never stops.",
+        "manual": "engine"
     },
     "heater-matrix": {
         "system": "cooling",
         "name": "Heater matrix",
         "where": "Behind the dashboard.",
         "does": "Heats the cabin with engine coolant.",
-        "signs": "Misted windows, a sweet smell and damp carpets."
+        "signs": "Misted windows, a sweet smell and damp carpets.",
+        "manual": "car"
     },
     "ac-compressor": {
         "system": "cooling",
         "name": "Air con compressor",
         "where": "Low on the front of the engine.",
         "does": "Squeezes the refrigerant.",
-        "signs": "Not cold, or noisy when the air con is on."
+        "signs": "Not cold, or noisy when the air con is on.",
+        "specs": [
+            {
+                "label": "Mounting bolts",
+                "value": "25 Nm (18 lb ft)"
+            }
+        ]
     },
     "condenser": {
         "system": "cooling",
@@ -915,21 +1221,35 @@
         "name": "Air con evaporator",
         "where": "Behind the dashboard, next to the heater.",
         "does": "The cold part of the air con.",
-        "signs": "A musty smell. Its drain can block and wet the carpet."
+        "signs": "A musty smell. Its drain can block and wet the carpet.",
+        "manual": "car"
     },
     "ac-pipes": {
         "system": "cooling",
         "name": "Air con pipes and service ports",
         "where": "From the engine bay to the bulkhead.",
         "does": "Carry refrigerant. The ports are for the regas machine.",
-        "signs": "Oily marks show a leak. Leave them to a certified garage."
+        "signs": "Oily marks show a leak. Leave them to a certified garage.",
+        "specs": [
+            {
+                "label": "Pipes to the compressor and condenser",
+                "value": "8 to 9 Nm"
+            }
+        ]
     },
     "ac-pressure-sensor": {
         "system": "cooling",
         "name": "Air con pressure sensor",
         "where": "On an air con pipe at the front.",
         "does": "Stops the compressor if the pressure is wrong.",
-        "signs": "The compressor never switches on."
+        "signs": "The compressor never switches on.",
+        "specs": [
+            {
+                "label": "Torque",
+                "value": "8 Nm"
+            }
+        ],
+        "manual": "car"
     },
     "battery": {
         "system": "electrical",
@@ -941,58 +1261,108 @@
             {
                 "label": "Jump starting",
                 "value": "Red to the battery's positive. Black to the earth point, never the battery's negative."
+            },
+            {
+                "label": "Type",
+                "value": "95 Ah, 850 A, AGM. An ordinary battery won't last with stop/start."
+            },
+            {
+                "label": "After fitting a new one",
+                "value": "The battery monitor has to be reset with a diagnostic tool."
+            },
+            {
+                "label": "Bolts",
+                "value": "Clamp 8 Nm, terminals 6 Nm"
             }
         ],
-        "checked": "photo"
+        "checked": "photo",
+        "manual": "car"
     },
     "alternator": {
         "system": "electrical",
         "name": "Alternator",
         "where": "Front of the engine on the passenger side, below the power steering pump. The auxiliary belt drives it.",
         "does": "Charges the battery.",
-        "signs": "Battery light, dim lights or a flat battery."
+        "signs": "Battery light, dim lights or a flat battery.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "48 Nm (35 lb ft)"
+            },
+            {
+                "label": "Main cable",
+                "value": "12 Nm (9 lb ft)"
+            }
+        ]
     },
     "starter": {
         "system": "electrical",
         "name": "Starter motor",
         "where": "Passenger side of the engine by the gearbox, hidden under a moulded rubber cover.",
         "does": "Turns the engine to start it.",
-        "signs": "A single click, or nothing, with a good battery."
+        "signs": "A single click, or nothing, with a good battery.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "40 Nm (30 lb ft)"
+            },
+            {
+                "label": "Main cable",
+                "value": "12 Nm (9 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "glow-plugs": {
         "system": "electrical",
         "name": "Glow plugs",
         "where": "In the cylinder head, one per cylinder.",
         "does": "Heat the cylinders for cold starts.",
-        "signs": "Hard starting and white smoke when cold. They can snap when removed."
+        "signs": "Hard starting and white smoke when cold. They can snap when removed.",
+        "specs": [
+            {
+                "label": "Torque",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "glow-module": {
         "system": "electrical",
         "name": "Glow plug control unit",
         "where": "In the engine bay.",
         "does": "Switches the glow plugs on and off.",
-        "signs": "All four glow plugs dead at once points here, or to its fuse."
+        "signs": "All four glow plugs dead at once points here, or to its fuse.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ]
     },
     "ecu": {
         "system": "electrical",
         "name": "Engine computer",
         "where": "In the engine bay.",
         "does": "Runs the engine using all the sensors.",
-        "signs": "Rarely the cause. Check power, earths and wiring first."
+        "signs": "Rarely the cause. Check power, earths and wiring first.",
+        "manual": "car"
     },
     "fusebox-engine": {
         "system": "electrical",
         "name": "Engine bay fuse box",
         "where": "Back of the engine bay on the driver's side. Take the engine cover off first. Spare fuses and a puller are inside.",
         "does": "Fuses and relays for the engine and cooling.",
-        "signs": "Green or white crust on the contacts, or melted plastic."
+        "signs": "Green or white crust on the contacts, or melted plastic.",
+        "manual": "car"
     },
     "fusebox-cabin": {
         "system": "electrical",
         "name": "Cabin fuse box",
         "where": "Right-hand end of the dashboard, behind a panel you reach with the door open.",
         "does": "Fuses for the cabin.",
-        "signs": "Several cabin items stop at once, such as a seat and the air con."
+        "signs": "Several cabin items stop at once, such as a seat and the air con.",
+        "manual": "car"
     },
     "fusebox-boot": {
         "system": "electrical",
@@ -1000,7 +1370,8 @@
         "where": "Behind the side lining on the driver's side of the boot, near the back.",
         "does": "Fuses for the rear of the car and the main battery feeds.",
         "signs": "Damp from boot leaks.",
-        "checked": "photo"
+        "checked": "photo",
+        "manual": "car"
     },
     "obd-port": {
         "system": "electrical",
@@ -1035,7 +1406,8 @@
                 "value": "5.5 litres"
             }
         ],
-        "checked": "owner"
+        "checked": "owner",
+        "manual": "car"
     },
     "battery-terminals": {
         "system": "electrical",
@@ -1049,7 +1421,8 @@
         "name": "Battery monitor",
         "where": "On the battery's negative terminal.",
         "does": "Tells the car how charged the battery is.",
-        "signs": "Stop-start not working, or odd charging. Don't lever on it."
+        "signs": "Stop-start not working, or odd charging. Don't lever on it.",
+        "manual": "car"
     },
     "instrument-cluster": {
         "system": "electrical",
@@ -1091,42 +1464,79 @@
         "name": "Window motors",
         "where": "Inside each door.",
         "does": "Raise and lower the windows.",
-        "signs": "Slow, noisy or stuck. After a flat battery, they may just need resetting."
+        "signs": "Slow, noisy or stuck. After a flat battery, they may just need resetting.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "Lifting frame 7 Nm, motor 2 Nm"
+            }
+        ]
     },
     "door-locks": {
         "system": "electrical",
         "name": "Door locks",
         "where": "Back edge of each door.",
         "does": "Lock the doors and tell the car when one is open.",
-        "signs": "One door won't lock, or the inside lights stay on."
+        "signs": "One door won't lock, or the inside lights stay on.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "Latch 7 Nm, striker 25 Nm (18 lb ft)"
+            }
+        ]
     },
     "speakers": {
         "system": "electrical",
         "name": "Speakers",
-        "where": "In the doors.",
+        "where": "In the doors. The standard system has ten: two in each door and an extra one in each front door.",
         "does": "Sound.",
-        "signs": "Buzzing, or silence from one door. Check the hinge wiring."
+        "signs": "Buzzing, or silence from one door. Check the hinge wiring.",
+        "specs": [
+            {
+                "label": "Power",
+                "value": "256 watts for the standard system"
+            }
+        ],
+        "manual": "car"
     },
     "horn": {
         "system": "electrical",
         "name": "Horn",
         "where": "Behind the front bumper.",
         "does": "Warns people, and it's checked in the MOT.",
-        "signs": "No sound: check the fuse, then the wiring at the horn."
+        "signs": "No sound: check the fuse, then the wiring at the horn.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "25 Nm (18 lb ft)"
+            }
+        ]
     },
     "wiper-motor": {
         "system": "electrical",
         "name": "Wiper motor and linkage",
         "where": "Under the plastic panel below the windscreen.",
         "does": "Moves the wipers.",
-        "signs": "Slow, or stops halfway. The linkage seizes before the motor dies."
+        "signs": "Slow, or stops halfway. The linkage seizes before the motor dies.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "11 Nm (8 lb ft)"
+            }
+        ]
     },
     "wipers": {
         "system": "electrical",
         "name": "Wiper arms and blades",
         "where": "On the windscreen.",
         "does": "Clear the screen.",
-        "signs": "Streaks and judder mean new blades. Clean the screen first."
+        "signs": "Streaks and judder mean new blades. Clean the screen first.",
+        "specs": [
+            {
+                "label": "Arm nuts",
+                "value": "22 Nm (16 lb ft)"
+            }
+        ]
     },
     "rain-sensor": {
         "system": "electrical",
@@ -1140,7 +1550,8 @@
         "name": "Airbag control unit",
         "where": "On the floor tunnel.",
         "does": "Fires the airbags and belts in a crash.",
-        "signs": "Airbag light on. Leave this system to a specialist."
+        "signs": "Airbag light on. Leave this system to a specialist.",
+        "manual": "car"
     },
     "airbags": {
         "system": "electrical",
@@ -1154,7 +1565,13 @@
         "name": "Front seat belts",
         "where": "At each front seat.",
         "does": "Hold you in, and tighten themselves in a crash.",
-        "signs": "Frayed webbing or a slow return is an MOT failure."
+        "signs": "Frayed webbing or a slow return is an MOT failure.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "40 Nm (30 lb ft)"
+            }
+        ]
     },
     "headlight-bulbs": {
         "system": "electrical",
@@ -1166,6 +1583,10 @@
             {
                 "label": "Type",
                 "value": "Xenon main bulbs. The other lamps in the headlight are LEDs."
+            },
+            {
+                "label": "Bulb",
+                "value": "D3S. It runs at a dangerous voltage, so turn the lights off and let them cool first."
             }
         ]
     },
@@ -1222,7 +1643,13 @@
         "name": "Parking sensors",
         "where": "In the bumpers.",
         "does": "Measure how close you are.",
-        "signs": "A long beep then nothing means one has failed. A good one ticks quietly if you put your ear to it."
+        "signs": "A long beep then nothing means one has failed. A good one ticks quietly if you put your ear to it.",
+        "specs": [
+            {
+                "label": "Reach",
+                "value": "1.8 metres in the middle and 0.6 metres at the sides. The beep turns solid at 0.3 metres."
+            }
+        ]
     },
     "gearbox": {
         "system": "drivetrain",
@@ -1231,14 +1658,30 @@
         "does": "Eight-speed automatic.",
         "signs": "Jerky, late or missing gears. Check fluid condition and codes before condemning it.",
         "done": "Gearbox oil changed.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Oil",
+                "value": "8.5 litres of Shell L12108 (ZF Lifeguard 8)"
+            },
+            {
+                "label": "When to change it",
+                "value": "Jaguar calls it filled for life, but every 30,000 miles if the car works hard."
+            }
+        ]
     },
     "torque-converter": {
         "system": "drivetrain",
         "name": "Torque converter",
         "where": "Between the engine and the gearbox.",
         "does": "Joins the engine to the gearbox through fluid.",
-        "signs": "A shudder at steady speed, like driving over a rumble strip."
+        "signs": "A shudder at steady speed, like driving over a rumble strip.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "63 Nm (46 lb ft)"
+            }
+        ]
     },
     "gearbox-sump": {
         "system": "drivetrain",
@@ -1246,28 +1689,52 @@
         "where": "Bottom of the gearbox. Black plastic with cooling ribs.",
         "does": "Holds the gearbox fluid.",
         "signs": "Leaks and old, dark fluid. The level has to be set at an exact fluid temperature.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Sump bolts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ]
     },
     "gearbox-mount": {
         "system": "drivetrain",
         "name": "Gearbox mount",
         "where": "Under the back of the gearbox.",
         "does": "Holds up the back of the gearbox.",
-        "signs": "A thump when you pull away or change direction."
+        "signs": "A thump when you pull away or change direction.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "43 Nm (32 lb ft)"
+            }
+        ]
     },
     "propshaft": {
         "system": "drivetrain",
         "name": "Propshaft",
         "where": "Down the middle of the car.",
         "does": "Takes drive from the gearbox to the rear axle.",
-        "signs": "Vibration that gets worse with road speed."
+        "signs": "Vibration that gets worse with road speed.",
+        "specs": [
+            {
+                "label": "Centre bearing bolts",
+                "value": "48 Nm (35 lb ft)"
+            }
+        ]
     },
     "prop-coupling": {
         "system": "drivetrain",
         "name": "Propshaft couplings and centre bearing",
         "where": "At the ends and middle of the propshaft.",
         "does": "Soak up shocks in the propshaft.",
-        "signs": "Cracked rubber gives a clunk pulling away. A worn bearing rumbles."
+        "signs": "Cracked rubber gives a clunk pulling away. A worn bearing rumbles.",
+        "specs": [
+            {
+                "label": "Coupling bolts",
+                "value": "Gearbox end 127 Nm (94 lb ft), diff end 73 Nm (54 lb ft)"
+            }
+        ]
     },
     "diff": {
         "system": "drivetrain",
@@ -1275,7 +1742,17 @@
         "where": "Between the rear wheels.",
         "does": "Splits drive between the rear wheels.",
         "signs": "A whine that changes when you lift off, or oil leaks at the seals.",
-        "done": "Oil changed."
+        "done": "Oil changed.",
+        "specs": [
+            {
+                "label": "Oil",
+                "value": "0.85 litres of Castrol SAF-XO 75W-90 at a service, 0.9 litres from dry"
+            },
+            {
+                "label": "Filling it",
+                "value": "With the car level, fill until a thin thread of oil runs back out of the filler hole. It has no drain that empties it fully."
+            }
+        ]
     },
     "driveshafts": {
         "system": "drivetrain",
@@ -1290,14 +1767,26 @@
         "name": "Gearbox control unit and valve block",
         "where": "Inside the gearbox sump.",
         "does": "Decides when to change gear and moves the fluid to do it.",
-        "signs": "Harsh or missing gears. The unit has to be set up for the car if replaced."
+        "signs": "Harsh or missing gears. The unit has to be set up for the car if replaced.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "8 Nm"
+            }
+        ]
     },
     "gearbox-plugs": {
         "system": "drivetrain",
         "name": "Gearbox fill and drain plugs",
         "where": "Side and bottom of the gearbox.",
         "does": "For changing the fluid.",
-        "signs": "Always undo the fill plug first. If it won't move, you haven't drained it yet."
+        "signs": "Always undo the fill plug first. If it won't move, you haven't drained it yet.",
+        "specs": [
+            {
+                "label": "Plugs",
+                "value": "Drain 8 Nm, level 35 Nm (26 lb ft)"
+            }
+        ]
     },
     "gearbox-connector": {
         "system": "drivetrain",
@@ -1312,7 +1801,13 @@
         "name": "Differential mounts",
         "where": "Between the differential and rear subframe.",
         "does": "Hold the differential and soak up shocks.",
-        "signs": "A clunk when you pull away or lift off."
+        "signs": "A clunk when you pull away or lift off.",
+        "specs": [
+            {
+                "label": "Mounting bolts",
+                "value": "Front 90 Nm (66 lb ft), rear 192 Nm (142 lb ft)"
+            }
+        ]
     },
     "diff-seals": {
         "system": "drivetrain",
@@ -1327,7 +1822,13 @@
         "where": "Each end of the rear driveshafts.",
         "does": "Keep grease in and dirt out of the joints.",
         "signs": "A split boot ruins the joint in weeks. It's an MOT failure.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Grease",
+                "value": "Inner joint 140 g, outer joint 125 g"
+            }
+        ]
     },
     "front-discs": {
         "system": "brakes",
@@ -1343,7 +1844,13 @@
         "where": "Over the front discs.",
         "does": "Squeeze the front pads on to the discs.",
         "signs": "Pulling to one side, a hot wheel or uneven pad wear.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Caliper bolts",
+                "value": "58 Nm (43 lb ft)"
+            }
+        ]
     },
     "rear-discs": {
         "system": "brakes",
@@ -1357,35 +1864,74 @@
         "name": "Rear brake calipers",
         "where": "Over the rear discs.",
         "does": "Squeeze the rear pads.",
-        "signs": "Seized sliders wear one pad out early."
+        "signs": "Seized sliders wear one pad out early.",
+        "specs": [
+            {
+                "label": "Caliper bolts",
+                "value": "28 Nm (21 lb ft)"
+            },
+            {
+                "label": "Before removing them",
+                "value": "Put the parking brake in service mode with a diagnostic tool, or the motor can damage them."
+            }
+        ]
     },
     "epb-actuator": {
         "system": "brakes",
         "name": "Parking brake motor",
-        "where": "In the middle of the rear suspension. The exact spot isn't confirmed, so follow the cables from the rear brakes.",
-        "does": "One motor pulls a cable to each rear brake.",
-        "signs": "Parking brake messages, or a motor that strains or stays silent. The brake has to be recalibrated after work on it."
+        "where": "Under the car, on the rear cross beam between the wheels.",
+        "does": "One motor pulls both parking brake cables, one to each rear brake.",
+        "signs": "Parking brake messages, or a motor that strains or stays silent. It has to be recalibrated after work on it.",
+        "specs": [
+            {
+                "label": "Mounting bolts",
+                "value": "20 Nm (15 lb ft)"
+            }
+        ],
+        "manual": "car"
     },
     "abs-module": {
         "system": "brakes",
         "name": "ABS and stability unit",
         "where": "In the engine bay.",
         "does": "Stops the wheels locking or spinning.",
-        "signs": "ABS and stability lights together. Usually a wheel sensor, not this unit."
+        "signs": "ABS and stability lights together. Usually a wheel sensor, not this unit.",
+        "specs": [
+            {
+                "label": "Brake pipes to the unit",
+                "value": "17 Nm (13 lb ft)"
+            },
+            {
+                "label": "Mounting bolts",
+                "value": "8 Nm"
+            }
+        ]
     },
     "wheel-speed-sensors": {
         "system": "brakes",
         "name": "Wheel speed sensors",
         "where": "At each wheel hub.",
         "does": "Tell the ABS how fast each wheel turns.",
-        "signs": "ABS and stability lights. Dirt, a damaged cable or a worn bearing."
+        "signs": "ABS and stability lights. Dirt, a damaged cable or a worn bearing.",
+        "specs": [
+            {
+                "label": "Rear sensor bolt",
+                "value": "6 Nm"
+            }
+        ]
     },
     "brake-servo": {
         "system": "brakes",
         "name": "Brake servo and master cylinder",
         "where": "On the bulkhead, in front of the driver.",
         "does": "Turns your push on the pedal into brake pressure.",
-        "signs": "Hard pedal: servo or vacuum. Sinking pedal: master cylinder or a leak."
+        "signs": "Hard pedal: servo or vacuum. Sinking pedal: master cylinder or a leak.",
+        "specs": [
+            {
+                "label": "Mounting nuts",
+                "value": "25 Nm (18 lb ft)"
+            }
+        ]
     },
     "brake-lines": {
         "system": "brakes",
@@ -1399,7 +1945,8 @@
         "name": "Brake pedal switch",
         "where": "Above the brake pedal.",
         "does": "Turns on the brake lights and tells the car you're braking.",
-        "signs": "No brake lights, cruise control stops working, or the car won't come out of Park."
+        "signs": "No brake lights, cruise control stops working, or the car won't come out of Park.",
+        "manual": "car"
     },
     "front-pads": {
         "system": "brakes",
@@ -1420,7 +1967,13 @@
         "name": "Pad wear sensors",
         "where": "Clipped into the pads on some wheels.",
         "does": "Turn on the brake pad warning.",
-        "signs": "The warning stays on after new pads if the sensor wasn't changed."
+        "signs": "The warning stays on after new pads if the sensor wasn't changed.",
+        "specs": [
+            {
+                "label": "Warning point",
+                "value": "About 75% worn"
+            }
+        ]
     },
     "caliper-sliders": {
         "system": "brakes",
@@ -1434,7 +1987,13 @@
         "name": "Flexible brake hoses",
         "where": "From the body to each caliper.",
         "does": "Carry fluid to a moving wheel.",
-        "signs": "Cracks, bulges or a brake that drags after you let go."
+        "signs": "Cracks, bulges or a brake that drags after you let go.",
+        "specs": [
+            {
+                "label": "Hose to caliper",
+                "value": "42 Nm (31 lb ft)"
+            }
+        ]
     },
     "brake-reservoir": {
         "system": "brakes",
@@ -1475,7 +2034,8 @@
         "name": "Parking brake switch",
         "where": "Centre console.",
         "does": "Puts the parking brake on and off.",
-        "signs": "If the motor never makes a sound, check the switch and its fuse."
+        "signs": "If the motor never makes a sound, check the switch and its fuse.",
+        "manual": "car"
     },
     "wheels": {
         "system": "suspension",
@@ -1486,7 +2046,23 @@
         "specs": [
             {
                 "label": "Tyre pressures",
-                "value": "On the label in the left front door opening. Check them cold."
+                "value": "On the label in the left front door opening. Check them cold. The manual's figures for up to 100 mph are below."
+            },
+            {
+                "label": "Pressures for 17 inch",
+                "value": "235/55 R17: 2.3 bar front and rear"
+            },
+            {
+                "label": "Pressures for 18 inch",
+                "value": "245/45 R18: 2.1 bar front, 2.6 bar rear"
+            },
+            {
+                "label": "Pressures for 19 inch",
+                "value": "245/40 R19: 2.1 bar front, 2.5 bar rear"
+            },
+            {
+                "label": "Pressures for 20 inch",
+                "value": "255/35 R20: 2.3 bar front and rear"
             }
         ],
         "checked": "photo"
@@ -1496,14 +2072,30 @@
         "name": "Front springs and dampers",
         "where": "Front corners.",
         "does": "Hold the car up and control bounce.",
-        "signs": "Knocks, bouncing, oil on the damper or a snapped spring."
+        "signs": "Knocks, bouncing, oil on the damper or a snapped spring.",
+        "specs": [
+            {
+                "label": "Damper to lower arm",
+                "value": "175 Nm (129 lb ft)"
+            }
+        ]
     },
     "front-arms": {
         "system": "suspension",
         "name": "Front top and straight lower arms",
         "where": "From the front subframe and body to each wheel hub. The curved lower arms are listed as banana arms.",
         "does": "Locate the front wheels.",
-        "signs": "Worn bushes and ball joints knock over bumps and wear tyres."
+        "signs": "Worn bushes and ball joints knock over bumps and wear tyres.",
+        "specs": [
+            {
+                "label": "Arm to subframe",
+                "value": "175 Nm (129 lb ft)"
+            },
+            {
+                "label": "Upper ball joint to hub carrier",
+                "value": "90 Nm (66 lb ft)"
+            }
+        ]
     },
     "banana-arms": {
         "system": "suspension",
@@ -1512,7 +2104,13 @@
         "does": "Stop the wheels moving backwards and forwards. They curve so the tyre clears them on full lock.",
         "signs": "Clunks over bumps or under braking, or steering that wanders. Look for torn rubber in the big bush at the subframe end.",
         "done": "Replaced.",
-        "checked": "owner"
+        "checked": "owner",
+        "specs": [
+            {
+                "label": "Arm to subframe",
+                "value": "175 Nm (129 lb ft)"
+            }
+        ]
     },
     "anti-roll-bars": {
         "system": "suspension",
@@ -1528,7 +2126,13 @@
         "does": "Hold up and control the back of the car.",
         "signs": "Knocks from the back, a low corner or oil leaks.",
         "done": "Replaced as complete units, spring and damper together. Not a Jaguar make.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Damper",
+                "value": "To lower arm 133 Nm (98 lb ft), top mount to body 30 Nm (22 lb ft), rod nut 50 Nm (37 lb ft)"
+            }
+        ]
     },
     "rear-arms": {
         "system": "suspension",
@@ -1536,7 +2140,17 @@
         "where": "From the rear subframe to each wheel hub.",
         "does": "Locate the rear wheels.",
         "signs": "Worn bushes make the back feel loose and wear the inner edge of the tyres.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Lower arm",
+                "value": "To subframe 192 Nm (142 lb ft), to hub carrier 190 Nm (140 lb ft)"
+            },
+            {
+                "label": "Upper arm",
+                "value": "To subframe 115 Nm (85 lb ft), ball joint 96 Nm (71 lb ft)"
+            }
+        ]
     },
     "subframes": {
         "system": "suspension",
@@ -1569,6 +2183,10 @@
             {
                 "label": "Front camber",
                 "value": "Left -0.60°, right -0.20° (each within 0.75°)"
+            },
+            {
+                "label": "Mounting bolts",
+                "value": "The manual gives 100 Nm on one page and 115 Nm on another."
             }
         ]
     },
@@ -1586,7 +2204,14 @@
         "does": "Supplies pressure to the steering.",
         "signs": "A groan at full lock usually means low fluid.",
         "marked": "9X23-3A696-AA",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Mounting bolts",
+                "value": "25 Nm (18 lb ft)"
+            }
+        ],
+        "manual": "car"
     },
     "wheel-nuts": {
         "system": "suspension",
@@ -1641,7 +2266,13 @@
         "name": "Anti-roll bar drop links",
         "where": "Between the anti-roll bar and the suspension.",
         "does": "Pass the car's lean to the anti-roll bar.",
-        "signs": "A light rattle over small bumps. The most common knock, and cheap to fix."
+        "signs": "A light rattle over small bumps. The most common knock, and cheap to fix.",
+        "specs": [
+            {
+                "label": "Link nuts",
+                "value": "Front 43 Nm (32 lb ft), rear 48 Nm (35 lb ft)"
+            }
+        ]
     },
     "rear-toe-links": {
         "system": "suspension",
@@ -1653,6 +2284,10 @@
             {
                 "label": "Rear alignment",
                 "value": "Toe +0.17°, camber -0.78°"
+            },
+            {
+                "label": "Toe link",
+                "value": "To subframe 90 Nm (66 lb ft), to hub carrier 63 Nm (46 lb ft), lock nut 55 Nm (41 lb ft)"
             }
         ]
     },
@@ -1668,14 +2303,34 @@
         "name": "Steering column and joints",
         "where": "From the steering wheel to the rack.",
         "does": "Turns the rack.",
-        "signs": "A click or notch as you steer."
+        "signs": "A click or notch as you steer.",
+        "specs": [
+            {
+                "label": "Joint bolts",
+                "value": "35 Nm (26 lb ft), with new bolts"
+            },
+            {
+                "label": "Column nuts",
+                "value": "30 Nm (22 lb ft)"
+            }
+        ]
     },
     "track-rod-ends": {
         "system": "suspension",
         "name": "Track rod ends",
         "where": "Outer ends of the track rods.",
         "does": "Join the steering to the wheel.",
-        "signs": "Play when you rock the wheel side to side. Align the wheels after changing one."
+        "signs": "Play when you rock the wheel side to side. Align the wheels after changing one.",
+        "specs": [
+            {
+                "label": "Ball joint nut",
+                "value": "133 Nm (98 lb ft)"
+            },
+            {
+                "label": "Lock nut",
+                "value": "55 Nm (41 lb ft)"
+            }
+        ]
     },
     "rack-boots": {
         "system": "suspension",
@@ -1695,7 +2350,8 @@
                 "label": "Fluid",
                 "value": "Mobil ATF320 PAS fluid"
             }
-        ]
+        ],
+        "manual": "car"
     },
     "scuttle-panel": {
         "system": "body",
@@ -1751,7 +2407,13 @@
         "name": "Boot latch",
         "where": "Middle of the back edge of the boot, low down.",
         "does": "Holds the boot shut and opens it when you press the button.",
-        "signs": "The boot won't open, or the car says it's open when it isn't. Check for broken wires at the hinge."
+        "signs": "The boot won't open, or the car says it's open when it isn't. Check for broken wires at the hinge.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "Latch 20 Nm (15 lb ft), striker 22 Nm (16 lb ft)"
+            }
+        ]
     },
     "bumper-brackets": {
         "system": "body",
@@ -1779,7 +2441,8 @@
         "name": "Roof aerial",
         "where": "Back of the roof, with its lead under the headlining.",
         "does": "Picks up signals for the sat nav and phone. The ordinary radio may use a separate aerial.",
-        "signs": "Sat nav that loses its place, or a damp headlining near the base."
+        "signs": "Sat nav that loses its place, or a damp headlining near the base.",
+        "manual": "car"
     },
     "fuel-flap-actuator": {
         "system": "electrical",
@@ -2039,14 +2702,27 @@
         "name": "Piston cooling jets",
         "where": "Inside the block, just below each cylinder.",
         "does": "Squirt oil at the underside of the pistons to cool them.",
-        "signs": "No sign from outside. A blocked or broken jet lets its piston overheat."
+        "signs": "No sign from outside. A blocked or broken jet lets its piston overheat.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ],
+        "manual": "engine"
     },
     "bellhousing-bolts": {
         "system": "drivetrain",
         "name": "Bell housing bolts",
         "where": "Round the joint between the engine and the gearbox.",
         "does": "Bolt the gearbox to the engine.",
-        "signs": "A knock from the joint if they work loose. Oil here usually comes from a crankshaft or gearbox seal."
+        "signs": "A knock from the joint if they work loose. Oil here usually comes from a crankshaft or gearbox seal.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "48 Nm (35 lb ft)"
+            }
+        ]
     },
     "engine-cover-mounts": {
         "system": "engine",
@@ -2130,7 +2806,13 @@
         "name": "Coolant tank cap",
         "where": "Back corner of the expansion tank, passenger side of the engine bay.",
         "does": "Holds pressure in the cooling system and lets it out if it gets too high.",
-        "signs": "Coolant loss or crust round the cap. Never open it while the engine is hot."
+        "signs": "Coolant loss or crust round the cap. Never open it while the engine is hot.",
+        "specs": [
+            {
+                "label": "Opens at",
+                "value": "1.45 bar (21 psi)"
+            }
+        ]
     },
     "radiator-mounts": {
         "system": "cooling",
@@ -2144,14 +2826,26 @@
         "name": "Air con expansion valve",
         "where": "At the bulkhead, where the air con pipes meet the evaporator.",
         "does": "Lets refrigerant into the evaporator in a fine spray, which makes it cold.",
-        "signs": "Air con that's weak or goes warm and cold. Leave it to a certified garage."
+        "signs": "Air con that's weak or goes warm and cold. Leave it to a certified garage.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "3.5 Nm"
+            }
+        ]
     },
     "caliper-carriers": {
         "system": "brakes",
         "name": "Brake caliper carriers",
         "where": "Bolted to the hub carrier at each wheel, round the edge of the disc.",
         "does": "Hold the pads and the caliper's sliding pins.",
-        "signs": "Rust under the pad clips jams the pads. Clean it off when you fit new ones."
+        "signs": "Rust under the pad clips jams the pads. Clean it off when you fit new ones.",
+        "specs": [
+            {
+                "label": "Carrier bolts",
+                "value": "Front 115 Nm (85 lb ft), rear 103 Nm (76 lb ft)"
+            }
+        ]
     },
     "caliper-pistons": {
         "system": "brakes",
@@ -2172,21 +2866,43 @@
         "name": "Anti-roll bar bushes",
         "where": "Where each anti-roll bar is clamped to the subframe.",
         "does": "Rubber blocks that grip the bar and let it twist.",
-        "signs": "A squeak or dull knock over speed bumps."
+        "signs": "A squeak or dull knock over speed bumps.",
+        "specs": [
+            {
+                "label": "Clamp bolts",
+                "value": "55 Nm (41 lb ft)"
+            }
+        ]
     },
     "subframe-bolts": {
         "system": "suspension",
         "name": "Subframe bolts",
         "where": "Up through each subframe into the body.",
         "does": "Hold the front and rear subframes to the car.",
-        "signs": "A clunk when you pull away or brake. Mark the position before you loosen them."
+        "signs": "A clunk when you pull away or brake. Mark the position before you loosen them.",
+        "specs": [
+            {
+                "label": "Front subframe",
+                "value": "Front bolts 100 Nm (74 lb ft) then 270°, rear bolts 80 Nm (59 lb ft) then 240°"
+            },
+            {
+                "label": "Rear subframe",
+                "value": "80 Nm (59 lb ft) then 240°"
+            }
+        ]
     },
     "arm-bolts": {
         "system": "suspension",
         "name": "Suspension arm bolts",
         "where": "Inner ends of the front and rear arms.",
         "does": "Hold the arms. Some have an off-centre washer that sets the wheel alignment.",
-        "signs": "Uneven tyre wear, or bolts seized in their bushes. Have the alignment done after moving them."
+        "signs": "Uneven tyre wear, or bolts seized in their bushes. Have the alignment done after moving them.",
+        "specs": [
+            {
+                "label": "Final tightening",
+                "value": "Do it with the car's weight on its wheels, or the rubber bushes twist and wear out early."
+            }
+        ]
     },
     "wheel-weights": {
         "system": "suspension",
@@ -2214,14 +2930,26 @@
         "name": "Steering rack pipes",
         "where": "Along the steering rack.",
         "does": "Carry fluid to each side of the rack to help you turn.",
-        "signs": "Red, oily fluid on the rack, or heavy steering."
+        "signs": "Red, oily fluid on the rack, or heavy steering.",
+        "specs": [
+            {
+                "label": "Pipe unions",
+                "value": "20 Nm (15 lb ft)"
+            }
+        ]
     },
     "pas-hoses": {
         "system": "suspension",
         "name": "Power steering hoses",
         "where": "From the pump down to the rack, and back to the reservoir.",
         "does": "Carry high-pressure fluid to the rack and bring it back.",
-        "signs": "A groan at full lock, a falling fluid level or drips at the front."
+        "signs": "A groan at full lock, a falling fluid level or drips at the front.",
+        "specs": [
+            {
+                "label": "Pressure pipe",
+                "value": "20 Nm (15 lb ft)"
+            }
+        ]
     },
     "gearbox-clutches": {
         "system": "drivetrain",
@@ -2249,7 +2977,13 @@
         "name": "Gearbox output flange and seal",
         "where": "Back of the gearbox, where the propshaft bolts on.",
         "does": "Passes drive to the propshaft. The seal round it keeps the fluid in.",
-        "signs": "Fluid at the back of the gearbox."
+        "signs": "Fluid at the back of the gearbox.",
+        "specs": [
+            {
+                "label": "Nut",
+                "value": "60 Nm (44 lb ft)"
+            }
+        ]
     },
     "diff-gears": {
         "system": "drivetrain",
@@ -2263,7 +2997,13 @@
         "name": "Differential filler plug",
         "where": "Back of the rear differential.",
         "does": "Where you check and top up the oil. The level is right when it reaches the hole.",
-        "signs": "Oil round the plug. Loosen it before you drain anything, so you know you can refill."
+        "signs": "Oil round the plug. Loosen it before you drain anything, so you know you can refill.",
+        "specs": [
+            {
+                "label": "Plugs",
+                "value": "The manual gives 27 Nm in its table and 35 Nm in the steps."
+            }
+        ]
     },
     "diff-breather": {
         "system": "drivetrain",
@@ -2348,7 +3088,13 @@
         "name": "Rear hub nuts",
         "where": "Middle of each rear hub, behind the wheel's centre cap.",
         "does": "Hold the driveshaft tight in the hub.",
-        "signs": "A click when you pull away. Always fit a new nut, and tighten it to the manual's figure."
+        "signs": "A click when you pull away. Always fit a new nut, and tighten it to the manual's figure.",
+        "specs": [
+            {
+                "label": "Rear hub nut",
+                "value": "300 Nm (221 lb ft), with a new nut"
+            }
+        ]
     },
     "bump-stops": {
         "system": "suspension",
@@ -2376,7 +3122,8 @@
         "name": "Parking brake cables",
         "where": "From the parking brake motor out to each rear caliper.",
         "does": "Pull the rear brakes on when the motor winds in.",
-        "signs": "One rear wheel that drags or won't hold. Look for a rusty or frayed cable."
+        "signs": "One rear wheel that drags or won't hold. Look for a rusty or frayed cable.",
+        "manual": "car"
     },
     "washer-jets": {
         "system": "electrical",
@@ -2410,16 +3157,30 @@
     "door-modules": {
         "system": "electrical",
         "name": "Door control units",
-        "where": "Inside the doors. The exact spot isn't confirmed.",
+        "where": "Inside each door, behind the lining, next to the speaker.",
         "does": "Run the windows, locks and mirrors for their door.",
-        "signs": "Everything in one door stops at once. Check the fuse and the wires in the door hinge first."
+        "signs": "Everything in one door stops at once. Check the fuse and the wires in the door hinge first.",
+        "specs": [
+            {
+                "label": "Rear door screws",
+                "value": "1.5 Nm"
+            }
+        ],
+        "manual": "car"
     },
     "audio-amplifier": {
         "system": "electrical",
         "name": "Audio amplifier",
-        "where": "Driver's side of the boot, behind the lining, next to the fuse box. It's the black box with fins, but its label isn't visible, so this isn't certain.",
-        "does": "Powers the speakers.",
-        "signs": "No sound from any speaker while the screen still works. Check its fuse and look for damp."
+        "where": "Passenger side of the boot, behind the lining.",
+        "does": "Powers all the speakers.",
+        "signs": "No sound from any speaker while the screen still works. Check its fuse and look for damp.",
+        "specs": [
+            {
+                "label": "Nuts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ],
+        "manual": "car"
     },
     "subframe-brace": {
         "system": "suspension",
@@ -2427,38 +3188,48 @@
         "where": "Across the car in front of the rear subframe, under the exhaust.",
         "does": "A flat steel bar that ties the two sides of the subframe together.",
         "signs": "Surface rust is common. A loose or rusted-through bar can clunk.",
-        "checked": "photo"
+        "checked": "photo",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "47 Nm (35 lb ft)"
+            }
+        ]
     },
     "boot-power-box": {
         "system": "electrical",
-        "name": "Boot power box",
+        "name": "Battery junction box",
         "where": "Driver's side of the boot, behind the lining, above the wheel arch.",
-        "does": "Shares out battery power through the thick red cables.",
+        "does": "Shares out battery power through the thick red cables. The biggest fuses in the car, 175 and 250 A, are inside.",
         "signs": "Heat marks, or a cable that moves. Disconnect the battery before touching it.",
-        "checked": "photo"
+        "checked": "photo",
+        "manual": "car"
     },
     "gateway-module": {
         "system": "electrical",
         "name": "Gateway module",
         "where": "Driver's side of the boot, behind the lining, above the finned box. Its label says GWM.",
-        "does": "Passes messages between the car's control units.",
+        "does": "Passes messages between the car's control units, and manages both batteries and the alternator.",
         "signs": "Several unrelated warnings at once. Check the battery and look for damp first.",
         "marked": "CX23-14F681-AE",
-        "checked": "photo"
+        "checked": "photo",
+        "manual": "car"
     },
     "sun-sensor": {
         "system": "cooling",
         "name": "Sun sensor",
-        "where": "Top of the dashboard, near the windscreen.",
+        "where": "In the grille on top of the dashboard. The flashing alarm light is in the same unit.",
         "does": "Tells the climate control how strong the sun is, so it can blow cooler air.",
-        "signs": "Air temperature that never seems right in bright sun. Keep stickers and phone mounts off it."
+        "signs": "Air temperature that never seems right in bright sun. Keep stickers and phone mounts off it.",
+        "manual": "car"
     },
     "air-quality-sensor": {
         "system": "cooling",
         "name": "Air quality sensor",
-        "where": "Where fresh air comes into the car. The exact spot isn't confirmed.",
+        "where": "At the very front, on the cross panel above the radiator. Not every car has one.",
         "does": "Switches the heater to recirculate when it senses fumes outside.",
-        "signs": "The automatic recirculation never switches on by itself, or won't switch off."
+        "signs": "The automatic recirculation never switches on by itself, or won't switch off.",
+        "manual": "car"
     },
     "electric-heater": {
         "system": "cooling",
@@ -2466,7 +3237,14 @@
         "where": "Behind the dashboard near the passenger footwell. It slides into the side of the heater box.",
         "does": "Warms the cabin with electricity until the engine is hot enough. Diesels warm up slowly.",
         "signs": "Takes much longer than usual to blow warm on a cold morning, or a fault code for the auxiliary heater. Disconnect the battery before unplugging it: it draws a lot of current.",
-        "checked": "owner"
+        "checked": "owner",
+        "specs": [
+            {
+                "label": "Screws",
+                "value": "1.3 Nm"
+            }
+        ],
+        "manual": "car"
     },
     "cabin-air-vents": {
         "system": "body",
@@ -2478,7 +3256,7 @@
     "oil-temp-sensor": {
         "system": "engine",
         "name": "Oil temperature sensor",
-        "where": "On the engine. The exact spot isn't confirmed.",
+        "where": "Passenger side of the sump. The workshop manual shows one sensor for level and temperature, so yours may not have this as a separate part.",
         "does": "Tells the engine computer how hot the oil is.",
         "signs": "A fault code for oil temperature, or a slow oil leak round the sensor."
     },
@@ -2488,5 +3266,364 @@
         "where": "In the centre console.",
         "does": "Hold your drinks.",
         "signs": "A lid or spring that sticks, usually from spilt drinks."
+    },
+    "secondary-battery": {
+        "system": "electrical",
+        "name": "Second battery (stop/start)",
+        "where": "Under the boot floor, next to the main battery. Not seen on this car yet, but the dual battery module in its boot only goes with two batteries.",
+        "does": "Keeps the screens, lights and radio running while stop/start restarts the engine.",
+        "signs": "Stop/start stops working, or a battery warning even though the main battery tests fine. It's often forgotten when the main battery is replaced.",
+        "specs": [
+            {
+                "label": "Type",
+                "value": "14 Ah, 200 A, AGM"
+            },
+            {
+                "label": "Bolts",
+                "value": "Clamp and terminals 6 Nm"
+            }
+        ],
+        "manual": "car"
+    },
+    "dual-battery-box": {
+        "system": "electrical",
+        "name": "Dual battery junction box",
+        "where": "Under the boot floor, beside the main battery. The second battery is bracketed to it.",
+        "does": "Two heavy switches inside swap the car between its batteries when stop/start restarts the engine.",
+        "signs": "Stop/start stops working, or the screens flicker as the engine restarts.",
+        "manual": "car"
+    },
+    "dual-battery-module": {
+        "system": "electrical",
+        "name": "Dual battery module",
+        "where": "Driver's side of the boot, behind the lining. It's the black box with fins, between the gateway module and the fuse box.",
+        "does": "Works the switches in the dual battery junction box and charges the second battery.",
+        "signs": "Stop/start stops working and the second battery goes flat.",
+        "checked": "photo",
+        "manual": "car"
+    },
+    "parking-brake-module": {
+        "system": "brakes",
+        "name": "Parking brake module",
+        "where": "Driver's side of the boot, behind the lining, up in the rear corner.",
+        "does": "Runs the parking brake motor and checks it's safe to release.",
+        "signs": "Parking brake fault messages while the motor and cables are fine.",
+        "specs": [
+            {
+                "label": "Fixings",
+                "value": "4 Nm"
+            }
+        ],
+        "manual": "car"
+    },
+    "parking-aid-module": {
+        "system": "electrical",
+        "name": "Parking sensor module",
+        "where": "Passenger side of the boot, behind the lining.",
+        "does": "Turns the parking sensors' signals into beeps.",
+        "signs": "No beeps at all, or one long beep when you select reverse. Listen for a silent sensor first.",
+        "specs": [
+            {
+                "label": "Nuts",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ],
+        "manual": "car"
+    },
+    "keyless-module": {
+        "system": "electrical",
+        "name": "Keyless entry module",
+        "where": "Passenger side of the boot, behind the lining.",
+        "does": "Finds the key when you press the start button.",
+        "signs": "SMART KEY NOT FOUND with a fresh battery in the key.",
+        "manual": "car"
+    },
+    "rf-receiver": {
+        "system": "electrical",
+        "name": "Key fob receiver",
+        "where": "In the roof lining, towards the rear window.",
+        "does": "Picks up the lock and unlock buttons on the key.",
+        "signs": "The buttons only work close to the car, with either key.",
+        "manual": "car"
+    },
+    "yaw-sensor": {
+        "system": "brakes",
+        "name": "Yaw sensor",
+        "where": "Under the parcel shelf behind the rear seats. One page of the manual shows it under the centre console instead.",
+        "does": "Feels the car turning and sliding, so the stability control knows when to step in.",
+        "signs": "DSC NOT AVAILABLE, with no wheel speed sensor fault.",
+        "specs": [
+            {
+                "label": "Fixings",
+                "value": "7 to 9 Nm"
+            }
+        ],
+        "manual": "car"
+    },
+    "steering-angle-sensor": {
+        "system": "suspension",
+        "name": "Steering angle sensor",
+        "where": "At the top of the steering column, just behind the steering wheel.",
+        "does": "Tells the stability control which way you're steering.",
+        "signs": "A stability control warning, often after a flat battery or alignment work. It has to be reset with a diagnostic tool.",
+        "specs": [
+            {
+                "label": "Fixings",
+                "value": "4 Nm"
+            }
+        ],
+        "manual": "car"
+    },
+    "impact-sensors": {
+        "system": "electrical",
+        "name": "Crash sensors",
+        "where": "Two at the front below the headlights, and two down each side at the bottom of the door pillars.",
+        "does": "Tell the airbag module there's been a crash.",
+        "signs": "Airbag warning light. Leave repairs to someone trained on airbags.",
+        "manual": "car"
+    },
+    "belt-tensioners": {
+        "system": "electrical",
+        "name": "Seat belt tensioners",
+        "where": "On the inner side of each front seat, at the bottom of the buckle.",
+        "does": "Pull the belt tight in a crash.",
+        "signs": "Airbag warning light, often from a disturbed plug under the seat. They contain an explosive charge, so don't test or open them.",
+        "manual": "car"
+    },
+    "seat-position-sensor": {
+        "system": "electrical",
+        "name": "Driver's seat position sensor",
+        "where": "On the runner under the driver's seat.",
+        "does": "Tells the airbag module if the seat is far forward, so it can soften the airbag.",
+        "signs": "Airbag warning light. Check the plugs under the seat, with the ignition off.",
+        "manual": "car"
+    },
+    "seat-pad": {
+        "system": "electrical",
+        "name": "Passenger seat sensor",
+        "where": "Inside the front passenger seat cushion.",
+        "does": "Knows when someone is sitting there, for the seat belt warning.",
+        "signs": "The belt warning chimes with nobody in the seat.",
+        "manual": "car"
+    },
+    "alarm-sounder": {
+        "system": "electrical",
+        "name": "Alarm sounder",
+        "where": "At the back of the engine bay, on the passenger side.",
+        "does": "Sounds the alarm.",
+        "signs": "The alarm flashes the lights but stays quiet, or goes off for no reason with a weak battery.",
+        "manual": "car"
+    },
+    "intrusion-sensor": {
+        "system": "electrical",
+        "name": "Interior movement sensor",
+        "where": "Behind the roof console, by the front lights.",
+        "does": "Uses ultrasound to notice movement inside the locked car.",
+        "signs": "False alarms. A window left open or something hanging from the mirror can set it off.",
+        "manual": "car"
+    },
+    "microphone": {
+        "system": "electrical",
+        "name": "Microphone",
+        "where": "In the roof console, above the mirror.",
+        "does": "Picks up your voice for phone calls and voice control.",
+        "signs": "Callers can't hear you, though you can hear them.",
+        "manual": "car"
+    },
+    "audio-unit": {
+        "system": "electrical",
+        "name": "Audio unit",
+        "where": "Behind the heater and radio controls in the middle of the dashboard.",
+        "does": "Holds the radio and CD player, and passes the sound to the amplifier.",
+        "signs": "No radio or CD, or discs that won't eject.",
+        "manual": "car"
+    },
+    "aerial-amplifiers": {
+        "system": "electrical",
+        "name": "Radio aerial amplifiers",
+        "where": "One on each side of the rear window, behind the pillar trim. The window's wires are the radio aerials.",
+        "does": "Boost the radio signal.",
+        "signs": "Weak FM or DAB while the sat nav still works.",
+        "manual": "car"
+    },
+    "heater-fuse": {
+        "system": "electrical",
+        "name": "Auxiliary heater fuse",
+        "where": "Under the carpet near the rear seat. The manual's drawing doesn't show exactly where.",
+        "does": "A 150 A fuse for the auxiliary heater alone.",
+        "signs": "The auxiliary heater never works, even in the cold."
+    },
+    "climate-module": {
+        "system": "cooling",
+        "name": "Climate control module",
+        "where": "Behind the passenger side of the dashboard, on the outer end of the heater box.",
+        "does": "Runs the fan, flaps and air conditioning.",
+        "signs": "Heating that ignores the controls. Read its fault codes before replacing it.",
+        "manual": "car"
+    },
+    "blower-control": {
+        "system": "cooling",
+        "name": "Blower speed control",
+        "where": "On the heater box, in the air stream near the blower.",
+        "does": "Sets the speed of the blower motor.",
+        "signs": "The blower only runs flat out, or not at all.",
+        "manual": "car"
+    },
+    "recirculation-motor": {
+        "system": "cooling",
+        "name": "Recirculation flap motor",
+        "where": "On top of the heater's air inlet, behind the glovebox.",
+        "does": "Switches between outside air and cabin air.",
+        "signs": "Windows that mist up because the flap is stuck on cabin air, or a clicking behind the glovebox.",
+        "manual": "car"
+    },
+    "humidity-sensor": {
+        "system": "cooling",
+        "name": "Cabin temperature and humidity sensor",
+        "where": "In the dashboard above the glovebox, behind a small grille.",
+        "does": "Tells the climate control how warm and damp the cabin is.",
+        "signs": "Automatic mode blows too hot or too cold.",
+        "manual": "car"
+    },
+    "evaporator-sensor": {
+        "system": "cooling",
+        "name": "Evaporator temperature sensor",
+        "where": "Clipped to the fins of the evaporator, inside the heater box.",
+        "does": "Stops the evaporator from icing up.",
+        "signs": "Cooling that fades on a long drive, then comes back after a stop.",
+        "manual": "car"
+    },
+    "mist-sensor": {
+        "system": "cooling",
+        "name": "Mist sensor",
+        "where": "On the windscreen, by the mirror.",
+        "does": "Spots the glass about to mist up, so the climate control can clear it.",
+        "signs": "The windscreen mists up in automatic mode.",
+        "manual": "car"
+    },
+    "cross-car-beam": {
+        "system": "body",
+        "name": "Dashboard beam",
+        "where": "Across the car behind the dashboard, from pillar to pillar.",
+        "does": "A strong magnesium bar that holds up the dashboard, steering column and heater.",
+        "signs": "Rattles deep in the dashboard, usually from a loose bolt after other work.",
+        "manual": "car"
+    },
+    "child-seat-tethers": {
+        "system": "body",
+        "name": "Child seat anchors",
+        "where": "Three on the parcel shelf, behind the rear headrests.",
+        "does": "The top straps of child seats hook on here.",
+        "signs": "A cracked cover, or an anchor that moves.",
+        "manual": "car"
+    },
+    "key-barrels": {
+        "system": "body",
+        "name": "Key locks",
+        "where": "In the driver's door handle, with another on the boot lid.",
+        "does": "Let you in with the metal key when the battery is flat.",
+        "signs": "Seizes if it's never used. Turn the key in it once or twice a year."
+    },
+    "park-release": {
+        "system": "drivetrain",
+        "name": "Emergency park release",
+        "where": "In the centre console storage box, behind a trim panel on the left.",
+        "does": "A lever and cable that take the gearbox out of Park when the battery is flat.",
+        "signs": "Needed for recovery when the car won't come out of Park. Apply the parking brake or chock the wheels first, or the car can roll.",
+        "specs": [
+            {
+                "label": "Cable bracket",
+                "value": "10 Nm (7 lb ft)"
+            }
+        ],
+        "manual": "car"
+    },
+    "balance-shafts": {
+        "system": "engine",
+        "name": "Balance shafts",
+        "where": "Inside the sump, below the crankshaft.",
+        "does": "Two weighted shafts that spin at twice engine speed to smooth out the engine.",
+        "signs": "Rare. A whine or knock from the bottom of the engine that rises with revs.",
+        "specs": [
+            {
+                "label": "Gear play",
+                "value": "0.01 to 0.07 mm, set with shims"
+            }
+        ],
+        "manual": "engine"
+    },
+    "oil-separator": {
+        "system": "engine",
+        "name": "Oil separator",
+        "where": "Passenger side of the engine, below the oil filler.",
+        "does": "Takes the oil out of the engine's fumes and drains it back to the sump.",
+        "signs": "Oil in the intake pipes, oil leaks from several seals at once, or a whistle at the filler cap.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "9 Nm"
+            }
+        ],
+        "manual": "engine"
+    },
+    "egr-bypass": {
+        "system": "air",
+        "name": "EGR cooler bypass",
+        "where": "On top of the EGR cooler, driver's side of the engine.",
+        "does": "Lets exhaust gas skip the cooler while the engine warms up.",
+        "signs": "Rough running when cold, or slow warm-up. Check its vacuum pipe first.",
+        "manual": "engine"
+    },
+    "egr-regulator": {
+        "system": "air",
+        "name": "EGR vacuum valve",
+        "where": "Passenger side of the engine, below the intake manifold.",
+        "does": "An electric valve that sends vacuum to the EGR cooler bypass.",
+        "signs": "An EGR code while the EGR valve itself is clean and moving.",
+        "specs": [
+            {
+                "label": "Bolt",
+                "value": "6 Nm"
+            }
+        ],
+        "manual": "engine"
+    },
+    "catalytic-converter": {
+        "system": "exhaust",
+        "name": "Catalytic converter",
+        "where": "Between the turbo and the DPF.",
+        "does": "Burns off fumes, and makes the heat the DPF needs to clean itself.",
+        "signs": "A rattle from broken insides, or a DPF that never manages to clean itself.",
+        "manual": "engine"
+    },
+    "oxygen-sensor": {
+        "system": "exhaust",
+        "name": "Oxygen sensor",
+        "where": "In the exhaust elbow just after the turbo.",
+        "does": "Measures the oxygen left in the exhaust, so the engine can set its fuel and EGR.",
+        "signs": "Engine light, more smoke and worse economy.",
+        "specs": [
+            {
+                "label": "Torque",
+                "value": "48 Nm (35 lb ft)"
+            }
+        ],
+        "manual": "engine"
+    },
+    "fuel-pressure-valve": {
+        "system": "fuel",
+        "name": "Fuel pressure control valve",
+        "where": "At the gearbox end of the fuel rail.",
+        "does": "Lets fuel out of the rail to hold the right pressure.",
+        "signs": "Hard starting, stalling, or codes for rail pressure too high or too low.",
+        "manual": "engine"
+    },
+    "fuel-temp-sensor": {
+        "system": "fuel",
+        "name": "Fuel temperature sensor",
+        "where": "Passenger side of the engine, on the low pressure fuel pipe near the filter.",
+        "does": "Tells the engine computer how warm the fuel is, because warm fuel is thinner.",
+        "signs": "A fault code for fuel temperature.",
+        "manual": "engine"
     }
 }

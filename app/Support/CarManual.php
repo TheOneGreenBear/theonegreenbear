@@ -8,8 +8,9 @@ namespace App\Support;
  * It lives in resources/garage/*.json so it can be added to without touching code:
  *  - systems.json: system key => name;
  *  - parts.json: part key => system, name, where, does, signs, and optional specs (Jaguar's own figures),
- *    done (work already carried out on this car), marked (the number read off this car's own part) and
- *    checked (photo or owner: how the part was checked on this car);
+ *    done (work already carried out on this car), marked (the number read off this car's own part),
+ *    checked (photo or owner: how the part was checked on this car) and manual (car: its place matches
+ *    Jaguar's XF workshop manual; engine: it matches the manual's pages for this engine in another car);
  *    Each part also needs a shape with the same key in resources/js/garage (the README lists the files);
  *  - numbers.json: part key => the Jaguar part numbers for this car, each with the sellers that list it for
  *    the 2.2 diesel. Leave out numbers that sellers disagree on or that only fit other cars;
@@ -26,7 +27,7 @@ final class CarManual
         return self::read('systems');
     }
 
-    /** @return array<string, array{system: string, name: string, where: string, does: string, signs: string, specs?: list<array{label: string, value: string}>, done?: string, marked?: string, checked?: string}> */
+    /** @return array<string, array{system: string, name: string, where: string, does: string, signs: string, specs?: list<array{label: string, value: string}>, done?: string, marked?: string, checked?: string, manual?: string}> */
     public static function parts(): array
     {
         return self::read('parts');
