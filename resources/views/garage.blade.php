@@ -104,6 +104,7 @@
 
                     <div data-part-section class="mt-8">
                         <h3 class="{{ $small }} text-ink/60">{{ __('Parts') }}</h3>
+                        <p class="mt-2 font-mono text-xs leading-relaxed text-ink/70">{{ __(':count parts are ticked. Those are checked on this car, from photos or by working on it. The rest are drawn from the handbook, sellers and how these cars are usually built.', ['count' => $parts->whereNotNull('checked')->count()]) }}</p>
                         <div class="mt-2 divide-y divide-dashed divide-ink/15 border-y border-ink/15">
                             @foreach ($partsBySystem as $system => $group)
                                 <details data-part-group class="group font-mono text-sm">
@@ -115,7 +116,7 @@
                                     </summary>
                                     <ul class="pb-3">
                                         @foreach ($group as $key => $part)
-                                            <li><a href="#part-{{ $key }}" data-part-link="{{ $key }}" data-system="{{ $system }}" data-name="{{ $part['name'] }}" data-numbers="{{ implode(' ', array_column($numbers[$key] ?? [], 'number')) }}" class="block py-1.5 pl-3 text-ink/75 transition hover:text-azuki">{{ $part['name'] }}</a></li>
+                                            <li><a href="#part-{{ $key }}" data-part-link="{{ $key }}" data-system="{{ $system }}" data-name="{{ $part['name'] }}" data-numbers="{{ implode(' ', array_column($numbers[$key] ?? [], 'number')) }}" class="block py-1.5 pl-3 text-ink/75 transition hover:text-azuki">{{ $part['name'] }}@isset($part['checked']) <span aria-hidden="true">&check;</span><span class="sr-only">{{ __('(checked on this car)') }}</span>@endisset</a></li>
                                         @endforeach
                                     </ul>
                                 </details>
@@ -182,7 +183,7 @@
                                     <dd class="mt-1">{{ $text }}</dd>
                                 </div>
                             @endforeach
-                            @foreach ([__('Done on this car') => $part['done'] ?? null, __("Number on this car's part") => $part['marked'] ?? null] as $term => $text)
+                            @foreach ([__('Checked on this car') => isset($part['checked']) ? ($part['checked'] === 'photo' ? __('Yes, in a photo.') : __('Yes, by the owner.')) : null, __('Done on this car') => $part['done'] ?? null, __("Number on this car's part") => $part['marked'] ?? null] as $term => $text)
                                 @isset($text)
                                     <div class="border-l-4 border-ink pl-3">
                                         <dt class="{{ $small }} text-ink/60">{{ $term }}</dt>

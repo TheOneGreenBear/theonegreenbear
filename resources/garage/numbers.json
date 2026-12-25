@@ -42,6 +42,34 @@
             "sellers": [
                 "Rimmer Bros"
             ]
+        },
+        {
+            "name": "Driver's front door",
+            "number": "C2Z27138",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger front door",
+            "number": "C2Z27139",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Driver's side rear door edge",
+            "number": "C2Z27141",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side rear door edge",
+            "number": "C2Z27143",
+            "sellers": [
+                "Rimmer Bros"
+            ]
         }
     ],
     "boot-seal": [
@@ -729,6 +757,13 @@
             "sellers": [
                 "Rimmer Bros"
             ]
+        },
+        {
+            "name": "Pipes to the expansion valve, right-hand drive",
+            "number": "C2D4699",
+            "sellers": [
+                "Rimmer Bros"
+            ]
         }
     ],
     "alternator": [
@@ -923,6 +958,15 @@
                 "Jaguar Spares North East"
             ],
             "note": "Eight-speed gearbox only"
+        }
+    ],
+    "diff-seals": [
+        {
+            "name": "Input seal",
+            "number": "C2C41650",
+            "sellers": [
+                "British Parts"
+            ]
         }
     ],
     "cv-boots": [
@@ -1241,6 +1285,25 @@
                 "British Parts",
                 "Jaguar Spares North East"
             ]
+        },
+        {
+            "name": "Rear bearing clip",
+            "number": "C2Z3214",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "track-rods": [
+        {
+            "name": "Track rod, either side",
+            "number": "C2D47149",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
         }
     ],
     "wheel-nuts": [
@@ -1252,6 +1315,23 @@
                 "Jaguar Spares North East"
             ],
             "note": "Rimmer Bros lists T4N33551 instead"
+        }
+    ],
+    "front-knuckles": [
+        {
+            "name": "Driver's side",
+            "number": "C2P25453",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "Not for sports suspension"
+        },
+        {
+            "name": "Passenger side",
+            "number": "C2P25454",
+            "sellers": [
+                "Rimmer Bros"
+            ]
         }
     ],
     "arm-bushes": [
@@ -1312,6 +1392,24 @@
             "note": "Two needed. Replaces C2D5993"
         }
     ],
+    "subframe-bushes": [
+        {
+            "name": "Rear subframe, front bush",
+            "number": "C2C34189",
+            "sellers": [
+                "British Parts"
+            ],
+            "note": "Two needed"
+        },
+        {
+            "name": "Rear subframe, rear bush",
+            "number": "C2C31256",
+            "sellers": [
+                "British Parts"
+            ],
+            "note": "Two needed"
+        }
+    ],
     "track-rod-ends": [
         {
             "name": "Right",
@@ -1332,6 +1430,23 @@
                 "Jaguar Spares North East"
             ],
             "note": "Rimmer Bros also lists C2D47154"
+        }
+    ],
+    "rack-boots": [
+        {
+            "name": "Driver's side boot",
+            "number": "XR830016",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side boot",
+            "number": "XR830015",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
         }
     ],
     "pas-reservoir": [
@@ -1358,6 +1473,47 @@
             "number": "C2C30081",
             "sellers": [
                 "Rimmer Bros"
+            ]
+        }
+    ],
+    "blend-motors": [
+        {
+            "name": "Flap motor for right-hand drive",
+            "number": "C2Z6532",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Right-hand flap motor",
+            "number": "C2Z6535",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Left-hand flap motor",
+            "number": "C2Z6536",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "column-switches": [
+        {
+            "name": "Indicator and light switch",
+            "number": "C2D53495",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "window-switches": [
+        {
+            "name": "Driver's door switches",
+            "number": "C2D1739",
+            "sellers": [
+                "British Parts"
             ]
         }
     ],
@@ -1521,6 +1677,16 @@
             ]
         }
     ],
+    "height-sensors": [
+        {
+            "name": "Front passenger side",
+            "number": "C2D23151",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
     "pas-hoses": [
         {
             "name": "Hose, pump to rack",
@@ -1538,6 +1704,62 @@
                 "Rimmer Bros"
             ],
             "note": "Eight-speed gearbox only"
+        }
+    ],
+    "wing-vent-trims": [
+        {
+            "name": "Chrome pair",
+            "number": "C2Z5724",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "window-rubbers": [
+        {
+            "name": "Driver's side front, inner seal",
+            "number": "C2Z2820",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side front, inner seal",
+            "number": "C2Z2821",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Driver's side rear, inner seal",
+            "number": "C2Z2833",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side rear, inner seal",
+            "number": "C2Z1322",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "rear-knuckles": [
+        {
+            "name": "Driver's side",
+            "number": "C2P12735",
+            "sellers": [
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Passenger side",
+            "number": "C2P12736",
+            "sellers": [
+                "British Parts"
+            ]
         }
     ],
     "hub-nuts": [
@@ -1587,6 +1809,61 @@
             "number": "C2Z6566",
             "sellers": [
                 "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "sun-sensor": [
+        {
+            "name": "Sun sensor",
+            "number": "XR836394",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "air-quality-sensor": [
+        {
+            "name": "Air quality sensor",
+            "number": "C2D23551",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "electric-heater": [
+        {
+            "name": "Electric heater",
+            "number": "C2Z31763",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "cabin-air-vents": [
+        {
+            "name": "Vent",
+            "number": "C2D18113",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "oil-temp-sensor": [
+        {
+            "name": "Oil temperature sensor",
+            "number": "C2S51534",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "cupholders": [
+        {
+            "name": "Cupholder unit",
+            "number": "C2Z14560",
+            "sellers": [
                 "British Parts"
             ]
         }

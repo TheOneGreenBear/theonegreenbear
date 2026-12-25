@@ -28,8 +28,8 @@ Flux and Tailwind CSS.
 the checks while the model points at each part. The 3D view is drawn in code with
 [three.js](https://threejs.org), so there are no model files. The body follows
 the scale drawings in Jaguar's handbook to a couple of centimetres, and the engine bay, the side of the boot
-and parts of the underside were placed from photos of the car. The mechanical parts are simplified shapes in
-roughly the right place, not Jaguar CAD.
+and parts of the underside were placed from photos. The page ticks the parts checked on the car itself. The mechanical
+parts are simplified shapes in roughly the right place, not Jaguar CAD.
 
 To add to it, edit the JSON in `resources/garage` (the format is described in
 `app/Support/CarManual.php`). Faults and codes need nothing else. A new part also needs a shape with the
