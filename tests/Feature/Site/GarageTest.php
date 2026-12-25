@@ -77,6 +77,17 @@ test('parts show the work done on this car and the numbers read off it', functio
         ->assertSeeInOrder(['id="part-pas-pump"', 'Number on this car', '9X23-3A696-AA'], escape: false);
 });
 
+test('parts checked on this car are ticked and counted', function () {
+    $checked = collect(CarManual::parts())->whereNotNull('checked');
+
+    expect($checked)->not->toBeEmpty()
+        ->and($checked->pluck('checked')->unique()->diff(['photo', 'owner']))->toBeEmpty();
+
+    $this->get('/garage')
+        ->assertSee("{$checked->count()} parts are ticked.")
+        ->assertSeeInOrder(['id="part-fuel-filter"', 'Checked on this car', 'Yes, in a photo.', 'id="part-shift-paddles"', 'Yes, by the owner.'], escape: false);
+});
+
 test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {
     expect(array_column(CarManual::faults()['rear-drone']['checks'], 'part'))
         ->toBe(['diff', 'diff-seals', 'wheels', 'rear-toe-links', 'diff', 'wheel-hubs', 'prop-coupling']);

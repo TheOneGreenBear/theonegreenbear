@@ -74,7 +74,8 @@
         "name": "Front seats",
         "where": "Cabin.",
         "does": "Front seats, moved by hand, with side airbags.",
-        "signs": "An airbag light after moving a seat is often the plug underneath. Leave it to a specialist."
+        "signs": "An airbag light after moving a seat is often the plug underneath. Leave it to a specialist.",
+        "checked": "owner"
     },
     "dashboard": {
         "system": "body",
@@ -309,7 +310,8 @@
         "where": "Front of the engine, behind the timing cover.",
         "does": "Keeps the camshafts in step with the crankshaft. It also drives the water pump.",
         "signs": "It usually gives no warning. If it snaps, the valves hit the pistons.",
-        "done": "Replaced in June 2021."
+        "done": "Replaced in June 2021.",
+        "checked": "owner"
     },
     "timing-cover": {
         "system": "engine",
@@ -420,7 +422,8 @@
                 "label": "Oil type",
                 "value": "SAE 5W-30 meeting WSS-M2C934-B, for diesels with a DPF. If you can't get it, 5W-30 meeting ACEA C2."
             }
-        ]
+        ],
+        "checked": "photo"
     },
     "oil-level-sensor": {
         "system": "engine",
@@ -475,7 +478,8 @@
         "name": "Turbocharger",
         "where": "Driver's side of the engine, low down below the cam cover.",
         "does": "Uses exhaust gas to push more air into the engine.",
-        "signs": "Whining, blue smoke, oil in the pipes or low boost."
+        "signs": "Whining, blue smoke, oil in the pipes or low boost.",
+        "checked": "photo"
     },
     "turbo-actuator": {
         "system": "air",
@@ -545,7 +549,8 @@
         "name": "Turbo intake pipe",
         "where": "The big black pipe across the front of the engine. It starts at the air filter box, then turns down to the turbo on the driver's side.",
         "does": "Carries clean air to the turbo.",
-        "signs": "A leak here lets dirt into the turbo and upsets the air flow reading."
+        "signs": "A leak here lets dirt into the turbo and upsets the air flow reading.",
+        "checked": "photo"
     },
     "intake-resonator": {
         "system": "air",
@@ -628,14 +633,16 @@
         "name": "Exhaust pipe",
         "where": "Under the car.",
         "does": "Carries exhaust gas to the back.",
-        "signs": "Blowing joints and broken rubber hangers."
+        "signs": "Blowing joints and broken rubber hangers.",
+        "checked": "photo"
     },
     "silencers": {
         "system": "exhaust",
         "name": "Silencers and tailpipes",
         "where": "Under the back of the car.",
         "does": "Cut the noise.",
-        "signs": "Rust holes and rattles from loose baffles."
+        "signs": "Rust holes and rattles from loose baffles.",
+        "checked": "photo"
     },
     "flexi-pipe": {
         "system": "exhaust",
@@ -656,14 +663,16 @@
         "name": "Exhaust heat shields",
         "where": "Between the exhaust and the floor.",
         "does": "Keep heat out of the cabin and off the fuel tank.",
-        "signs": "A buzzing rattle at idle. Usually one rusted fixing."
+        "signs": "A buzzing rattle at idle. Usually one rusted fixing.",
+        "checked": "photo"
     },
     "exhaust-clamps": {
         "system": "exhaust",
         "name": "Exhaust clamps",
         "where": "At the joints along the exhaust.",
         "does": "Seal and join the sections.",
-        "signs": "Soot marks round a joint. They often need cutting off."
+        "signs": "Soot marks round a joint. They often need cutting off.",
+        "checked": "photo"
     },
     "fuel-tank": {
         "system": "fuel",
@@ -695,7 +704,8 @@
         "where": "Front of the engine on the passenger side, behind the power steering pump.",
         "does": "Keeps dirt and water away from the high-pressure pump.",
         "signs": "Low power, stalling and rail pressure codes. The system needs priming after a change.",
-        "done": "Replaced."
+        "done": "Replaced.",
+        "checked": "photo"
     },
     "hp-pump": {
         "system": "fuel",
@@ -738,7 +748,8 @@
         "where": "Under the car, from the tank to the engine.",
         "does": "Carry fuel there and back.",
         "signs": "Wet patches, a diesel smell, or air bubbles in the supply.",
-        "marked": "CX23-9J280-EF, on the hoses by the fuel filter"
+        "marked": "CX23-9J280-EF, on the hoses by the fuel filter",
+        "checked": "photo"
     },
     "injector-seals": {
         "system": "fuel",
@@ -802,7 +813,8 @@
         "where": "Front of the engine, driven by the timing belt.",
         "does": "Pushes coolant round the engine.",
         "signs": "Weeping coolant, a noisy bearing or overheating. Change it with the timing belt.",
-        "done": "Replaced."
+        "done": "Replaced.",
+        "checked": "owner"
     },
     "thermostat": {
         "system": "cooling",
@@ -930,7 +942,8 @@
                 "label": "Jump starting",
                 "value": "Red to the battery's positive. Black to the earth point, never the battery's negative."
             }
-        ]
+        ],
+        "checked": "photo"
     },
     "alternator": {
         "system": "electrical",
@@ -986,7 +999,8 @@
         "name": "Boot fuse box",
         "where": "Behind the side lining on the driver's side of the boot, near the back.",
         "does": "Fuses for the rear of the car and the main battery feeds.",
-        "signs": "Damp from boot leaks."
+        "signs": "Damp from boot leaks.",
+        "checked": "photo"
     },
     "obd-port": {
         "system": "electrical",
@@ -1020,7 +1034,8 @@
                 "label": "Bottle size",
                 "value": "5.5 litres"
             }
-        ]
+        ],
+        "checked": "owner"
     },
     "battery-terminals": {
         "system": "electrical",
@@ -1215,7 +1230,8 @@
         "where": "Behind the engine, under the centre console.",
         "does": "Eight-speed automatic.",
         "signs": "Jerky, late or missing gears. Check fluid condition and codes before condemning it.",
-        "done": "Gearbox oil changed."
+        "done": "Gearbox oil changed.",
+        "checked": "photo"
     },
     "torque-converter": {
         "system": "drivetrain",
@@ -1229,7 +1245,8 @@
         "name": "Gearbox sump and filter",
         "where": "Bottom of the gearbox. Black plastic with cooling ribs.",
         "does": "Holds the gearbox fluid.",
-        "signs": "Leaks and old, dark fluid. The level has to be set at an exact fluid temperature."
+        "signs": "Leaks and old, dark fluid. The level has to be set at an exact fluid temperature.",
+        "checked": "photo"
     },
     "gearbox-mount": {
         "system": "drivetrain",
@@ -1265,7 +1282,8 @@
         "name": "Driveshafts",
         "where": "From the differential to each rear wheel.",
         "does": "Turn the rear wheels.",
-        "signs": "Split boots throw grease. Worn joints click or vibrate under power."
+        "signs": "Split boots throw grease. Worn joints click or vibrate under power.",
+        "checked": "photo"
     },
     "gearbox-control": {
         "system": "drivetrain",
@@ -1286,7 +1304,8 @@
         "name": "Gearbox plug and sleeve",
         "where": "Driver's side of the gearbox.",
         "does": "Takes the wiring through the gearbox case.",
-        "signs": "Oil leaking through the plug is a worn sleeve seal."
+        "signs": "Oil leaking through the plug is a worn sleeve seal.",
+        "checked": "photo"
     },
     "diff-mounts": {
         "system": "drivetrain",
@@ -1307,21 +1326,24 @@
         "name": "Driveshaft boots",
         "where": "Each end of the rear driveshafts.",
         "does": "Keep grease in and dirt out of the joints.",
-        "signs": "A split boot ruins the joint in weeks. It's an MOT failure."
+        "signs": "A split boot ruins the joint in weeks. It's an MOT failure.",
+        "checked": "photo"
     },
     "front-discs": {
         "system": "brakes",
         "name": "Front brake discs",
         "where": "Behind the front wheels.",
         "does": "The pads grip these to slow the car.",
-        "signs": "Steering wheel shake when braking, deep grooves or a lip at the edge."
+        "signs": "Steering wheel shake when braking, deep grooves or a lip at the edge.",
+        "checked": "photo"
     },
     "front-calipers": {
         "system": "brakes",
         "name": "Front brake calipers",
         "where": "Over the front discs.",
         "does": "Squeeze the front pads on to the discs.",
-        "signs": "Pulling to one side, a hot wheel or uneven pad wear."
+        "signs": "Pulling to one side, a hot wheel or uneven pad wear.",
+        "checked": "photo"
     },
     "rear-discs": {
         "system": "brakes",
@@ -1466,7 +1488,8 @@
                 "label": "Tyre pressures",
                 "value": "On the label in the left front door opening. Check them cold."
             }
-        ]
+        ],
+        "checked": "photo"
     },
     "front-struts": {
         "system": "suspension",
@@ -1481,7 +1504,8 @@
         "where": "From the front subframe to each wheel hub.",
         "does": "Locate the front wheels.",
         "signs": "Worn bushes and ball joints knock over bumps and wear tyres.",
-        "done": "Curved lower arms (banana arms) replaced."
+        "done": "Curved lower arms (banana arms) replaced.",
+        "checked": "owner"
     },
     "anti-roll-bars": {
         "system": "suspension",
@@ -1496,14 +1520,16 @@
         "where": "Rear corners.",
         "does": "Hold up and control the back of the car.",
         "signs": "Knocks from the back, a low corner or oil leaks.",
-        "done": "Replaced as complete units, spring and damper together. Not a Jaguar make."
+        "done": "Replaced as complete units, spring and damper together. Not a Jaguar make.",
+        "checked": "photo"
     },
     "rear-arms": {
         "system": "suspension",
         "name": "Rear suspension arms",
         "where": "From the rear subframe to each wheel hub.",
         "does": "Locate the rear wheels.",
-        "signs": "Worn bushes make the back feel loose and wear the inner edge of the tyres."
+        "signs": "Worn bushes make the back feel loose and wear the inner edge of the tyres.",
+        "checked": "photo"
     },
     "subframes": {
         "system": "suspension",
@@ -1511,14 +1537,16 @@
         "where": "Under the engine and under the rear axle.",
         "does": "Carry the suspension and steering.",
         "signs": "Worn bushes clunk. Rust matters here.",
-        "done": "Rear subframe rust converted, then protected."
+        "done": "Rear subframe rust converted, then protected.",
+        "checked": "photo"
     },
     "wheel-hubs": {
         "system": "suspension",
         "name": "Hubs and wheel bearings",
         "where": "Centre of each wheel.",
         "does": "Let the wheels turn.",
-        "signs": "A drone that rises with road speed and changes in bends."
+        "signs": "A drone that rises with road speed and changes in bends.",
+        "checked": "photo"
     },
     "steering-rack": {
         "system": "suspension",
@@ -1550,7 +1578,8 @@
         "where": "Front of the engine on the passenger side, near the top. The auxiliary belt drives it.",
         "does": "Supplies pressure to the steering.",
         "signs": "A groan at full lock usually means low fluid.",
-        "marked": "9X23-3A696-AA"
+        "marked": "9X23-3A696-AA",
+        "checked": "photo"
     },
     "wheel-nuts": {
         "system": "suspension",
@@ -1869,7 +1898,8 @@
         "name": "Gear paddles",
         "where": "Behind the steering wheel.",
         "does": "Change gear by hand: one side up, the other down.",
-        "signs": "No response from one side. Check it isn't the whole wheel losing its connection."
+        "signs": "No response from one side. Check it isn't the whole wheel losing its connection.",
+        "checked": "owner"
     },
     "steering-lock": {
         "system": "electrical",
@@ -2296,7 +2326,8 @@
         "name": "Rear damper top mounts",
         "where": "Top of each rear damper. The four nuts are inside the boot, behind the side lining.",
         "does": "Join the rear damper to the body.",
-        "signs": "A knock from the back over small bumps."
+        "signs": "A knock from the back over small bumps.",
+        "checked": "photo"
     },
     "rear-knuckles": {
         "system": "suspension",
@@ -2352,7 +2383,8 @@
         "name": "Headlight washer jets",
         "where": "In the front bumper below the headlights.",
         "does": "Pop out and spray the headlights clean.",
-        "signs": "A cover that stays out or goes missing, or washer fluid that runs out fast."
+        "signs": "A cover that stays out or goes missing, or washer fluid that runs out fast.",
+        "checked": "owner"
     },
     "coolant-level-sensor": {
         "system": "cooling",
@@ -2387,14 +2419,16 @@
         "name": "Rear subframe brace",
         "where": "Across the car in front of the rear subframe, under the exhaust.",
         "does": "A flat steel bar that ties the two sides of the subframe together.",
-        "signs": "Surface rust is common. A loose or rusted-through bar can clunk."
+        "signs": "Surface rust is common. A loose or rusted-through bar can clunk.",
+        "checked": "photo"
     },
     "boot-power-box": {
         "system": "electrical",
         "name": "Boot power box",
         "where": "Driver's side of the boot, behind the lining, above the wheel arch.",
         "does": "Shares out battery power through the thick red cables.",
-        "signs": "Heat marks, or a cable that moves. Disconnect the battery before touching it."
+        "signs": "Heat marks, or a cable that moves. Disconnect the battery before touching it.",
+        "checked": "photo"
     },
     "gateway-module": {
         "system": "electrical",
@@ -2402,6 +2436,49 @@
         "where": "Driver's side of the boot, behind the lining, above the finned box. Its label says GWM.",
         "does": "Passes messages between the car's control units.",
         "signs": "Several unrelated warnings at once. Check the battery and look for damp first.",
-        "marked": "CX23-14F681-AE"
+        "marked": "CX23-14F681-AE",
+        "checked": "photo"
+    },
+    "sun-sensor": {
+        "system": "cooling",
+        "name": "Sun sensor",
+        "where": "Top of the dashboard, near the windscreen.",
+        "does": "Tells the climate control how strong the sun is, so it can blow cooler air.",
+        "signs": "Air temperature that never seems right in bright sun. Keep stickers and phone mounts off it."
+    },
+    "air-quality-sensor": {
+        "system": "cooling",
+        "name": "Air quality sensor",
+        "where": "Where fresh air comes into the car. The exact spot isn't confirmed.",
+        "does": "Switches the heater to recirculate when it senses fumes outside.",
+        "signs": "The automatic recirculation never switches on by itself, or won't switch off."
+    },
+    "electric-heater": {
+        "system": "cooling",
+        "name": "Electric cabin heater",
+        "where": "In the heater box, next to the heater matrix.",
+        "does": "Warms the cabin with electricity until the engine is hot enough. Diesels warm up slowly.",
+        "signs": "Takes much longer than usual to blow warm on a cold morning."
+    },
+    "cabin-air-vents": {
+        "system": "body",
+        "name": "Cabin air outlet vents",
+        "where": "Low down on each side at the back, behind the rear bumper.",
+        "does": "Let stale air out of the car, so doors shut easily and the windows clear.",
+        "signs": "Damp in the boot, or wind noise from the back. The flaps can stick or lose their seal."
+    },
+    "oil-temp-sensor": {
+        "system": "engine",
+        "name": "Oil temperature sensor",
+        "where": "On the engine. The exact spot isn't confirmed.",
+        "does": "Tells the engine computer how hot the oil is.",
+        "signs": "A fault code for oil temperature, or a slow oil leak round the sensor."
+    },
+    "cupholders": {
+        "system": "body",
+        "name": "Cupholders",
+        "where": "In the centre console.",
+        "does": "Hold your drinks.",
+        "signs": "A lid or spring that sticks, usually from spilt drinks."
     }
 }
