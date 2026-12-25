@@ -1333,10 +1333,10 @@
     },
     "epb-actuator": {
         "system": "brakes",
-        "name": "Electronic parking brake",
-        "where": "At the rear brakes. The motors are shown on the calipers, so check your car's layout.",
-        "does": "Puts the parking brake on electrically.",
-        "signs": "Parking brake fault messages, or a motor that strains or stays silent."
+        "name": "Parking brake motor",
+        "where": "In the middle of the rear suspension. The exact spot isn't confirmed, so follow the cables from the rear brakes.",
+        "does": "One motor pulls a cable to each rear brake.",
+        "signs": "Parking brake messages, or a motor that strains or stays silent. The brake has to be recalibrated after work on it."
     },
     "abs-module": {
         "system": "brakes",
@@ -1447,7 +1447,7 @@
         "name": "Parking brake switch",
         "where": "Centre console.",
         "does": "Puts the parking brake on and off.",
-        "signs": "If the motors never make a sound, check the switch and its fuse."
+        "signs": "If the motor never makes a sound, check the switch and its fuse."
     },
     "wheels": {
         "system": "suspension",
@@ -2336,6 +2336,13 @@
         "where": "Top and bottom of each coil spring.",
         "does": "Rubber pads between the spring and its cups.",
         "signs": "A squeak or creak as the car moves up and down."
+    },
+    "parking-brake-cables": {
+        "system": "brakes",
+        "name": "Parking brake cables",
+        "where": "From the parking brake motor out to each rear caliper.",
+        "does": "Pull the rear brakes on when the motor winds in.",
+        "signs": "One rear wheel that drags or won't hold. Look for a rusty or frayed cable."
     },
     "washer-jets": {
         "system": "electrical",

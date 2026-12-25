@@ -1559,6 +1559,22 @@
             ]
         }
     ],
+    "parking-brake-cables": [
+        {
+            "name": "Driver's side cable",
+            "number": "C2Z9673",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side cable",
+            "number": "C2Z9675",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
     "headlight-washers": [
         {
             "name": "Driver's side jet",

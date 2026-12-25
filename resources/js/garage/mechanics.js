@@ -217,7 +217,7 @@ export const mechanicalParts = {
     'rear-discs': () => SIDES.map((s) => disc(AXLE.rear, s, 0.152)),
     'front-calipers': () => SIDES.map((s) => caliper(AXLE.front, s, -1, 1.1)),
     'rear-calipers': () => SIDES.map((s) => caliper(AXLE.rear, s, 1, 0.9)),
-    'epb-actuator': () => SIDES.map((s) => piece([0.05, 0.08, 0.35 * s], cyl('plastic', 0.026, 0.09, 'y', [AXLE.rear + 0.135, WHEEL_RADIUS + 0.05, 0.61 * s]), box('plastic', [0.03, 0.03, 0.04], [AXLE.rear + 0.135, WHEEL_RADIUS + 0.11, 0.61 * s], 0.006))),
+    'epb-actuator': () => [piece([0.05, 0.3, 0], box('dark', [0.13, 0.06, 0.12], [-1.27, 0.505, 0], 0.012), cyl('steel', 0.027, 0.09, 'x', [-1.36, 0.51, 0.02]), box('plastic', [0.03, 0.03, 0.04], [-1.2, 0.505, -0.03], 0.006))],
     'wheel-speed-sensors': () => corners((_, x, s) => piece([0, 0.12, 0.3 * s], cyl('plastic', 0.009, 0.04, 'z', [x + 0.03, WHEEL_RADIUS + 0.07, 0.66 * s]), pipe('power', 0.003, [[x + 0.03, WHEEL_RADIUS + 0.07, 0.64 * s], [x + 0.08, WHEEL_RADIUS + 0.17, 0.58 * s], [x + 0.1, 0.62, 0.52 * s]]))),
     'abs-module': () => [piece([0.05, 0.4, 0.3], box('alloy', [0.1, 0.09, 0.09], [1.36, 0.63, 0.5], 0.008), cyl('dark', 0.035, 0.07, 'x', [1.45, 0.63, 0.5]), box('plastic', [0.05, 0.1, 0.1], [1.285, 0.63, 0.5], 0.008))],
     'brake-servo': () => [piece([-0.05, 0.5, 0.1], cyl('dark', 0.115, 0.05, 'x', [0.98, 0.76, 0.4], 0.125), cyl('dark', 0.125, 0.04, 'x', [1.025, 0.76, 0.4], 0.06), cyl('alloy', 0.024, 0.13, 'x', [1.11, 0.76, 0.4]))],
