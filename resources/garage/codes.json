@@ -295,6 +295,10 @@
         "meaning": "Starter relay circuit",
         "fault": "no-crank"
     },
+    "P0620": {
+        "meaning": "Alternator control circuit",
+        "fault": "battery-charging"
+    },
     "P0622": {
         "meaning": "Alternator field control circuit",
         "fault": "battery-charging"
@@ -302,6 +306,14 @@
     "P0627": {
         "meaning": "Fuel pump control circuit: open",
         "fault": "cranks-no-start"
+    },
+    "P065B": {
+        "meaning": "Alternator control circuit out of range",
+        "fault": "battery-charging"
+    },
+    "P065C": {
+        "meaning": "Alternator performance: check for a slipping belt",
+        "fault": "battery-charging"
     },
     "P0670": {
         "meaning": "Glow plug control unit circuit",
@@ -350,6 +362,14 @@
     "P0741": {
         "meaning": "Torque converter clutch: performance or stuck off",
         "fault": "gearbox-shift"
+    },
+    "P0A1A": {
+        "meaning": "No messages from the alternator",
+        "fault": "battery-charging"
+    },
+    "P0A3B": {
+        "meaning": "Alternator too hot",
+        "fault": "battery-charging"
     },
     "P2002": {
         "meaning": "DPF efficiency below limit",
@@ -446,6 +466,30 @@
     "C0050": {
         "meaning": "Right rear wheel speed sensor",
         "fault": "abs-dsc"
+    },
+    "B11DB": {
+        "meaning": "Battery monitor fault",
+        "fault": "battery-charging"
+    },
+    "B13C3": {
+        "meaning": "Dual battery junction box fault",
+        "fault": "stop-start"
+    },
+    "B13C4": {
+        "meaning": "Dual battery module fault",
+        "fault": "stop-start"
+    },
+    "B13C5": {
+        "meaning": "Second battery weak, or its wiring",
+        "fault": "stop-start"
+    },
+    "B1402": {
+        "meaning": "Dual battery junction box: first switch",
+        "fault": "stop-start"
+    },
+    "B1403": {
+        "meaning": "Dual battery junction box: second switch",
+        "fault": "stop-start"
     },
     "U0001": {
         "meaning": "High-speed network fault",

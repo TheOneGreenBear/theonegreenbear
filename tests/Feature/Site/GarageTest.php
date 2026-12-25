@@ -99,6 +99,11 @@ test('parts say when their place was checked in the workshop manual', function (
         ->assertSeeInOrder(['id="part-crank-sensor"', 'The manual shows it fitted in a different car.', 'id="part-audio-amplifier"', 'its place matches the XF pages.'], escape: false);
 });
 
+test('stop/start trouble leads to both batteries', function () {
+    expect(array_column(CarManual::faults()['stop-start']['checks'], 'part'))->toContain('battery', 'secondary-battery')
+        ->and(CarManual::codes()['B13C5']['fault'])->toBe('stop-start');
+});
+
 test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {
     expect(array_column(CarManual::faults()['rear-drone']['checks'], 'part'))
         ->toBe(['diff', 'diff-seals', 'wheels', 'rear-toe-links', 'diff', 'wheel-hubs', 'prop-coupling']);
