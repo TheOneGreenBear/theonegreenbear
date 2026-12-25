@@ -9,7 +9,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 @include('partials.assets')
-{{-- Framed site pages are dark-only; the light/system switch only applies to the dashboard area. --}}
-@unless ($forceDark ?? false)
+{{-- Public pages have night vision (the switch in the navbar); the admin area has Flux's own light/dark setting. --}}
+@if ($nightVision ?? false)
+    @include('partials.night-vision')
+@else
     @fluxAppearance
-@endunless
+@endif

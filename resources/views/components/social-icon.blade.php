@@ -7,7 +7,8 @@
         <img src="{{ asset('img/discord-96.webp') }}" alt="" {{ $attributes }}>
         @break
     @case('steam')
-        <img src="{{ asset('img/steam-96.webp') }}" alt="" {{ $attributes }}>
+        {{-- White on a black square, so it has to turn around with the square it sits in. --}}
+        <img src="{{ asset('img/steam-96.webp') }}" alt="" {{ $attributes->class('dark:invert') }}>
         @break
     @case('twitch')
         <img src="{{ asset('img/TwitchLogo.png') }}" alt="" {{ $attributes }}>

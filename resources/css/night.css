@@ -1,0 +1,119 @@
+/*
+ * Night vision. The bear has swallowed the light and every colour with it: the page is dark, and the
+ * only colour left is the bear's own green. "night" is on the <html> element (NightVision.js puts it
+ * there before anything is drawn), next to the "dark" that Flux goes by. The admin area has its own
+ * light/dark setting and never gets "night". Printing uses the colours of the day.
+ */
+@media screen {
+    .night {
+        color-scheme: dark;
+
+        --color-paper: #0a0f0b;
+        --color-sand: #111812;
+        --color-sand-dark: #1b251d;
+        --color-ink: #d5e5d1;
+        --color-azuki: #50e028;
+        /* For hovering, so away from the background: lighter here, where it is darker by day. */
+        --color-azuki-dark: #8df06f;
+
+        /* More is brighter. Checked like the ones for the day. */
+        --color-heat-1: #215c1a;
+        --color-heat-2: #2f8a22;
+        --color-heat-3: #45c42b;
+        --color-heat-4: #a4f78c;
+
+        /* Behind the banners of the project cards, which bring their own tint. */
+        --project-cover: #18221a;
+
+        /* Messages that something went right or wrong. */
+        --color-green-700: #8df06f;
+        --color-red-700: #ff9d92;
+    }
+}
+
+.night .bg-fog {
+    background-color: #040604;
+    background-image:
+        radial-gradient(22% 16% at 18% 22%, rgb(80 224 40 / 0.09), transparent 70%),
+        radial-gradient(16% 26% at 86% 70%, rgb(80 224 40 / 0.07), transparent 70%),
+        radial-gradient(30% 20% at 60% 6%, rgb(160 200 150 / 0.09), transparent 70%),
+        linear-gradient(170deg, #070b07, #030503 60%, #060a06);
+}
+
+.night .bg-hero-fog {
+    background-image:
+        radial-gradient(38% 50% at 72% 52%, rgb(80 224 40 / 0.13), transparent 70%),
+        radial-gradient(30% 30% at 15% 85%, rgb(80 224 40 / 0.04), transparent 70%);
+}
+
+/* The dot print becomes the lines of a screen, and the edges of the view fall away. */
+.night .grain::before {
+    background-image:
+        radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45)),
+        repeating-linear-gradient(to bottom, rgb(80 224 40 / 0.045) 0 1px, transparent 1px 3px);
+    background-size: auto;
+    mix-blend-mode: normal;
+}
+
+/* The bear glows from what it ate: by day its ghost is a grey shadow, by night it is light. */
+.night .bear-ghost {
+    filter: blur(38px) saturate(1.5);
+    opacity: 0.55;
+}
+
+/* In a layer, so a bear with a filter of its own (asleep on the station page) keeps that. */
+@layer components {
+    .night [data-bear]:not(.bear-ghost) {
+        filter: drop-shadow(0 0 10px rgb(80 224 40 / 0.45));
+    }
+}
+
+.night .hud-scan {
+    background: linear-gradient(to bottom, transparent, rgb(80 224 40 / 0.08) 50%, transparent);
+}
+
+.night .scenes-on [data-scene]::after {
+    background: #000;
+}
+
+.night .card-lift:hover {
+    box-shadow: 0 0 28px -10px rgb(80 224 40 / 0.5);
+}
+
+/* Cover art as seen through the goggles; pointing at it gives the colour back for a moment. */
+.night .dither > img {
+    filter: grayscale(1) contrast(1.1) brightness(0.8) sepia(1) hue-rotate(58deg) saturate(1.6);
+}
+
+.night a:hover .dither > img,
+.night a:focus-visible .dither > img {
+    filter: none;
+}
+
+/* The drawing board behind the car on the Garage page. */
+.night .garage-stage {
+    background-image:
+        radial-gradient(60% 60% at 50% 45%, rgb(80 224 40 / 0.1), transparent 75%),
+        linear-gradient(rgb(80 224 40 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(80 224 40 / 0.07) 1px, transparent 1px);
+}
+
+.night .file-prose pre {
+    background: #040604;
+    color: var(--color-ink);
+    outline: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+}
+
+.night .copy-code {
+    background: #263328;
+    color: var(--color-ink);
+}
+
+.night .copy-code:is(:hover, :focus-visible) {
+    background: var(--color-azuki);
+    color: var(--color-paper);
+}
+
+.night dialog::backdrop {
+    background: rgb(0 0 0 / 0.65);
+}

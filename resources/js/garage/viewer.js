@@ -19,9 +19,13 @@ import { runningParts } from './running';
 import { LOOKS } from './shapes';
 import { trimParts } from './trim';
 
-const INK = '#141414';
-const ACTIVE = '#b3201c'; // The part being looked at.
-const LINKED = '#d08a35'; // Other parts linked to the same fault.
+/** Colours that go with the page, by day and with night vision on (see night.css). */
+const PALETTES = {
+    day: { ink: '#141414', faded: '#3c4a44', active: '#b3201c', linked: '#d08a35' },
+    night: { ink: '#d5e5d1', faded: '#a9cfa8', active: '#50e028', linked: '#d08a35' },
+};
+const page = document.documentElement;
+const paletteOfThePage = () => PALETTES[page.classList.contains('night') ? 'night' : 'day'];
 
 /** Camera positions: what to look at, how much to fit in, and where from. */
 const VIEWS = {
@@ -33,16 +37,17 @@ const VIEWS = {
     under: { centre: [-0.05, 0.35, 0], radius: 2.35, from: [0, -1, 0.16] },
 };
 
-/** How each state changes a surface. */
+/** How each state changes a surface: "active" is the part being looked at, "linked" the others with the same fault. */
 const STATES = {
     normal: { line: 0.32 },
-    xray: { colour: '#3c4a44', opacity: 0.085, line: 0.3 },
-    ghost: { colour: '#3c4a44', opacity: 0.02, line: 0.055 },
-    linked: { colour: LINKED, line: 0.5 },
-    active: { colour: ACTIVE, glow: 0.35, line: 0.7 },
+    xray: { colour: 'faded', opacity: 0.085, line: 0.3 },
+    ghost: { colour: 'faded', opacity: 0.02, line: 0.055 },
+    linked: { colour: 'linked', line: 0.5 },
+    active: { colour: 'active', glow: 0.35, line: 0.7 },
 };
 
 const materials = new Map();
+let palette = paletteOfThePage();
 
 function surface(look, state) {
     const key = `${look}:${state}`;
@@ -51,10 +56,10 @@ function surface(look, state) {
         const style = STATES[state];
         const alpha = style.opacity ?? (state === 'normal' ? opacity : 1);
         materials.set(key, new MeshStandardMaterial({
-            color: style.colour ?? colour,
+            color: style.colour ? palette[style.colour] : colour,
             metalness: style.colour ? 0.1 : metalness,
             roughness: style.colour ? 0.6 : roughness,
-            emissive: style.glow ? style.colour : '#000000',
+            emissive: style.glow ? palette[style.colour] : '#000000',
             emissiveIntensity: style.glow ?? 0,
             transparent: alpha < 1,
             opacity: alpha,
@@ -72,9 +77,23 @@ function surface(look, state) {
 function outline(state) {
     const key = `line:${state}`;
     if (!materials.has(key)) {
-        materials.set(key, new LineBasicMaterial({ color: INK, transparent: true, opacity: STATES[state].line, depthWrite: false }));
+        materials.set(key, new LineBasicMaterial({ color: palette.ink, transparent: true, opacity: STATES[state].line, depthWrite: false }));
     }
     return materials.get(key);
+}
+
+/** Give everything that has been drawn so far the colours of the other palette. */
+function repaint() {
+    palette = paletteOfThePage();
+
+    materials.forEach((material, key) => {
+        const [look, state] = key.split(':');
+        if (look === 'line') return material.color.set(palette.ink);
+
+        const { colour, glow } = STATES[state];
+        if (colour) material.color.set(palette[colour]);
+        if (glow) material.emissive.set(palette[colour]);
+    });
 }
 
 /** Join shapes into one geometry, keeping only what every shape has. */
@@ -146,7 +165,9 @@ export function createViewer(stage, { systems, onPick, onHover }) {
     sun.position.set(3, 6, 4);
     scene.add(sun);
 
-    const floor = new GridHelper(9, 18, INK, INK);
+    // The lines take the colour of their material, so they can change with the page.
+    const floor = new GridHelper(9, 18, '#ffffff', '#ffffff');
+    floor.material.color.set(palette.ink);
     floor.material.transparent = true;
     floor.material.opacity = 0.09;
     floor.material.depthWrite = false;
@@ -187,6 +208,14 @@ export function createViewer(stage, { systems, onPick, onHover }) {
     };
     new ResizeObserver(resize).observe(stage);
     resize();
+
+    // Night vision was switched on or off.
+    new MutationObserver(() => {
+        if (palette === paletteOfThePage()) return;
+        repaint();
+        floor.material.color.set(palette.ink);
+        draw();
+    }).observe(page, { attributeFilter: ['class'] });
 
     const isShown = (id) => {
         if (state.focus.has(id)) return true;
