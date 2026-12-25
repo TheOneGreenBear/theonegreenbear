@@ -10,10 +10,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { bodyParts } from './body';
+import { cabinParts } from './cabin';
 import { detailParts } from './details';
+import { fittingsParts } from './fittings';
 import { placed } from './layout';
 import { mechanicalParts } from './mechanics';
+import { runningParts } from './running';
 import { LOOKS } from './shapes';
+import { trimParts } from './trim';
 
 const INK = '#141414';
 const ACTIVE = '#b3201c'; // The part being looked at.
@@ -148,7 +152,11 @@ export function createViewer(stage, { systems, onPick, onHover }) {
     floor.material.depthWrite = false;
     scene.add(floor);
 
-    const parts = new Map(Object.entries(placed({ ...bodyParts, ...mechanicalParts, ...detailParts })).map(([id, build]) => [id, buildPart(id, build)]));
+    const builders = {
+        ...placed({ ...bodyParts, ...mechanicalParts, ...detailParts }),
+        ...trimParts, ...cabinParts, ...fittingsParts, ...runningParts,
+    };
+    const parts = new Map(Object.entries(builders).map(([id, build]) => [id, buildPart(id, build)]));
     parts.forEach((part) => scene.add(part.group));
 
     // ------------------------------------------------------------------------------ Drawing
