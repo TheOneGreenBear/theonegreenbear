@@ -13,6 +13,7 @@
       'spotify' => ['Spotify', 'spotify'],
       'gym' => ['Gym', 'gym'],
       'garage' => ['Garage', 'garage'],
+      'debrief' => ['Debrief', 'debrief'],
       'uses' => ['Uses', 'uses'],
       ...(\App\Models\Setting::get('station.enabled') ? ['station' => ['Station', 'station']] : []),
       'guestbook' => ['Guestbook', 'guestbook'],
