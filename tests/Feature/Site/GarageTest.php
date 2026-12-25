@@ -71,9 +71,10 @@ test('parts show their Jaguar numbers and can be found by them', function () {
         ->assertSeeInOrder(['data-numbers="C2S43999', 'id="part-oil-filter"', 'Jaguar part numbers', 'C2S43999', 'give the seller your VIN'], escape: false);
 });
 
-test('parts show the work already done on this car', function () {
+test('parts show the work done on this car and the numbers read off it', function () {
     $this->get(route('garage'))
-        ->assertSeeInOrder(['id="part-timing-belt"', 'Done on this car', 'Replaced in June 2021.'], escape: false);
+        ->assertSeeInOrder(['id="part-timing-belt"', 'Done on this car', 'Replaced in June 2021.'], escape: false)
+        ->assertSeeInOrder(['id="part-pas-pump"', 'Number on this car', '9X23-3A696-AA'], escape: false);
 });
 
 test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {

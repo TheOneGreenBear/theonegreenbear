@@ -182,12 +182,14 @@
                                     <dd class="mt-1">{{ $text }}</dd>
                                 </div>
                             @endforeach
-                            @isset($part['done'])
-                                <div class="border-l-4 border-ink pl-3">
-                                    <dt class="{{ $small }} text-ink/60">{{ __('Done on this car') }}</dt>
-                                    <dd class="mt-1">{{ $part['done'] }}</dd>
-                                </div>
-                            @endisset
+                            @foreach ([__('Done on this car') => $part['done'] ?? null, __("Number on this car's part") => $part['marked'] ?? null] as $term => $text)
+                                @isset($text)
+                                    <div class="border-l-4 border-ink pl-3">
+                                        <dt class="{{ $small }} text-ink/60">{{ $term }}</dt>
+                                        <dd class="mt-1">{{ $text }}</dd>
+                                    </div>
+                                @endisset
+                            @endforeach
                             @foreach ($part['specs'] ?? [] as $spec)
                                 <div class="border-l-4 border-ink/25 pl-3">
                                     <dt class="{{ $small }} text-ink/60">{{ $spec['label'] }}</dt>

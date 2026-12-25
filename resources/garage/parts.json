@@ -692,7 +692,7 @@
     "fuel-filter": {
         "system": "fuel",
         "name": "Fuel filter",
-        "where": "Top of the engine, under the engine cover.",
+        "where": "Front of the engine on the passenger side, behind the power steering pump.",
         "does": "Keeps dirt and water away from the high-pressure pump.",
         "signs": "Low power, stalling and rail pressure codes. The system needs priming after a change.",
         "done": "Replaced."
@@ -737,7 +737,8 @@
         "name": "Fuel pipes",
         "where": "Under the car, from the tank to the engine.",
         "does": "Carry fuel there and back.",
-        "signs": "Wet patches, a diesel smell, or air bubbles in the supply."
+        "signs": "Wet patches, a diesel smell, or air bubbles in the supply.",
+        "marked": "CX23-9J280-EF, on the hoses by the fuel filter"
     },
     "injector-seals": {
         "system": "fuel",
@@ -934,7 +935,7 @@
     "alternator": {
         "system": "electrical",
         "name": "Alternator",
-        "where": "Front of the engine, driven by the auxiliary belt.",
+        "where": "Front of the engine on the passenger side, below the power steering pump. The auxiliary belt drives it.",
         "does": "Charges the battery.",
         "signs": "Battery light, dim lights or a flat battery."
     },
@@ -983,7 +984,7 @@
     "fusebox-boot": {
         "system": "electrical",
         "name": "Boot fuse box",
-        "where": "Behind a panel on the right-hand side of the boot.",
+        "where": "Behind the side lining on the driver's side of the boot, near the back.",
         "does": "Fuses for the rear of the car and the main battery feeds.",
         "signs": "Damp from boot leaks."
     },
@@ -1011,7 +1012,7 @@
     "washer-pump": {
         "system": "electrical",
         "name": "Washer pump and bottle",
-        "where": "In the washer bottle. The filler is at the back of the engine bay, on the driver's side.",
+        "where": "Behind the front wheel on the driver's side, inside the wing. The filler is at the back of the engine bay.",
         "does": "Pumps screenwash to the jets.",
         "signs": "A leaking pump is reported to let fluid travel along the wiring into the cabin.",
         "specs": [
@@ -1226,7 +1227,7 @@
     "gearbox-sump": {
         "system": "drivetrain",
         "name": "Gearbox sump and filter",
-        "where": "Bottom of the gearbox.",
+        "where": "Bottom of the gearbox. Black plastic with cooling ribs.",
         "does": "Holds the gearbox fluid.",
         "signs": "Leaks and old, dark fluid. The level has to be set at an exact fluid temperature."
     },
@@ -1283,7 +1284,7 @@
     "gearbox-connector": {
         "system": "drivetrain",
         "name": "Gearbox plug and sleeve",
-        "where": "Side of the gearbox.",
+        "where": "Driver's side of the gearbox.",
         "does": "Takes the wiring through the gearbox case.",
         "signs": "Oil leaking through the plug is a worn sleeve seal."
     },
@@ -1494,7 +1495,8 @@
         "name": "Rear springs and dampers",
         "where": "Rear corners.",
         "does": "Hold up and control the back of the car.",
-        "signs": "Knocks from the back, a low corner or oil leaks."
+        "signs": "Knocks from the back, a low corner or oil leaks.",
+        "done": "Replaced as complete units, spring and damper together. Not a Jaguar make."
     },
     "rear-arms": {
         "system": "suspension",
@@ -1508,7 +1510,8 @@
         "name": "Front and rear subframes",
         "where": "Under the engine and under the rear axle.",
         "does": "Carry the suspension and steering.",
-        "signs": "Worn bushes clunk. Rust matters here."
+        "signs": "Worn bushes clunk. Rust matters here.",
+        "done": "Rear subframe rust converted, then protected."
     },
     "wheel-hubs": {
         "system": "suspension",
@@ -1544,9 +1547,10 @@
     "pas-pump": {
         "system": "suspension",
         "name": "Power steering pump",
-        "where": "Front of the engine, driven by the auxiliary belt.",
+        "where": "Front of the engine on the passenger side, near the top. The auxiliary belt drives it.",
         "does": "Supplies pressure to the steering.",
-        "signs": "A groan at full lock usually means low fluid."
+        "signs": "A groan at full lock usually means low fluid.",
+        "marked": "9X23-3A696-AA"
     },
     "wheel-nuts": {
         "system": "suspension",
@@ -2073,7 +2077,7 @@
     "water-in-fuel-sensor": {
         "system": "fuel",
         "name": "Water in fuel sensor",
-        "where": "In the fuel filter, under the engine cover.",
+        "where": "In the fuel filter.",
         "does": "Warns you when water has collected in the filter.",
         "signs": "The message WATER IN FUEL. Have the filter drained soon, because water wrecks the pump and injectors."
     },
@@ -2290,7 +2294,7 @@
     "rear-top-mounts": {
         "system": "suspension",
         "name": "Rear damper top mounts",
-        "where": "Top of each rear damper.",
+        "where": "Top of each rear damper. The four nuts are inside the boot, behind the side lining.",
         "does": "Join the rear damper to the body.",
         "signs": "A knock from the back over small bumps."
     },
@@ -2374,8 +2378,30 @@
     "audio-amplifier": {
         "system": "electrical",
         "name": "Audio amplifier",
-        "where": "In the boot, behind the side lining, if fitted. The exact spot isn't confirmed.",
+        "where": "Driver's side of the boot, behind the lining, next to the fuse box. It's the black box with fins, but its label isn't visible, so this isn't certain.",
         "does": "Powers the speakers.",
         "signs": "No sound from any speaker while the screen still works. Check its fuse and look for damp."
+    },
+    "subframe-brace": {
+        "system": "suspension",
+        "name": "Rear subframe brace",
+        "where": "Across the car in front of the rear subframe, under the exhaust.",
+        "does": "A flat steel bar that ties the two sides of the subframe together.",
+        "signs": "Surface rust is common. A loose or rusted-through bar can clunk."
+    },
+    "boot-power-box": {
+        "system": "electrical",
+        "name": "Boot power box",
+        "where": "Driver's side of the boot, behind the lining, above the wheel arch.",
+        "does": "Shares out battery power through the thick red cables.",
+        "signs": "Heat marks, or a cable that moves. Disconnect the battery before touching it."
+    },
+    "gateway-module": {
+        "system": "electrical",
+        "name": "Gateway module",
+        "where": "Driver's side of the boot, behind the lining, above the finned box. Its label says GWM.",
+        "does": "Passes messages between the car's control units.",
+        "signs": "Several unrelated warnings at once. Check the battery and look for damp first.",
+        "marked": "CX23-14F681-AE"
     }
 }
