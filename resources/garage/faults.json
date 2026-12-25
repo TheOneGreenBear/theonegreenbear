@@ -1043,6 +1043,12 @@
                 "fix": "Replace the arm or bush, then have the wheels aligned."
             },
             {
+                "part": "banana-arms",
+                "title": "Check the banana arms",
+                "how": "Lever between the curved lower arm and the subframe and look for torn rubber in the big bush. Check the joint at the wheel end for play.",
+                "fix": "Replace them in pairs, then have the wheels aligned."
+            },
+            {
                 "part": "front-struts",
                 "title": "Check the front springs and dampers",
                 "how": "Look for a snapped coil, often at the very bottom, and oil down the damper.",

@@ -3,8 +3,10 @@
 // driver's side, the inlet, coolant tank and air filter on the passenger side. The engine and gearbox are
 // drawn where layout.js finds them, so their coordinates here aren't where they end up.
 
+import { CatmullRomCurve3, Vector3 } from 'three';
+
 import { AXLE, WHEEL_RADIUS } from './body';
-import { ball, belt, bolts, box, coil, cyl, pipe, piece, ring, turned } from './shapes';
+import { ball, belt, bolts, box, coil, cyl, piece, pipe, ring, sheet, turned } from './shapes';
 
 const SIDES = [1, -1];
 const CYLINDERS = [1.58, 1.46, 1.34, 1.22]; // x of each cylinder, number 1 at the front.
@@ -17,6 +19,24 @@ const AUX = { x: 1.725, crank: [0, CRANK, 0.075], alternator: [-0.255, 0.5, 0.03
 const pulley = (look, [z, y, r], x, width) => cyl(look, r, width, 'x', [x + width / 2, y, z]);
 const corners = (callback) => Object.entries(AXLE).flatMap(([axle, x]) => SIDES.map((s) => callback(axle, x, s)));
 const plugs = (z, y) => CYLINDERS.map((x) => [x, y, z]);
+
+/**
+ * A forged arm along [x, y, z, width] points: an I-beam lying flat, `h` high, with a pocket along the top and bottom.
+ * Each face is its own sheet so the edges stay sharp.
+ */
+const forged = (points, h, s) => {
+    const curve = new CatmullRomCurve3(points.map(([x, y, z]) => new Vector3(x, y, z)), false, 'catmullrom', 0.5);
+    const outline = [[-1, 1], [-0.68, 1], [-0.6, 0.3], [0.6, 0.3], [0.68, 1], [1, 1], [1, -1], [0.68, -1], [0.6, -0.3], [-0.6, -0.3], [-0.68, -1], [-1, -1]];
+    return outline.map((from, i) => sheet('alloy', (u, v) => {
+        const [across, up] = v ? outline[(i + 1) % outline.length] : from;
+        const [p, d] = [curve.getPoint(u), curve.getTangent(u)];
+        const at = u * (points.length - 1);
+        const j = Math.min(Math.floor(at), points.length - 2);
+        const w = (points[j][3] + (points[j + 1][3] - points[j][3]) * (at - j)) / 2;
+        const flat = Math.hypot(d.x, d.z);
+        return [p.x + (d.z / flat) * across * w, p.y + (up * h) / 2, (p.z - (d.x / flat) * across * w) * s];
+    }, 22, 1));
+};
 
 const disc = (x, s, r) => piece([0, 0, 0.42 * s],
     cyl('steel', r, 0.026, 'z', [x, WHEEL_RADIUS, 0.735 * s], r, 48), ring('dark', r * 0.98, 0.004, 'z', [x, WHEEL_RADIUS, 0.735 * s]),
@@ -244,8 +264,14 @@ export const mechanicalParts = {
     'front-struts': () => SIDES.map((s) => damper(AXLE.front, s, [0.3, 0.8], 0.04)),
     'rear-dampers': () => SIDES.map((s) => damper(AXLE.rear - 0.08, s, [0.3, 0.76], 0.06)),
     'front-arms': () => SIDES.map((s) => piece([0, -0.18, 0.25 * s],
-        pipe('alloy', 0.017, [[1.5, 0.23, 0.68 * s], [1.46, 0.23, 0.5 * s], [1.4, 0.24, 0.34 * s]]), pipe('alloy', 0.017, [[1.5, 0.23, 0.68 * s], [1.62, 0.235, 0.52 * s], [1.72, 0.25, 0.4 * s]]),
+        forged([[1.5, 0.232, 0.665, 0.036], [1.478, 0.233, 0.58, 0.05], [1.44, 0.236, 0.45, 0.044], [1.4, 0.24, 0.362, 0.036]], 0.03, s), cyl('alloy', 0.024, 0.034, 'y', [1.5, 0.232, 0.675 * s]), cyl('alloy', 0.034, 0.036, 'x', [1.4, 0.24, 0.34 * s]),
         pipe('alloy', 0.013, [[1.5, 0.6, 0.66 * s], [1.43, 0.61, 0.56 * s], [1.38, 0.62, 0.52 * s]]), pipe('alloy', 0.013, [[1.5, 0.6, 0.66 * s], [1.57, 0.61, 0.56 * s], [1.62, 0.62, 0.52 * s]]))),
+    // The curved lower arms, drawn from a picture of a pair. They run forward from the hub carrier to a big bush on the
+    // subframe, and bow inwards so the tyre clears them on full lock.
+    'banana-arms': () => SIDES.map((s) => piece([0.16, -0.2, 0.25 * s],
+        forged([[1.557, 0.232, 0.642, 0.028], [1.558, 0.231, 0.604, 0.034], [1.568, 0.23, 0.55, 0.042], [1.599, 0.229, 0.497, 0.042], [1.648, 0.228, 0.464, 0.036], [1.702, 0.228, 0.446, 0.034]], 0.026, s),
+        cyl('alloy', 0.021, 0.03, 'y', [1.556, 0.232, 0.65 * s]), cyl('rubber', 0.016, 0.037, 'y', [1.556, 0.232, 0.65 * s]), cyl('steel', 0.007, 0.05, 'y', [1.556, 0.236, 0.65 * s], 0.007, 12),
+        cyl('alloy', 0.039, 0.036, 'y', [1.73, 0.228, 0.435 * s], 0.039, 36))),
     'rear-arms': () => SIDES.map((s) => piece([0, -0.18, 0.25 * s],
         box('alloy', [0.1, 0.035, 0.36], [-1.48, 0.235, 0.5 * s], 0.012), pipe('alloy', 0.012, [[-1.3, 0.25, 0.66 * s], [-1.26, 0.255, 0.32 * s]]), pipe('alloy', 0.013, [[-1.41, 0.52, 0.65 * s], [-1.36, 0.53, 0.4 * s]]),
         [[-1.48, 0.235, 0.33], [-1.26, 0.255, 0.32], [-1.36, 0.53, 0.4]].map(([x, y, z]) => cyl('rubber', 0.024, 0.045, 'x', [x, y, z * s])))),
@@ -254,7 +280,9 @@ export const mechanicalParts = {
         piece([-0.12, -0.25, 0], pipe('dark', 0.01, [[-1.5, 0.36, 0.6], [-1.66, 0.38, 0.5], [-1.68, 0.4, 0.3], [-1.68, 0.4, -0.3], [-1.66, 0.38, -0.5], [-1.5, 0.36, -0.6]]), SIDES.map((s) => box('rubber', [0.035, 0.035, 0.035], [-1.68, 0.4, 0.28 * s], 0.01))),
     ],
     subframes: () => [
-        piece([0, -0.35, 0], box('dark', [0.09, 0.06, 0.78], [1.72, 0.22, 0], 0.02), box('dark', [0.09, 0.06, 0.7], [1.36, 0.215, 0], 0.02), SIDES.map((s) => box('dark', [0.42, 0.06, 0.08], [1.54, 0.225, 0.34 * s], 0.02)), bolts(SIDES.flatMap((s) => [[1.72, 0.255, 0.36 * s], [1.36, 0.25, 0.32 * s]]), 'y', 0.013)),
+        piece([0, -0.35, 0], box('dark', [0.09, 0.06, 0.78], [1.72, 0.22, 0], 0.02), box('dark', [0.09, 0.06, 0.7], [1.36, 0.215, 0], 0.02), SIDES.map((s) => box('dark', [0.42, 0.06, 0.08], [1.54, 0.225, 0.34 * s], 0.02)), bolts(SIDES.flatMap((s) => [[1.72, 0.255, 0.36 * s], [1.36, 0.25, 0.32 * s]]), 'y', 0.013),
+            // The plates the big bush of each banana arm bolts between.
+            SIDES.flatMap((s) => [0.2, 0.2565].map((y) => box('dark', [0.075, 0.007, 0.1], [1.73, y, 0.415 * s], 0.003)))),
         piece([0, -0.35, 0], box('dark', [0.07, 0.07, 0.76], [-1.2, 0.27, 0], 0.02), box('dark', [0.07, 0.07, 0.76], [-1.66, 0.27, 0], 0.02), SIDES.map((s) => box('dark', [0.5, 0.06, 0.07], [-1.43, 0.27, 0.32 * s], 0.02)), bolts(SIDES.flatMap((s) => [[-1.2, 0.31, 0.35 * s], [-1.66, 0.31, 0.35 * s]]), 'y', 0.013)),
     ],
     'steering-rack': () => [piece([0.12, -0.2, 0], cyl('alloy', 0.026, 0.5, 'z', [1.68, 0.3, 0]), cyl('alloy', 0.03, 0.09, 'y', [1.68, 0.34, 0.2]), bolts(SIDES.map((s) => [1.715, 0.3, 0.16 * s]), 'x', 0.01))],

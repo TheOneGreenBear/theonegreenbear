@@ -1193,6 +1193,23 @@
             ]
         }
     ],
+    "banana-arms": [
+        {
+            "name": "Curved arm",
+            "number": "C2Z10052",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "Sellers list two numbers for this arm, so ask which one fits your VIN"
+        },
+        {
+            "name": "Curved arm, either side",
+            "number": "C2P17091",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
     "rear-dampers": [
         {
             "name": "Damper",
@@ -1342,6 +1359,14 @@
                 "Rimmer Bros",
                 "British Parts",
                 "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Big bush in the banana arm",
+            "number": "C2Z5119",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
             ]
         }
     ],
@@ -1833,7 +1858,7 @@
     ],
     "electric-heater": [
         {
-            "name": "Electric heater",
+            "name": "Auxiliary heater",
             "number": "C2Z31763",
             "sellers": [
                 "Rimmer Bros"
