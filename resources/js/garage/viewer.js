@@ -10,9 +10,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { bodyParts } from './body';
+import { cabinParts } from './cabin';
 import { detailParts } from './details';
+import { fittingsParts } from './fittings';
+import { placed } from './layout';
 import { mechanicalParts } from './mechanics';
+import { runningParts } from './running';
 import { LOOKS } from './shapes';
+import { trimParts } from './trim';
 
 const INK = '#141414';
 const ACTIVE = '#b3201c'; // The part being looked at.
@@ -21,7 +26,7 @@ const LINKED = '#d08a35'; // Other parts linked to the same fault.
 /** Camera positions: what to look at, how much to fit in, and where from. */
 const VIEWS = {
     car: { centre: [-0.05, 0.62, 0], radius: 2.35, from: [0.85, 0.42, 1] },
-    engine: { centre: [1.45, 0.6, 0], radius: 0.66, from: [0.6, 0.95, 0.75] },
+    engine: { centre: [1.68, 0.6, 0], radius: 0.66, from: [0.6, 0.95, 0.75] },
     front: { centre: [1.2, 0.6, 0], radius: 1.35, from: [1, 0.22, 0.12] },
     side: { centre: [-0.05, 0.65, 0], radius: 2.35, from: [0, 0.12, 1] },
     rear: { centre: [-1.5, 0.55, 0], radius: 1.35, from: [-1, 0.45, 0.7] },
@@ -147,7 +152,11 @@ export function createViewer(stage, { systems, onPick, onHover }) {
     floor.material.depthWrite = false;
     scene.add(floor);
 
-    const parts = new Map(Object.entries({ ...bodyParts, ...mechanicalParts, ...detailParts }).map(([id, build]) => [id, buildPart(id, build)]));
+    const builders = {
+        ...placed({ ...bodyParts, ...mechanicalParts, ...detailParts }),
+        ...trimParts, ...cabinParts, ...fittingsParts, ...runningParts,
+    };
+    const parts = new Map(Object.entries(builders).map(([id, build]) => [id, buildPart(id, build)]));
     parts.forEach((part) => scene.add(part.group));
 
     // ------------------------------------------------------------------------------ Drawing

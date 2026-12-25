@@ -14,7 +14,9 @@
             "amps": 30,
             "colour": "green",
             "circuit": "Headlight washer pump",
-            "parts": []
+            "parts": [
+                "headlight-washers"
+            ]
         },
         {
             "fuse": "F7",
@@ -266,7 +268,9 @@
             "amps": 20,
             "colour": "yellow",
             "circuit": "Left rear door",
-            "parts": []
+            "parts": [
+                "door-modules"
+            ]
         },
         {
             "fuse": "F9",
@@ -287,7 +291,9 @@
             "amps": 20,
             "colour": "yellow",
             "circuit": "Right rear door",
-            "parts": []
+            "parts": [
+                "door-modules"
+            ]
         },
         {
             "fuse": "F15",
@@ -424,6 +430,7 @@
             "colour": "orange",
             "circuit": "Audio amplifier",
             "parts": [
+                "audio-amplifier",
                 "speakers"
             ]
         },
@@ -464,7 +471,9 @@
             "amps": 25,
             "colour": "clear",
             "circuit": "Driver's door module",
-            "parts": []
+            "parts": [
+                "door-modules"
+            ]
         },
         {
             "fuse": "F18",
@@ -492,7 +501,9 @@
             "amps": 25,
             "colour": "clear",
             "circuit": "Driver's door module",
-            "parts": []
+            "parts": [
+                "door-modules"
+            ]
         },
         {
             "fuse": "F28",

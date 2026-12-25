@@ -115,7 +115,7 @@
                                     </summary>
                                     <ul class="pb-3">
                                         @foreach ($group as $key => $part)
-                                            <li><a href="#part-{{ $key }}" data-part-link="{{ $key }}" data-system="{{ $system }}" data-name="{{ $part['name'] }}" class="block py-1.5 pl-3 text-ink/75 transition hover:text-azuki">{{ $part['name'] }}</a></li>
+                                            <li><a href="#part-{{ $key }}" data-part-link="{{ $key }}" data-system="{{ $system }}" data-name="{{ $part['name'] }}" data-numbers="{{ implode(' ', array_column($numbers[$key] ?? [], 'number')) }}" class="block py-1.5 pl-3 text-ink/75 transition hover:text-azuki">{{ $part['name'] }}</a></li>
                                         @endforeach
                                     </ul>
                                 </details>
@@ -182,6 +182,14 @@
                                     <dd class="mt-1">{{ $text }}</dd>
                                 </div>
                             @endforeach
+                            @foreach ([__('Done on this car') => $part['done'] ?? null, __("Number on this car's part") => $part['marked'] ?? null] as $term => $text)
+                                @isset($text)
+                                    <div class="border-l-4 border-ink pl-3">
+                                        <dt class="{{ $small }} text-ink/60">{{ $term }}</dt>
+                                        <dd class="mt-1">{{ $text }}</dd>
+                                    </div>
+                                @endisset
+                            @endforeach
                             @foreach ($part['specs'] ?? [] as $spec)
                                 <div class="border-l-4 border-ink/25 pl-3">
                                     <dt class="{{ $small }} text-ink/60">{{ $spec['label'] }}</dt>
@@ -222,6 +230,23 @@
                         @if (isset($part['specs']) || isset($fuses[$key]) || isset($fusesByPart[$key]))
                             <p class="mt-3 text-[11px] text-ink/60">{{ __("Figures and fuses are from Jaguar's XF handbook (JJM 10 02 40 132). Check them against the one in your car.") }}</p>
                         @endif
+                        @isset($numbers[$key])
+                            <table class="mt-6 w-full text-left text-xs">
+                                <caption class="{{ $small }} pb-2 text-left text-ink/60">{{ __('Jaguar part numbers') }}</caption>
+                                <thead class="sr-only">
+                                    <tr><th scope="col">{{ __('Part') }}</th><th scope="col">{{ __('Number') }}</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-dashed divide-ink/15 border-y border-ink/15">
+                                    @foreach ($numbers[$key] as $number)
+                                        <tr class="align-top">
+                                            <th scope="row" class="py-2 pr-3 font-normal">{{ $number['name'] }}@isset($number['note'])<span class="block text-ink/60">{{ $number['note'] }}</span>@endisset</th>
+                                            <td class="whitespace-nowrap py-2 text-right">{{ $number['number'] }}<span class="block text-ink/60">{{ trans_choice('{1} :count seller|[2,*] :count sellers', count($number['sellers'])) }}</span></td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                            <p class="mt-3 text-[11px] text-ink/60">{{ __('Numbers are from parts sellers that list them for the 2.2 diesel, not from Jaguar. Later numbers can replace these, so give the seller your VIN before you order.') }}</p>
+                        @endisset
                         @if ($faultsByPart[$key]->isNotEmpty())
                             <h3 class="{{ $small }} mt-6 text-ink/60">{{ __('Faults that check this part') }}</h3>
                             <ul class="mt-2 divide-y divide-dashed divide-ink/15 border-y border-ink/15">
@@ -239,7 +264,7 @@
 
         <aside class="mt-12 border-t border-ink/15 pt-6 font-mono text-xs leading-relaxed text-ink/70">
             <h2 class="{{ $small }} text-ink">{{ __('Before you pick up a spanner') }}</h2>
-            <p class="mt-2 max-w-3xl">{{ __("The model is drawn by hand, not from Jaguar's CAD. The body follows the scale drawings in Jaguar's handbook to a couple of centimetres. The other parts are the right kind of thing in roughly the right place, but sizes, bolt counts and wire routes aren't exact. The turbo and exhaust side of the engine hasn't been checked against the car. Figures shown on a part come from Jaguar's handbook. Use the workshop manual for every other torque figure, and for anything to do with brakes, airbags or fuel.") }}</p>
+            <p class="mt-2 max-w-3xl">{{ __("The model is drawn by hand, not from Jaguar's CAD. The body follows the scale drawings in Jaguar's handbook to a couple of centimetres. The top of the engine bay was placed from a photo of one. The other parts are the right kind of thing in roughly the right place, but sizes, bolt counts and wire routes aren't exact. Most figures shown on a part come from Jaguar's handbook. Use the workshop manual for every other torque figure, and for anything to do with brakes, airbags or fuel.") }}</p>
             <p class="mt-2 max-w-3xl">{{ __('This is a hobby guide with no link to Jaguar. If you are not sure, ask a mechanic.') }}</p>
         </aside>
     </x-glass-panel>

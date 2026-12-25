@@ -19,6 +19,7 @@ class GarageController extends Controller
             'systems' => CarManual::systems(),
             'parts' => $parts,
             'partsBySystem' => $parts->groupBy('system', preserveKeys: true),
+            'numbers' => CarManual::numbers(),
             'fuses' => $fuses,
             // Part key => the fuses that feed it, each with the key of its fuse box.
             'fusesByPart' => $fuses

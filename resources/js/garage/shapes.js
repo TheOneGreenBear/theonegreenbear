@@ -28,6 +28,7 @@ export const LOOKS = {
     rubber: ['#1d1e1f', 0, 0.9],
     plastic: ['#33373a', 0.05, 0.75],
     air: ['#5b7a8c', 0.1, 0.6],
+    coolantFill: ['#d9682c', 0.05, 0.5],
     fuel: ['#b08a3c', 0.35, 0.5],
     coolant: ['#4d8a84', 0.1, 0.6],
     power: ['#c96f2b', 0.1, 0.6],

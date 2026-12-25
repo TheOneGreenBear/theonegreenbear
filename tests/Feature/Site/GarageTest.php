@@ -24,9 +24,9 @@ test('every part belongs to a system and is complete', function () {
 });
 
 test('every part has a shape in the 3d model, and the other way round', function () {
-    $code = file_get_contents(resource_path('js/garage/body.js')).file_get_contents(resource_path('js/garage/mechanics.js'))
-        .file_get_contents(resource_path('js/garage/details.js'));
-    preg_match_all("/^    '?([a-z-]+)'?: (?:\(\) =>|both\(|pads\()/m", $code, $shapes);
+    $files = ['body', 'mechanics', 'details', 'trim', 'cabin', 'fittings', 'running'];
+    $code = implode(PHP_EOL, array_map(fn ($file) => file_get_contents(resource_path("js/garage/{$file}.js")), $files));
+    preg_match_all("/^    '?([a-z-]+)'?: (?:\(\) =>|both\(|pads\(|eachDamper\()/m", $code, $shapes);
 
     expect($shapes[1])->toEqualCanonicalizing(array_keys(CarManual::parts()));
 });
@@ -48,6 +48,33 @@ test('parts show their handbook figures and fuses', function () {
     $this->get(route('garage'))
         ->assertSee('125 Nm (92 lb ft)')
         ->assertSeeInOrder(['id="part-glow-plugs"', 'F18, 60 A (aqua)', 'Engine bay fuse box'], escape: false);
+});
+
+test('part numbers belong to parts that exist and name the sellers that list them', function () {
+    $sellers = ['Rimmer Bros', 'British Parts', 'Jaguar Spares North East'];
+
+    foreach (CarManual::numbers() as $part => $numbers) {
+        expect(CarManual::parts())->toHaveKey($part)
+            ->and(array_unique(array_column($numbers, 'number')))->toHaveCount(count($numbers));
+
+        foreach ($numbers as $number) {
+            expect($number['name'])->not->toBeEmpty()
+                ->and($number['number'])->toMatch('/^[A-Z0-9]{7,8}$/')
+                ->and($number['sellers'])->not->toBeEmpty()
+                ->and(array_diff($number['sellers'], $sellers))->toBeEmpty();
+        }
+    }
+});
+
+test('parts show their Jaguar numbers and can be found by them', function () {
+    $this->get(route('garage'))
+        ->assertSeeInOrder(['data-numbers="C2S43999', 'id="part-oil-filter"', 'Jaguar part numbers', 'C2S43999', 'give the seller your VIN'], escape: false);
+});
+
+test('parts show the work done on this car and the numbers read off it', function () {
+    $this->get(route('garage'))
+        ->assertSeeInOrder(['id="part-timing-belt"', 'Done on this car', 'Replaced in June 2021.'], escape: false)
+        ->assertSeeInOrder(['id="part-pas-pump"', 'Number on this car', '9X23-3A696-AA'], escape: false);
 });
 
 test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {

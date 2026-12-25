@@ -1,0 +1,1594 @@
+{
+    "bonnet-catch": [
+        {
+            "name": "Release cable",
+            "number": "C2Z29301",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "bonnet-struts": [
+        {
+            "name": "Strut",
+            "number": "C2Z3481",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "boot-struts": [
+        {
+            "name": "Strut",
+            "number": "C2Z21500",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "Replaces C2Z2615"
+        }
+    ],
+    "door-seals": [
+        {
+            "name": "Front door opening seal",
+            "number": "C2Z23511",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Rear door opening seal",
+            "number": "C2Z23512",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "boot-seal": [
+        {
+            "name": "Seal",
+            "number": "C2Z8332",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "cam-cover": [
+        {
+            "name": "Cam cover with gasket",
+            "number": "XR858326",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "pistons": [
+        {
+            "name": "Piston, standard size",
+            "number": "C2S52033",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Connecting rods, set of four",
+            "number": "C2S52530",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "sump": [
+        {
+            "name": "Lower sump",
+            "number": "C2Z15921",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "oil-filter": [
+        {
+            "name": "Oil filter",
+            "number": "C2S43999",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Filter cover",
+            "number": "C2S48458",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "timing-belt": [
+        {
+            "name": "Belt, tensioner and idler kit",
+            "number": "JDE35823",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Belt on its own",
+            "number": "C2S44018",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "crank-pulley": [
+        {
+            "name": "Crankshaft bolt",
+            "number": "C2S38252",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "aux-belt": [
+        {
+            "name": "Belt",
+            "number": "C2Z13672",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Tensioner",
+            "number": "C2Z16647",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Idler pulley",
+            "number": "C2Z31973",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "engine-mounts": [
+        {
+            "name": "Mount, two needed",
+            "number": "C2Z13435",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "crank-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2S52527",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "cam-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2S46526",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "oil-pressure-switch": [
+        {
+            "name": "Switch",
+            "number": "C2S46440",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "camshafts": [
+        {
+            "name": "Inlet camshaft",
+            "number": "XR858318",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Exhaust camshaft",
+            "number": "XR858319",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "valves": [
+        {
+            "name": "Inlet valve",
+            "number": "C2S52612",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Valve spring",
+            "number": "C2S43992",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Valve stem seal",
+            "number": "C2S43994",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Spring retainer",
+            "number": "C2S38233",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Collet",
+            "number": "C2S38234",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "head-gasket": [
+        {
+            "name": "Gasket, grade 1",
+            "number": "C2S43973",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "Sold in four grades, ending 973 to 976. Match the old one"
+        }
+    ],
+    "oil-pump": [
+        {
+            "name": "Pump",
+            "number": "C2S52041",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "oil-cooler": [
+        {
+            "name": "Gasket",
+            "number": "C2S44013",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "oil-filler": [
+        {
+            "name": "Filler cap",
+            "number": "XR850002",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Filler pipe",
+            "number": "C2Z16071",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "oil-level-sensor": [
+        {
+            "name": "Level sensor",
+            "number": "AJ812432",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "sump-plug": [
+        {
+            "name": "Drain plug with seal",
+            "number": "AJ813202",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "Replaces AJ83017"
+        }
+    ],
+    "timing-tensioner": [
+        {
+            "name": "Tensioner",
+            "number": "C2S48461",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Idler pulley",
+            "number": "C2S38295",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "maf-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2Z18798",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "turbo": [
+        {
+            "name": "Turbocharger",
+            "number": "C2S52581",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "For cars from 2012 on"
+        },
+        {
+            "name": "Gasket to the manifold",
+            "number": "JDE13609",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "intercooler": [
+        {
+            "name": "Intercooler",
+            "number": "C2Z30770",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Gasket",
+            "number": "C2Z11678",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Straight duct",
+            "number": "C2Z22726",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Angled duct",
+            "number": "C2Z16190",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "boost-hoses": [
+        {
+            "name": "Intercooler hose",
+            "number": "C2Z32115",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Intercooler outlet hose and pipe",
+            "number": "C2Z14278",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "map-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2Z14334",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "throttle-body": [
+        {
+            "name": "Throttle body",
+            "number": "C2Z15660",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "inlet-manifold": [
+        {
+            "name": "Manifold",
+            "number": "XR858327",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "egr-valve": [
+        {
+            "name": "Valve",
+            "number": "AJ811155",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "For the 190 and 200 PS engines"
+        },
+        {
+            "name": "Gasket",
+            "number": "AJ811156",
+            "sellers": [
+                "British Parts"
+            ],
+            "note": "For the 190 and 200 PS engines"
+        }
+    ],
+    "egr-cooler": [
+        {
+            "name": "Cooler",
+            "number": "C2S52516",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "For the 190 and 200 PS engines"
+        }
+    ],
+    "intake-pipe": [
+        {
+            "name": "Pipe",
+            "number": "C2Z16282",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "air-temp-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2Z14371",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "turbo-oil-pipes": [
+        {
+            "name": "Oil feed pipe with bolts and washers",
+            "number": "C2S52457",
+            "sellers": [
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Drain pipe gasket",
+            "number": "C2S52111",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "exhaust-manifold": [
+        {
+            "name": "Manifold",
+            "number": "C2Z31055",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "exhaust-temp-sensors": [
+        {
+            "name": "Sensor with a grey plug",
+            "number": "C2Z13015",
+            "sellers": [
+                "British Parts"
+            ]
+        },
+        {
+            "name": "Sensor",
+            "number": "C2Z13016",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "Match the number on the old one"
+        },
+        {
+            "name": "Sensor",
+            "number": "AJ813038",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "Match the number on the old one"
+        }
+    ],
+    "exhaust-hangers": [
+        {
+            "name": "Rear mounting",
+            "number": "C2C32948",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "fuel-filter": [
+        {
+            "name": "Filter",
+            "number": "AJ811141",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "hp-pump": [
+        {
+            "name": "Pump",
+            "number": "C2S52532",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "Replaces C2S52193"
+        }
+    ],
+    "injectors": [
+        {
+            "name": "Injector",
+            "number": "JDE36716",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "For the 190 and 200 PS engines. Replaces C2S52103"
+        }
+    ],
+    "injector-seals": [
+        {
+            "name": "Set of four washers",
+            "number": "JDE8057",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "Replaces C2S52233"
+        }
+    ],
+    "radiator": [
+        {
+            "name": "Radiator",
+            "number": "C2D38733",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "water-pump": [
+        {
+            "name": "Pump and gasket",
+            "number": "C2S51449",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "thermostat": [
+        {
+            "name": "Thermostat and housing",
+            "number": "C2S44028",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "expansion-tank": [
+        {
+            "name": "Tank",
+            "number": "C2Z29118",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "heater-matrix": [
+        {
+            "name": "Matrix",
+            "number": "C2D10582",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "ac-compressor": [
+        {
+            "name": "Compressor",
+            "number": "C2Z29596",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "condenser": [
+        {
+            "name": "Condenser",
+            "number": "C2Z31742",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "Replaces C2Z9461"
+        }
+    ],
+    "heater-hoses": [
+        {
+            "name": "Hose to coolant rail",
+            "number": "C2Z14288",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "blower-motor": [
+        {
+            "name": "Blower motor, right-hand drive",
+            "number": "C2Z6520",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Speed control module",
+            "number": "C2Z6538",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "pollen-filter": [
+        {
+            "name": "Filter",
+            "number": "C2Z6525",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "evaporator": [
+        {
+            "name": "Evaporator",
+            "number": "C2Z6527",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "ac-pipes": [
+        {
+            "name": "Compressor to condenser",
+            "number": "C2Z13557",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Compressor to evaporator",
+            "number": "C2Z13558",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Condenser to evaporator",
+            "number": "C2Z16279",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "alternator": [
+        {
+            "name": "Alternator",
+            "number": "C2Z31658",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ],
+            "note": "Replaces C2Z17063"
+        }
+    ],
+    "starter": [
+        {
+            "name": "Starter motor",
+            "number": "C2Z13750",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "glow-plugs": [
+        {
+            "name": "Glow plug, four needed",
+            "number": "JDE13601",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "washer-pump": [
+        {
+            "name": "Washer level sensor",
+            "number": "C2S4061",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Windscreen washer pump",
+            "number": "C2Z30987",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Headlight washer pump",
+            "number": "C2D10540",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Washer bottle cap",
+            "number": "C2P5559",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "window-motors": [
+        {
+            "name": "Front right regulator",
+            "number": "C2Z31200",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Front left regulator",
+            "number": "C2Z31201",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Rear right regulator",
+            "number": "C2Z26991",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Rear left regulator",
+            "number": "C2Z26992",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Front right motor",
+            "number": "C2Z17883",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Front left motor",
+            "number": "C2Z17884",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "wiper-motor": [
+        {
+            "name": "Motor and mechanism, right-hand drive",
+            "number": "C2D3545",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "wipers": [
+        {
+            "name": "Pair of blades, right-hand drive",
+            "number": "C2D60831",
+            "sellers": [
+                "British Parts"
+            ],
+            "note": "Replaces C2D49740 and C2D49738"
+        },
+        {
+            "name": "Driver's side arm",
+            "number": "C2D30567",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side arm",
+            "number": "C2D30568",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "outside-temp-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2Z5465",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "parking-sensors": [
+        {
+            "name": "Front outer sensor",
+            "number": "C2Z22810",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "gearbox-sump": [
+        {
+            "name": "Sump pan with filter",
+            "number": "JDE36541",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Eight-speed gearbox only"
+        },
+        {
+            "name": "Gearbox oil, one litre",
+            "number": "JDE26444",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "Eight-speed gearbox only"
+        }
+    ],
+    "cv-boots": [
+        {
+            "name": "Rear gaiter kit, pair",
+            "number": "C2D44390",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "front-calipers": [
+        {
+            "name": "Right caliper",
+            "number": "C2C27282",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "For 326 mm discs"
+        },
+        {
+            "name": "Left caliper",
+            "number": "C2C27284",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "For 326 mm discs"
+        }
+    ],
+    "rear-discs": [
+        {
+            "name": "Rear disc",
+            "number": "C2D61075",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "326 mm. Replaces C2C25339 and C2D26352"
+        }
+    ],
+    "rear-calipers": [
+        {
+            "name": "Right caliper",
+            "number": "C2D35333",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Silver, for 326 mm discs"
+        },
+        {
+            "name": "Left caliper",
+            "number": "C2D35335",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Silver, for 326 mm discs"
+        }
+    ],
+    "wheel-speed-sensors": [
+        {
+            "name": "Front sensor",
+            "number": "C2D47189",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Rear sensor",
+            "number": "C2P15770",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "brake-switch": [
+        {
+            "name": "Switch",
+            "number": "C2P14525",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "front-pads": [
+        {
+            "name": "Pad set",
+            "number": "C2C42014",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "For 326 mm discs"
+        }
+    ],
+    "rear-pads": [
+        {
+            "name": "Pad set",
+            "number": "C2P26112",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "For 326 mm discs. Replaces C2P17595"
+        }
+    ],
+    "pad-wear-sensors": [
+        {
+            "name": "Front lead",
+            "number": "C2Z16061",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "For 17-inch wheels. Older cars use a different one"
+        },
+        {
+            "name": "Rear lead",
+            "number": "C2D2976",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "brake-hoses": [
+        {
+            "name": "Front right",
+            "number": "C2Z26184",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Front left",
+            "number": "C2Z26187",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Rear right",
+            "number": "C2Z26185",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Rear left",
+            "number": "C2Z26186",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "front-struts": [
+        {
+            "name": "Spring",
+            "number": "C2Z11477",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Bush at the bottom of the damper",
+            "number": "C2C36866",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "front-arms": [
+        {
+            "name": "Top right",
+            "number": "C2Z29115",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Top left",
+            "number": "C2Z29117",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Lower straight arm, right",
+            "number": "C2P24861",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Lower straight arm, left",
+            "number": "C2P24862",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "rear-dampers": [
+        {
+            "name": "Damper",
+            "number": "C2Z18564",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "For standard suspension"
+        },
+        {
+            "name": "Spring",
+            "number": "C2Z5524",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Bush at the bottom of the damper",
+            "number": "C2D4013",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ],
+            "note": "For standard suspension"
+        }
+    ],
+    "rear-arms": [
+        {
+            "name": "Top right",
+            "number": "C2D49448",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Top left",
+            "number": "C2D49449",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Lower right",
+            "number": "C2D42387",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Lower left",
+            "number": "C2D42388",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "wheel-hubs": [
+        {
+            "name": "Front hub",
+            "number": "C2D49191",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ],
+            "note": "Includes the bearing and speed sensor"
+        },
+        {
+            "name": "Rear bearing",
+            "number": "C2D58913",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Rear hub, without bearing",
+            "number": "C2D60511",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "wheel-nuts": [
+        {
+            "name": "Chrome nut",
+            "number": "C2C35294",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Rimmer Bros lists T4N33551 instead"
+        }
+    ],
+    "arm-bushes": [
+        {
+            "name": "Bush in the straight lower arm",
+            "number": "C2P7942",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "top-mounts": [
+        {
+            "name": "Top mount",
+            "number": "XR858419",
+            "sellers": [
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "drop-links": [
+        {
+            "name": "Front, two needed",
+            "number": "C2D24220",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Rear right",
+            "number": "C2D49528",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        },
+        {
+            "name": "Rear left",
+            "number": "C2D49529",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "rear-toe-links": [
+        {
+            "name": "Link arm",
+            "number": "C2D51044",
+            "sellers": [
+                "Jaguar Spares North East"
+            ],
+            "note": "Two needed. Replaces C2D5993"
+        }
+    ],
+    "track-rod-ends": [
+        {
+            "name": "Right",
+            "number": "C2Z5517",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Rimmer Bros also lists C2D47152"
+        },
+        {
+            "name": "Left",
+            "number": "C2Z5518",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Rimmer Bros also lists C2D47154"
+        }
+    ],
+    "pas-reservoir": [
+        {
+            "name": "Reservoir",
+            "number": "C2D40723",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "bonnet-seal": [
+        {
+            "name": "Seal",
+            "number": "C2Z29463",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "wheel-caps": [
+        {
+            "name": "Centre cap",
+            "number": "C2C30081",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "mirror-motors": [
+        {
+            "name": "Mirror motor",
+            "number": "C2C37100",
+            "sellers": [
+                "British Parts"
+            ],
+            "note": "Only for mirrors with memory"
+        }
+    ],
+    "rocker-arms": [
+        {
+            "name": "Rocker arm with tappet, 16 needed",
+            "number": "JDE40844",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "Replaces C2S46436"
+        }
+    ],
+    "cam-cover-gasket": [
+        {
+            "name": "Gasket",
+            "number": "C2S44846",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "A new cam cover comes with one"
+        }
+    ],
+    "cylinder-head-bolts": [
+        {
+            "name": "Head bolt",
+            "number": "JDE38287",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "piston-rings": [
+        {
+            "name": "Piston ring set",
+            "number": "C2S52166",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "crank-seals": [
+        {
+            "name": "Front seal",
+            "number": "C2S52522",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Rear seal",
+            "number": "C2S52523",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "air-filter-element": [
+        {
+            "name": "Filter",
+            "number": "AJ82766",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "inlet-gaskets": [
+        {
+            "name": "Seal kit",
+            "number": "C2S51532",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "exhaust-gaskets": [
+        {
+            "name": "Manifold gasket",
+            "number": "JDE13594",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "water-in-fuel-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2S51964",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "fuel-tank-seal": [
+        {
+            "name": "Seal",
+            "number": "C2Z7361",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "expansion-cap": [
+        {
+            "name": "Cap",
+            "number": "T2H57759",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "expansion-valve": [
+        {
+            "name": "Expansion valve",
+            "number": "C2Z6539",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "caliper-carriers": [
+        {
+            "name": "Mounting bolt, M12, four needed",
+            "number": "C2D27400",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ],
+    "anti-roll-bar-bushes": [
+        {
+            "name": "Front bushes",
+            "number": "C2C35589",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether you get one or a pair"
+        },
+        {
+            "name": "Rear bush",
+            "number": "C2Z4719",
+            "sellers": [
+                "Rimmer Bros",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "pas-hoses": [
+        {
+            "name": "Hose, pump to rack",
+            "number": "C2Z29539",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "gearbox-output-flange": [
+        {
+            "name": "Output shaft seal",
+            "number": "C2Z18013",
+            "sellers": [
+                "Rimmer Bros"
+            ],
+            "note": "Eight-speed gearbox only"
+        }
+    ],
+    "hub-nuts": [
+        {
+            "name": "Rear hub nut",
+            "number": "C2P12731",
+            "sellers": [
+                "British Parts"
+            ]
+        }
+    ],
+    "parking-brake-cables": [
+        {
+            "name": "Driver's side cable",
+            "number": "C2Z9673",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side cable",
+            "number": "C2Z9675",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "headlight-washers": [
+        {
+            "name": "Driver's side jet",
+            "number": "C2Z13781",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        },
+        {
+            "name": "Passenger side jet",
+            "number": "C2Z13782",
+            "sellers": [
+                "Rimmer Bros"
+            ]
+        }
+    ],
+    "coolant-level-sensor": [
+        {
+            "name": "Sensor",
+            "number": "C2Z6566",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts"
+            ]
+        }
+    ]
+}

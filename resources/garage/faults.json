@@ -963,14 +963,14 @@
             },
             {
                 "part": "epb-actuator",
-                "title": "Listen for the motors",
-                "how": "With the engine running, work the switch while someone listens at the back wheels.",
-                "fix": "One side silent: check its plug and wiring, then the motor."
+                "title": "Listen for the motor",
+                "how": "With the engine running, work the switch while someone listens near the back of the car.",
+                "fix": "Silent: check its fuses, plug and wiring, then the motor. If it runs but one side doesn't hold, check that side's cable."
             },
             {
                 "part": "rear-calipers",
                 "title": "Check the rear brakes",
-                "how": "Seized calipers and worn pads make the motors strain.",
+                "how": "Seized calipers, stiff cables and worn pads make the motor strain.",
                 "fix": "Free or replace the caliper. Use service mode."
             },
             {

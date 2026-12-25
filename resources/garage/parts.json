@@ -73,7 +73,7 @@
         "system": "body",
         "name": "Front seats",
         "where": "Cabin.",
-        "does": "Front seats, with heating, motors and side airbags depending on trim.",
+        "does": "Front seats, moved by hand, with side airbags.",
         "signs": "An airbag light after moving a seat is often the plug underneath. Leave it to a specialist."
     },
     "dashboard": {
@@ -242,12 +242,16 @@
         "system": "engine",
         "name": "Engine block",
         "where": "Middle of the engine bay, mounted front to back.",
-        "does": "Holds the crankshaft and four cylinders. This is the 2.2 four-cylinder diesel, engine code 224DT (DW12C).",
+        "does": "Holds the crankshaft and four cylinders. This is the 2.2 four-cylinder diesel, engine code 224DT (DW12C). Jaguar calls it the AJ-i4D.",
         "signs": "Heavy knocking that rises with revs is serious. Stop the engine.",
         "specs": [
             {
                 "label": "Size",
                 "value": "2,179 cc, four cylinders, 15.8:1 compression"
+            },
+            {
+                "label": "Output",
+                "value": "190 PS, 450 Nm (332 lb ft)"
             }
         ]
     },
@@ -268,7 +272,7 @@
     "engine-cover": {
         "system": "engine",
         "name": "Engine cover",
-        "where": "The plastic cover you see when you open the bonnet.",
+        "where": "The black plastic cover with the Jaguar name along its passenger side.",
         "does": "Cuts noise. It pulls off to reach the top of the engine.",
         "signs": "Missing mounts make it rattle."
     },
@@ -304,7 +308,8 @@
         "name": "Timing belt",
         "where": "Front of the engine, behind the timing cover.",
         "does": "Keeps the camshafts in step with the crankshaft. It also drives the water pump.",
-        "signs": "It usually gives no warning. If it snaps, the valves hit the pistons."
+        "signs": "It usually gives no warning. If it snaps, the valves hit the pistons.",
+        "done": "Replaced in June 2021."
     },
     "timing-cover": {
         "system": "engine",
@@ -407,7 +412,7 @@
     "oil-filler": {
         "system": "engine",
         "name": "Oil filler cap",
-        "where": "Top of the engine.",
+        "where": "In the engine cover, at the back corner on the passenger side.",
         "does": "Where new oil goes in.",
         "signs": "A little cream under the cap in winter can be harmless. Lots of it, with coolant loss, isn't.",
         "specs": [
@@ -454,21 +459,21 @@
     "air-filter": {
         "system": "air",
         "name": "Air filter box",
-        "where": "Front of the engine bay.",
+        "where": "Front corner of the engine bay on the passenger side.",
         "does": "Cleans the air going into the engine.",
         "signs": "A blocked filter costs power and makes black smoke."
     },
     "maf-sensor": {
         "system": "air",
         "name": "Air flow sensor",
-        "where": "In the pipe just after the air filter.",
+        "where": "In the neck of the air filter box, where the big intake pipe starts.",
         "does": "Measures the air going into the engine.",
         "signs": "Low power and poor economy. Oily or dirty sensors read low."
     },
     "turbo": {
         "system": "air",
         "name": "Turbocharger",
-        "where": "On the exhaust side of the engine.",
+        "where": "Driver's side of the engine, low down below the cam cover.",
         "does": "Uses exhaust gas to push more air into the engine.",
         "signs": "Whining, blue smoke, oil in the pipes or low boost."
     },
@@ -489,7 +494,7 @@
     "boost-hoses": {
         "system": "air",
         "name": "Boost hoses",
-        "where": "From the turbo to the intercooler, then to the engine.",
+        "where": "From the turbo to the intercooler, then up the driver's side and across the front of the engine, under the intake pipe.",
         "does": "Carry pressurised air.",
         "signs": "Splits and loose clips. Look for oily marks and listen for a hiss under load."
     },
@@ -510,42 +515,49 @@
     "inlet-manifold": {
         "system": "air",
         "name": "Inlet manifold and swirl flaps",
-        "where": "Intake side of the cylinder head.",
+        "where": "Passenger side of the cylinder head.",
         "does": "Shares air between the cylinders.",
         "signs": "Clogs with soot. Worn swirl flaps cause faults and rough running."
     },
     "egr-valve": {
         "system": "air",
         "name": "EGR valve",
-        "where": "On the engine, between the exhaust and the intake.",
+        "where": "Front of the engine on the driver's side, behind the bend in the intake pipe.",
         "does": "Feeds some exhaust back into the engine to cut emissions.",
         "signs": "Sticks with carbon: rough idle, hesitation, smoke or restricted performance."
     },
     "egr-cooler": {
         "system": "air",
         "name": "EGR cooler",
-        "where": "Next to the EGR valve.",
+        "where": "Driver's side of the engine, next to the EGR valve.",
         "does": "Cools the exhaust gas with engine coolant.",
         "signs": "An internal leak loses coolant with no puddle and can make white smoke."
     },
     "intake-duct": {
         "system": "air",
         "name": "Cold air duct",
-        "where": "From the front of the car to the air filter box.",
+        "where": "The flat black snout over the radiator, on the passenger side.",
         "does": "Brings in cool air.",
         "signs": "Leaves and snow can block it."
     },
     "intake-pipe": {
         "system": "air",
         "name": "Turbo intake pipe",
-        "where": "From the air filter to the turbo.",
+        "where": "The big black pipe across the front of the engine. It starts at the air filter box, then turns down to the turbo on the driver's side.",
         "does": "Carries clean air to the turbo.",
         "signs": "A leak here lets dirt into the turbo and upsets the air flow reading."
+    },
+    "intake-resonator": {
+        "system": "air",
+        "name": "Intake resonator",
+        "where": "The fat section in the middle of the big intake pipe.",
+        "does": "Quietens the rush of air into the turbo.",
+        "signs": "Loose clips either side let in dirt and make a sucking noise."
     },
     "air-temp-sensor": {
         "system": "air",
         "name": "Boost air temperature sensor",
-        "where": "In the intake pipe near the engine.",
+        "where": "On the throttle body, where the boost pipe joins it.",
         "does": "Measures how hot the air is after the intercooler.",
         "signs": "Oily soot makes it slow. Usually shows as a code before you feel anything."
     },
@@ -573,14 +585,14 @@
     "egr-pipe": {
         "system": "air",
         "name": "EGR pipe",
-        "where": "From the exhaust side to the intake.",
+        "where": "Driver's side of the engine, running back from the EGR valve. Part of it is ribbed metal.",
         "does": "Carries exhaust gas to the EGR valve and intake.",
         "signs": "Black soot at the joints and a ticking or chuffing noise."
     },
     "exhaust-manifold": {
         "system": "exhaust",
         "name": "Exhaust manifold",
-        "where": "Exhaust side of the cylinder head.",
+        "where": "Driver's side of the cylinder head.",
         "does": "Collects exhaust gas and feeds the turbo.",
         "signs": "A ticking noise when cold that fades as it warms up."
     },
@@ -680,9 +692,10 @@
     "fuel-filter": {
         "system": "fuel",
         "name": "Fuel filter",
-        "where": "Top of the engine, under the engine cover.",
+        "where": "Front of the engine on the passenger side, behind the power steering pump.",
         "does": "Keeps dirt and water away from the high-pressure pump.",
-        "signs": "Low power, stalling and rail pressure codes. The system needs priming after a change."
+        "signs": "Low power, stalling and rail pressure codes. The system needs priming after a change.",
+        "done": "Replaced."
     },
     "hp-pump": {
         "system": "fuel",
@@ -724,7 +737,8 @@
         "name": "Fuel pipes",
         "where": "Under the car, from the tank to the engine.",
         "does": "Carry fuel there and back.",
-        "signs": "Wet patches, a diesel smell, or air bubbles in the supply."
+        "signs": "Wet patches, a diesel smell, or air bubbles in the supply.",
+        "marked": "CX23-9J280-EF, on the hoses by the fuel filter"
     },
     "injector-seals": {
         "system": "fuel",
@@ -787,7 +801,8 @@
         "name": "Water pump",
         "where": "Front of the engine, driven by the timing belt.",
         "does": "Pushes coolant round the engine.",
-        "signs": "Weeping coolant, a noisy bearing or overheating. Change it with the timing belt."
+        "signs": "Weeping coolant, a noisy bearing or overheating. Change it with the timing belt.",
+        "done": "Replaced."
     },
     "thermostat": {
         "system": "cooling",
@@ -799,7 +814,7 @@
     "expansion-tank": {
         "system": "cooling",
         "name": "Expansion tank",
-        "where": "Back of the engine bay, on the passenger side.",
+        "where": "Passenger side of the engine bay, next to the engine cover. The cap is at the back corner.",
         "does": "Holds spare coolant and keeps the system under pressure.",
         "signs": "Hairline cracks and weak caps lose coolant when hot.",
         "specs": [
@@ -920,14 +935,14 @@
     "alternator": {
         "system": "electrical",
         "name": "Alternator",
-        "where": "Front of the engine, driven by the auxiliary belt.",
+        "where": "Front of the engine on the passenger side, below the power steering pump. The auxiliary belt drives it.",
         "does": "Charges the battery.",
         "signs": "Battery light, dim lights or a flat battery."
     },
     "starter": {
         "system": "electrical",
         "name": "Starter motor",
-        "where": "Side of the engine, where it meets the gearbox.",
+        "where": "Passenger side of the engine by the gearbox, hidden under a moulded rubber cover.",
         "does": "Turns the engine to start it.",
         "signs": "A single click, or nothing, with a good battery."
     },
@@ -969,7 +984,7 @@
     "fusebox-boot": {
         "system": "electrical",
         "name": "Boot fuse box",
-        "where": "Behind a panel on the right-hand side of the boot.",
+        "where": "Behind the side lining on the driver's side of the boot, near the back.",
         "does": "Fuses for the rear of the car and the main battery feeds.",
         "signs": "Damp from boot leaks."
     },
@@ -997,13 +1012,13 @@
     "washer-pump": {
         "system": "electrical",
         "name": "Washer pump and bottle",
-        "where": "In the washer bottle. The filler is at the back of the engine bay, on the driver's side.",
-        "does": "Pumps screenwash.",
+        "where": "Behind the front wheel on the driver's side, inside the wing. The filler is at the back of the engine bay.",
+        "does": "Pumps screenwash to the jets.",
         "signs": "A leaking pump is reported to let fluid travel along the wiring into the cabin.",
         "specs": [
             {
                 "label": "Bottle size",
-                "value": "5.5 litres with headlight washers, 4.4 litres without"
+                "value": "5.5 litres"
             }
         ]
     },
@@ -1121,9 +1136,9 @@
     },
     "seat-belts": {
         "system": "electrical",
-        "name": "Seat belts",
-        "where": "At each seat.",
-        "does": "Hold you in. The front ones tighten themselves in a crash.",
+        "name": "Front seat belts",
+        "where": "At each front seat.",
+        "does": "Hold you in, and tighten themselves in a crash.",
         "signs": "Frayed webbing or a slow return is an MOT failure."
     },
     "headlight-bulbs": {
@@ -1199,7 +1214,8 @@
         "name": "Automatic gearbox",
         "where": "Behind the engine, under the centre console.",
         "does": "Eight-speed automatic.",
-        "signs": "Jerky, late or missing gears. Check fluid condition and codes before condemning it."
+        "signs": "Jerky, late or missing gears. Check fluid condition and codes before condemning it.",
+        "done": "Gearbox oil changed."
     },
     "torque-converter": {
         "system": "drivetrain",
@@ -1211,7 +1227,7 @@
     "gearbox-sump": {
         "system": "drivetrain",
         "name": "Gearbox sump and filter",
-        "where": "Bottom of the gearbox.",
+        "where": "Bottom of the gearbox. Black plastic with cooling ribs.",
         "does": "Holds the gearbox fluid.",
         "signs": "Leaks and old, dark fluid. The level has to be set at an exact fluid temperature."
     },
@@ -1241,7 +1257,8 @@
         "name": "Rear differential",
         "where": "Between the rear wheels.",
         "does": "Splits drive between the rear wheels.",
-        "signs": "A whine that changes when you lift off, or oil leaks at the seals."
+        "signs": "A whine that changes when you lift off, or oil leaks at the seals.",
+        "done": "Oil changed."
     },
     "driveshafts": {
         "system": "drivetrain",
@@ -1267,7 +1284,7 @@
     "gearbox-connector": {
         "system": "drivetrain",
         "name": "Gearbox plug and sleeve",
-        "where": "Side of the gearbox.",
+        "where": "Driver's side of the gearbox.",
         "does": "Takes the wiring through the gearbox case.",
         "signs": "Oil leaking through the plug is a worn sleeve seal."
     },
@@ -1322,10 +1339,10 @@
     },
     "epb-actuator": {
         "system": "brakes",
-        "name": "Electronic parking brake",
-        "where": "At the rear brakes. The motors are shown on the calipers, so check your car's layout.",
-        "does": "Puts the parking brake on electrically.",
-        "signs": "Parking brake fault messages, or a motor that strains or stays silent."
+        "name": "Parking brake motor",
+        "where": "In the middle of the rear suspension. The exact spot isn't confirmed, so follow the cables from the rear brakes.",
+        "does": "One motor pulls a cable to each rear brake.",
+        "signs": "Parking brake messages, or a motor that strains or stays silent. The brake has to be recalibrated after work on it."
     },
     "abs-module": {
         "system": "brakes",
@@ -1436,7 +1453,7 @@
         "name": "Parking brake switch",
         "where": "Centre console.",
         "does": "Puts the parking brake on and off.",
-        "signs": "If the motors never make a sound, check the switch and its fuse."
+        "signs": "If the motor never makes a sound, check the switch and its fuse."
     },
     "wheels": {
         "system": "suspension",
@@ -1463,7 +1480,8 @@
         "name": "Front suspension arms",
         "where": "From the front subframe to each wheel hub.",
         "does": "Locate the front wheels.",
-        "signs": "Worn bushes and ball joints knock over bumps and wear tyres."
+        "signs": "Worn bushes and ball joints knock over bumps and wear tyres.",
+        "done": "Curved lower arms (banana arms) replaced."
     },
     "anti-roll-bars": {
         "system": "suspension",
@@ -1477,7 +1495,8 @@
         "name": "Rear springs and dampers",
         "where": "Rear corners.",
         "does": "Hold up and control the back of the car.",
-        "signs": "Knocks from the back, a low corner or oil leaks."
+        "signs": "Knocks from the back, a low corner or oil leaks.",
+        "done": "Replaced as complete units, spring and damper together. Not a Jaguar make."
     },
     "rear-arms": {
         "system": "suspension",
@@ -1491,7 +1510,8 @@
         "name": "Front and rear subframes",
         "where": "Under the engine and under the rear axle.",
         "does": "Carry the suspension and steering.",
-        "signs": "Worn bushes clunk. Rust matters here."
+        "signs": "Worn bushes clunk. Rust matters here.",
+        "done": "Rear subframe rust converted, then protected."
     },
     "wheel-hubs": {
         "system": "suspension",
@@ -1527,9 +1547,10 @@
     "pas-pump": {
         "system": "suspension",
         "name": "Power steering pump",
-        "where": "Front of the engine, driven by the auxiliary belt.",
+        "where": "Front of the engine on the passenger side, near the top. The auxiliary belt drives it.",
         "does": "Supplies pressure to the steering.",
-        "signs": "A groan at full lock usually means low fluid."
+        "signs": "A groan at full lock usually means low fluid.",
+        "marked": "9X23-3A696-AA"
     },
     "wheel-nuts": {
         "system": "suspension",
@@ -1548,7 +1569,7 @@
         "system": "suspension",
         "name": "Tyre valves",
         "where": "On each wheel rim.",
-        "does": "Let you add air. They may hold a pressure sensor.",
+        "does": "Let you add air.",
         "signs": "A slow puncture with no nail in it."
     },
     "front-knuckles": {
@@ -1630,7 +1651,7 @@
     "pas-reservoir": {
         "system": "suspension",
         "name": "Power steering reservoir",
-        "where": "In the engine bay, on the passenger side, in front of the coolant tank.",
+        "where": "Passenger side of the engine bay, between the coolant tank and the air filter box. The cap shows a steering wheel.",
         "does": "Holds the power steering fluid.",
         "signs": "A groan at full lock means low fluid. Look for the leak.",
         "specs": [
@@ -1639,5 +1660,748 @@
                 "value": "Mobil ATF320 PAS fluid"
             }
         ]
+    },
+    "scuttle-panel": {
+        "system": "body",
+        "name": "Scuttle panel",
+        "where": "Black plastic cover across the bottom of the windscreen.",
+        "does": "Lets fresh air into the heater and sends rain away through the drains.",
+        "signs": "Leaves block the drains, and water can end up in the cabin. Clear it out every autumn."
+    },
+    "bonnet-seal": {
+        "system": "body",
+        "name": "Bonnet seal",
+        "where": "Along the back of the engine bay, under the edge of the bonnet.",
+        "does": "Keeps engine heat, water and fumes away from the heater intake.",
+        "signs": "Exhaust or oil smells through the vents. Look for a torn or unclipped seal."
+    },
+    "slam-panel": {
+        "system": "body",
+        "name": "Front top cover and bonnet stops",
+        "where": "Across the front of the engine bay, behind the grille.",
+        "does": "Covers the front frame. Its two rubber stops keep the bonnet level and quiet.",
+        "signs": "A bonnet that rattles or sits too low. The stops screw up and down."
+    },
+    "bonnet-liner": {
+        "system": "body",
+        "name": "Bonnet sound pad",
+        "where": "Clipped to the underside of the bonnet.",
+        "does": "Soaks up engine noise and heat.",
+        "signs": "Sagging corners or missing clips. Keep it off the engine."
+    },
+    "lower-grilles": {
+        "system": "body",
+        "name": "Lower grilles",
+        "where": "Openings low down in the front bumper.",
+        "does": "Let cooling air in and keep stones off the radiators.",
+        "signs": "Holes or broken mesh. Leaves packed behind them make the engine run hotter."
+    },
+    "number-plates": {
+        "system": "body",
+        "name": "Number plates",
+        "where": "Front bumper and boot lid.",
+        "does": "Show the registration. They are left blank here.",
+        "signs": "A cracked, faded or loose plate can fail the MOT."
+    },
+    "badges": {
+        "system": "body",
+        "name": "Boot badges",
+        "where": "On the boot lid.",
+        "does": "The leaping cat, the maker's name and the model.",
+        "signs": "Peeling or faded. They are stuck on."
+    },
+    "boot-latch": {
+        "system": "body",
+        "name": "Boot latch",
+        "where": "Middle of the back edge of the boot, low down.",
+        "does": "Holds the boot shut and opens it when you press the button.",
+        "signs": "The boot won't open, or the car says it's open when it isn't. Check for broken wires at the hinge."
+    },
+    "bumper-brackets": {
+        "system": "body",
+        "name": "Bumper corner brackets",
+        "where": "Where each bumper meets the wing.",
+        "does": "Hold the corners of the bumpers tight to the body.",
+        "signs": "A gap at the corner, often after a kerb or car park knock."
+    },
+    "wheel-arch-liners": {
+        "system": "body",
+        "name": "Wheel arch splash guards",
+        "where": "Bottom front and back of each wheel arch.",
+        "does": "Keep water and stones off the body and the parts behind.",
+        "signs": "Flapping or scraping at speed. Broken clips are the usual cause."
+    },
+    "wheel-caps": {
+        "system": "body",
+        "name": "Wheel centre caps",
+        "where": "Middle of each alloy wheel.",
+        "does": "Cover the hub and carry the badge.",
+        "signs": "Missing after a tyre change. They just push in."
+    },
+    "aerial": {
+        "system": "electrical",
+        "name": "Roof aerial",
+        "where": "Back of the roof, with its lead under the headlining.",
+        "does": "Picks up signals for the sat nav and phone. The ordinary radio may use a separate aerial.",
+        "signs": "Sat nav that loses its place, or a damp headlining near the base."
+    },
+    "fuel-flap-actuator": {
+        "system": "electrical",
+        "name": "Fuel flap lock motor",
+        "where": "Inside the rear wing, next to the fuel flap.",
+        "does": "Locks the flap along with the doors.",
+        "signs": "A flap that stays locked or won't lock."
+    },
+    "door-cards": {
+        "system": "body",
+        "name": "Door trim panels",
+        "where": "Inside of each door.",
+        "does": "Cover the door and carry the armrest, handle and speaker.",
+        "signs": "Rattles or loose edges after a window or lock repair. Broken clips are the usual cause."
+    },
+    "headlining": {
+        "system": "body",
+        "name": "Headlining",
+        "where": "Under the roof.",
+        "does": "The cloth-covered lining over the cabin.",
+        "signs": "Sagging cloth, or water stains from a leak above."
+    },
+    "sun-visors": {
+        "system": "body",
+        "name": "Sun visors",
+        "where": "Above the windscreen, folded up against the roof.",
+        "does": "Shade your eyes. Each has a mirror.",
+        "signs": "Won't stay up."
+    },
+    "carpets": {
+        "system": "body",
+        "name": "Carpets",
+        "where": "Cabin floor.",
+        "does": "Cover the floor and keep road noise down.",
+        "signs": "Damp under the carpet. Check the scuttle, door seals and heater drain."
+    },
+    "footrest": {
+        "system": "body",
+        "name": "Driver's footrest",
+        "where": "Driver's footwell, left of the brake pedal.",
+        "does": "Somewhere to brace your left foot.",
+        "signs": "A loose one can move under your foot."
+    },
+    "parcel-shelf": {
+        "system": "body",
+        "name": "Parcel shelf",
+        "where": "Behind the rear seat, under the back window.",
+        "does": "Covers the front of the boot.",
+        "signs": "Rattles, or fading from the sun."
+    },
+    "boot-liner": {
+        "system": "body",
+        "name": "Boot lining",
+        "where": "Sides and floor of the boot.",
+        "does": "Hides the battery, spare wheel and wiring.",
+        "signs": "Damp carpet. Check the boot seal and the lights for leaks."
+    },
+    "dash-vents": {
+        "system": "cooling",
+        "name": "Dashboard air vents",
+        "where": "Along the dashboard, two at the sides and two in the middle.",
+        "does": "Turn to open when the car starts, and blow air into the cabin.",
+        "signs": "One that sticks or clicks usually has a tired motor or a broken gear."
+    },
+    "rear-vents": {
+        "system": "cooling",
+        "name": "Rear air vents",
+        "where": "Back of the centre console.",
+        "does": "Blow air to the back seats.",
+        "signs": "No air here but plenty in the front points to a loose duct."
+    },
+    "heater-box": {
+        "system": "cooling",
+        "name": "Heater and air con box",
+        "where": "Behind the middle of the dashboard.",
+        "does": "Holds the fan, the air con evaporator and the heater, with flaps to mix the air.",
+        "signs": "Clicking, or the wrong temperature on one side. The flap motors fail before the box does."
+    },
+    "air-ducts": {
+        "system": "cooling",
+        "name": "Air ducts",
+        "where": "Behind the dashboard and through the centre console.",
+        "does": "Carry air from the heater box to the vents, windscreen and footwells.",
+        "signs": "Weak air from one vent, or a hiss behind the dashboard."
+    },
+    "blend-motors": {
+        "system": "cooling",
+        "name": "Heater flap motors",
+        "where": "On the outside of the heater box.",
+        "does": "Small motors that move the flaps for heat and direction.",
+        "signs": "Clicking behind the dashboard, or air that's stuck hot, cold or in one direction."
+    },
+    "heater-drain": {
+        "system": "cooling",
+        "name": "Air con drain tube",
+        "where": "From the bottom of the heater box, out through the floor.",
+        "does": "Lets water from the air con drip out under the car.",
+        "signs": "A wet carpet with the air con on means it's blocked. A puddle under the car is normal."
+    },
+    "control-panel": {
+        "system": "electrical",
+        "name": "Climate and radio panel",
+        "where": "Middle of the dashboard, below the touchscreen.",
+        "does": "Buttons and knobs for the heating and the sound.",
+        "signs": "Dead buttons or no lights. Check the fuse first."
+    },
+    "column-switches": {
+        "system": "electrical",
+        "name": "Indicator and wiper stalks",
+        "where": "Either side of the steering column.",
+        "does": "Work the indicators, lights, wipers and washers.",
+        "signs": "Indicators that don't cancel, or wipers that only work on some settings."
+    },
+    "clock-spring": {
+        "system": "electrical",
+        "name": "Steering wheel coiled cable",
+        "where": "Behind the steering wheel.",
+        "does": "A flat coiled cable that keeps the airbag, horn and buttons connected as the wheel turns.",
+        "signs": "An airbag light with a dead horn or wheel buttons. It's next to the airbag, so leave it to a specialist."
+    },
+    "shift-paddles": {
+        "system": "electrical",
+        "name": "Gear paddles",
+        "where": "Behind the steering wheel.",
+        "does": "Change gear by hand: one side up, the other down.",
+        "signs": "No response from one side. Check it isn't the whole wheel losing its connection."
+    },
+    "steering-lock": {
+        "system": "electrical",
+        "name": "Electric steering lock",
+        "where": "On the steering column, under the dashboard.",
+        "does": "Locks the steering when the car is off, and frees it when the car finds the key inside.",
+        "signs": "A steering lock message, or a car that won't start. Check the battery first."
+    },
+    "window-switches": {
+        "system": "electrical",
+        "name": "Window switches",
+        "where": "On each door's armrest. The driver's has one for every window.",
+        "does": "Work the electric windows.",
+        "signs": "A window that works from one switch but not the other means the switch, not the motor."
+    },
+    "mirror-motors": {
+        "system": "electrical",
+        "name": "Door mirror motors",
+        "where": "Inside each door mirror, behind the glass.",
+        "does": "Tilt the glass and fold the mirror in, if fitted.",
+        "signs": "Whirring with no movement, or a mirror that won't fold."
+    },
+    "accessory-sockets": {
+        "system": "electrical",
+        "name": "12 volt sockets",
+        "where": "In the centre console, front and back.",
+        "does": "Power for chargers and other plug-in gadgets.",
+        "signs": "No power. A gadget has usually blown the fuse."
+    },
+    "usb-aux-sockets": {
+        "system": "electrical",
+        "name": "USB and audio sockets",
+        "where": "Inside the centre console storage box.",
+        "does": "Connect a phone or music player to the car.",
+        "signs": "A device that drops out. Try another cable before blaming the socket."
+    },
+    "seat-runners": {
+        "system": "body",
+        "name": "Seat runners",
+        "where": "Under each front seat, bolted to the floor.",
+        "does": "Let the seat slide back and forth, and lock it in place.",
+        "signs": "A seat that rocks or jams. Look for coins and grit in the rails."
+    },
+    "rear-seat-belts": {
+        "system": "body",
+        "name": "Rear seat belts",
+        "where": "Rear seat, reeled in behind the backrest.",
+        "does": "Three belts for the back seat.",
+        "signs": "Frayed webbing, a slow return or a buckle that won't click is an MOT failure."
+    },
+    "isofix-mounts": {
+        "system": "body",
+        "name": "ISOFIX mounts",
+        "where": "Between the back and base of the two outer rear seats.",
+        "does": "Metal loops that child seats clip on to.",
+        "signs": "A seat that won't click in. Look for crumbs or cloth in the way."
+    },
+    "rocker-arms": {
+        "system": "engine",
+        "name": "Rocker arms",
+        "where": "Under the cam cover, between the camshafts and the valves.",
+        "does": "Sixteen small levers with rollers. Each cam presses one to open its valve.",
+        "signs": "A sharp tick from the top of the engine. They can come loose or snap if the timing belt fails."
+    },
+    "hydraulic-lifters": {
+        "system": "engine",
+        "name": "Hydraulic lifters",
+        "where": "In the cylinder head, under one end of each rocker arm.",
+        "does": "Fill with oil to take up the gap at each valve, so nothing needs adjusting.",
+        "signs": "Ticking for a few seconds after a cold start is common. Ticking that stays needs looking at."
+    },
+    "cam-chain": {
+        "system": "engine",
+        "name": "Camshaft chain",
+        "where": "Under the cam cover, joining the two camshafts.",
+        "does": "The timing belt turns one camshaft, and this short chain turns the other.",
+        "signs": "A rattle from the top of the engine. Look it over whenever the cam cover is off."
+    },
+    "cam-seals": {
+        "system": "engine",
+        "name": "Camshaft oil seal",
+        "where": "Front of the cylinder head, behind the timing belt's top pulley.",
+        "does": "Keeps oil in where the camshaft comes out to meet the belt.",
+        "signs": "Oil behind the timing cover. Fix it quickly, because oil ruins the belt."
+    },
+    "cam-cover-gasket": {
+        "system": "engine",
+        "name": "Cam cover gasket",
+        "where": "Between the cam cover and the cylinder head.",
+        "does": "A rubber seal that keeps oil in the top of the engine.",
+        "signs": "Oil running down the side of the engine, or a hot oil smell."
+    },
+    "cylinder-head-bolts": {
+        "system": "engine",
+        "name": "Cylinder head bolts",
+        "where": "Under the cam cover, down through the head into the block.",
+        "does": "Ten long bolts that clamp the head, its gasket and the block together.",
+        "signs": "They stretch when tightened, so fit new ones if the head comes off. Follow the manual's order."
+    },
+    "piston-rings": {
+        "system": "engine",
+        "name": "Piston rings",
+        "where": "In grooves round the top of each piston.",
+        "does": "Seal the piston in its cylinder and scrape oil off the walls.",
+        "signs": "Blue smoke, using oil, or a lot of fumes from the oil filler. A compression test shows more."
+    },
+    "big-end-bearings": {
+        "system": "engine",
+        "name": "Big end bearings",
+        "where": "Inside the engine, where each connecting rod meets the crankshaft.",
+        "does": "Thin metal shells that let the rods turn on a film of oil.",
+        "signs": "A deep knock that gets faster with the revs. Stop the engine straight away."
+    },
+    "main-bearings": {
+        "system": "engine",
+        "name": "Main bearings and caps",
+        "where": "Bottom of the engine block, holding the crankshaft.",
+        "does": "Five pairs of thin shells that let the crankshaft spin on a film of oil.",
+        "signs": "A low rumble and low oil pressure. Old or low oil wears them out."
+    },
+    "crank-seals": {
+        "system": "engine",
+        "name": "Crankshaft oil seals",
+        "where": "Each end of the crankshaft.",
+        "does": "Keep oil in where the crankshaft comes out of the engine.",
+        "signs": "Oil behind the crankshaft pulley, or dripping where the engine meets the gearbox."
+    },
+    "oil-spray-jets": {
+        "system": "engine",
+        "name": "Piston cooling jets",
+        "where": "Inside the block, just below each cylinder.",
+        "does": "Squirt oil at the underside of the pistons to cool them.",
+        "signs": "No sign from outside. A blocked or broken jet lets its piston overheat."
+    },
+    "bellhousing-bolts": {
+        "system": "drivetrain",
+        "name": "Bell housing bolts",
+        "where": "Round the joint between the engine and the gearbox.",
+        "does": "Bolt the gearbox to the engine.",
+        "signs": "A knock from the joint if they work loose. Oil here usually comes from a crankshaft or gearbox seal."
+    },
+    "engine-cover-mounts": {
+        "system": "engine",
+        "name": "Engine cover mounts",
+        "where": "Under the plastic engine cover, on top of the engine.",
+        "does": "Rubber grommets that push onto ball studs and hold the cover.",
+        "signs": "A buzz or rattle from the cover. Check for a missing grommet after any work."
+    },
+    "starter-cover": {
+        "system": "electrical",
+        "name": "Starter motor cover",
+        "where": "Over the starter motor, passenger side of the engine by the gearbox.",
+        "does": "A moulded rubber hood that shields the starter from heat and dirt.",
+        "signs": "Torn, loose or missing. Make sure it goes back on after any work there."
+    },
+    "vacuum-pipes": {
+        "system": "brakes",
+        "name": "Brake vacuum pipe",
+        "where": "From the vacuum pump at the back of the engine to the brake servo.",
+        "does": "Carries vacuum to the servo. A one-way valve keeps some in reserve.",
+        "signs": "A hard brake pedal or a hiss. Look for splits and loose ends. Don't drive with a hard pedal."
+    },
+    "air-filter-element": {
+        "system": "air",
+        "name": "Air filter element",
+        "where": "Inside the air filter box.",
+        "does": "The folded paper filter that catches the dust.",
+        "signs": "Grey, clogged or oily folds. Make sure it sits flat, or dirt gets past."
+    },
+    "intake-clips": {
+        "system": "air",
+        "name": "Intake pipe clips",
+        "where": "On the big intake pipe: one by the air flow sensor, one in the middle.",
+        "does": "Screw-tight metal bands that hold the pipe joints together.",
+        "signs": "A sucking noise or a pipe you can twist by hand. Nip them up, but don't crush the plastic."
+    },
+    "inlet-gaskets": {
+        "system": "air",
+        "name": "Inlet manifold seals",
+        "where": "Between the inlet manifold and the cylinder head, one per cylinder.",
+        "does": "Stop pressurised air leaking out before it reaches the engine.",
+        "signs": "A hiss under load, or oily soot round a joint. Fit new ones if the manifold comes off."
+    },
+    "turbo-shaft": {
+        "system": "air",
+        "name": "Turbo wheels and shaft",
+        "where": "Inside the turbo.",
+        "does": "Exhaust gas spins one wheel. The shaft turns the other, which pushes in air.",
+        "signs": "Blades that touch the housing, or a shaft that moves in and out. A little side play is normal."
+    },
+    "vane-ring": {
+        "system": "air",
+        "name": "Turbo vanes",
+        "where": "Inside the hot end of the turbo, round the exhaust wheel.",
+        "does": "Small flaps that aim the exhaust gas, for good boost at low and high revs.",
+        "signs": "Soot makes them stick. Shows as low boost, too much boost or restricted performance."
+    },
+    "exhaust-gaskets": {
+        "system": "exhaust",
+        "name": "Exhaust manifold gasket",
+        "where": "Between the exhaust manifold and the cylinder head.",
+        "does": "Seals hot exhaust gas in at each port.",
+        "signs": "Ticking when cold, soot round a port, or fumes under the bonnet."
+    },
+    "water-in-fuel-sensor": {
+        "system": "fuel",
+        "name": "Water in fuel sensor",
+        "where": "In the fuel filter.",
+        "does": "Warns you when water has collected in the filter.",
+        "signs": "The message WATER IN FUEL. Have the filter drained soon, because water wrecks the pump and injectors."
+    },
+    "fuel-tank-seal": {
+        "system": "fuel",
+        "name": "Fuel tank seal and locking ring",
+        "where": "On top of the fuel tank, round the pump and level sender.",
+        "does": "Holds the pump in the tank and keeps fuel and fumes in.",
+        "signs": "A diesel smell in the back of the car, often just after filling up."
+    },
+    "expansion-cap": {
+        "system": "cooling",
+        "name": "Coolant tank cap",
+        "where": "Back corner of the expansion tank, passenger side of the engine bay.",
+        "does": "Holds pressure in the cooling system and lets it out if it gets too high.",
+        "signs": "Coolant loss or crust round the cap. Never open it while the engine is hot."
+    },
+    "radiator-mounts": {
+        "system": "cooling",
+        "name": "Radiator mounts",
+        "where": "Top and bottom corners of the radiator.",
+        "does": "Rubber bushes that hold the radiator and soak up vibration.",
+        "signs": "A radiator that rattles or moves when you push it."
+    },
+    "expansion-valve": {
+        "system": "cooling",
+        "name": "Air con expansion valve",
+        "where": "At the bulkhead, where the air con pipes meet the evaporator.",
+        "does": "Lets refrigerant into the evaporator in a fine spray, which makes it cold.",
+        "signs": "Air con that's weak or goes warm and cold. Leave it to a certified garage."
+    },
+    "caliper-carriers": {
+        "system": "brakes",
+        "name": "Brake caliper carriers",
+        "where": "Bolted to the hub carrier at each wheel, round the edge of the disc.",
+        "does": "Hold the pads and the caliper's sliding pins.",
+        "signs": "Rust under the pad clips jams the pads. Clean it off when you fit new ones."
+    },
+    "caliper-pistons": {
+        "system": "brakes",
+        "name": "Brake caliper pistons",
+        "where": "Inside each caliper, behind the inner pad.",
+        "does": "Push the pads on to the disc when you brake.",
+        "signs": "A torn rubber boot or a hot wheel. Put the parking brake in service mode before you push the rear ones back, and follow the manual."
+    },
+    "pad-springs": {
+        "system": "brakes",
+        "name": "Brake pad clips",
+        "where": "At the ends of the pads and across the front calipers.",
+        "does": "Stop the pads rattling and let them slide back.",
+        "signs": "A click or rattle over bumps that stops when you brake."
+    },
+    "anti-roll-bar-bushes": {
+        "system": "suspension",
+        "name": "Anti-roll bar bushes",
+        "where": "Where each anti-roll bar is clamped to the subframe.",
+        "does": "Rubber blocks that grip the bar and let it twist.",
+        "signs": "A squeak or dull knock over speed bumps."
+    },
+    "subframe-bolts": {
+        "system": "suspension",
+        "name": "Subframe bolts",
+        "where": "Up through each subframe into the body.",
+        "does": "Hold the front and rear subframes to the car.",
+        "signs": "A clunk when you pull away or brake. Mark the position before you loosen them."
+    },
+    "arm-bolts": {
+        "system": "suspension",
+        "name": "Suspension arm bolts",
+        "where": "Inner ends of the front and rear arms.",
+        "does": "Hold the arms. Some have an off-centre washer that sets the wheel alignment.",
+        "signs": "Uneven tyre wear, or bolts seized in their bushes. Have the alignment done after moving them."
+    },
+    "wheel-weights": {
+        "system": "suspension",
+        "name": "Wheel balance weights",
+        "where": "Stuck inside the rim of each wheel.",
+        "does": "Balance the wheel so it spins smoothly.",
+        "signs": "A shake at motorway speed, often after a weight has come off."
+    },
+    "height-sensors": {
+        "system": "suspension",
+        "name": "Ride height sensors",
+        "where": "On a front and a rear suspension arm, on cars with self-levelling headlights.",
+        "does": "Tell the car how it's sitting, so the headlights stay level.",
+        "signs": "Headlights that point too high or low, or a headlight warning. The small link rod can snap."
+    },
+    "rack-mounts": {
+        "system": "suspension",
+        "name": "Steering rack mounts",
+        "where": "Where the steering rack bolts to the front subframe.",
+        "does": "Hold the rack still.",
+        "signs": "Vague steering, or a clunk as you turn the wheel."
+    },
+    "steering-rack-pipes": {
+        "system": "suspension",
+        "name": "Steering rack pipes",
+        "where": "Along the steering rack.",
+        "does": "Carry fluid to each side of the rack to help you turn.",
+        "signs": "Red, oily fluid on the rack, or heavy steering."
+    },
+    "pas-hoses": {
+        "system": "suspension",
+        "name": "Power steering hoses",
+        "where": "From the pump down to the rack, and back to the reservoir.",
+        "does": "Carry high-pressure fluid to the rack and bring it back.",
+        "signs": "A groan at full lock, a falling fluid level or drips at the front."
+    },
+    "gearbox-clutches": {
+        "system": "drivetrain",
+        "name": "Gearbox clutches and gears",
+        "where": "Inside the automatic gearbox.",
+        "does": "Sets of plates grip and let go to pick a gear. The planet gears never leave each other.",
+        "signs": "Slipping, flaring or a delay as it changes. Check the fluid before anything else."
+    },
+    "gearbox-oil-pump": {
+        "system": "drivetrain",
+        "name": "Gearbox oil pump",
+        "where": "Inside the front of the gearbox, turned by a chain.",
+        "does": "Makes the pressure that works the clutches.",
+        "signs": "A whine that follows engine speed, or slow drive when cold. Low fluid does the same."
+    },
+    "gear-park-lock": {
+        "system": "drivetrain",
+        "name": "Park lock",
+        "where": "Inside the back of the gearbox.",
+        "does": "A metal finger that drops into a toothed wheel to hold the car in Park.",
+        "signs": "A clunk leaving Park on a hill. Put the parking brake on first."
+    },
+    "gearbox-output-flange": {
+        "system": "drivetrain",
+        "name": "Gearbox output flange and seal",
+        "where": "Back of the gearbox, where the propshaft bolts on.",
+        "does": "Passes drive to the propshaft. The seal round it keeps the fluid in.",
+        "signs": "Fluid at the back of the gearbox."
+    },
+    "diff-gears": {
+        "system": "drivetrain",
+        "name": "Differential gears",
+        "where": "Inside the rear differential.",
+        "does": "The pinion turns the crown wheel, and small gears let the rear wheels turn at different speeds in bends.",
+        "signs": "A whine that changes as you press or lift the accelerator. Check the oil level first."
+    },
+    "diff-plugs": {
+        "system": "drivetrain",
+        "name": "Differential filler plug",
+        "where": "Back of the rear differential.",
+        "does": "Where you check and top up the oil. The level is right when it reaches the hole.",
+        "signs": "Oil round the plug. Loosen it before you drain anything, so you know you can refill."
+    },
+    "diff-breather": {
+        "system": "drivetrain",
+        "name": "Differential breather",
+        "where": "Top of the rear differential.",
+        "does": "Lets air in and out as the oil warms up.",
+        "signs": "If it blocks, pressure pushes oil past the seals."
+    },
+    "bonnet-hinges": {
+        "system": "body",
+        "name": "Bonnet hinges",
+        "where": "Back corners of the engine bay.",
+        "does": "Let the bonnet open from the front.",
+        "signs": "Uneven gaps, or a creak as it opens."
+    },
+    "bonnet-lifters": {
+        "system": "body",
+        "name": "Pop-up bonnet lifters",
+        "where": "Back corners of the engine bay, by the bonnet hinges.",
+        "does": "Part of the pedestrian protection system. They push up the back of the bonnet if the car hits someone.",
+        "signs": "A warning message or light. They hold an explosive charge, so leave them to a specialist."
+    },
+    "strut-caps": {
+        "system": "suspension",
+        "name": "Front damper top covers",
+        "where": "Back corners of the engine bay, over the front damper tops. Round and black, with a label.",
+        "does": "Keep water and dirt off the top mounts.",
+        "signs": "A missing cap lets the nuts and mount rust."
+    },
+    "wing-vent-trims": {
+        "system": "body",
+        "name": "Side vent trims",
+        "where": "Behind each front wheel, on the wing.",
+        "does": "Bright trim round the side vents.",
+        "signs": "Loose or missing clips."
+    },
+    "sills": {
+        "system": "body",
+        "name": "Side skirts",
+        "where": "Along the bottom of the car, under the doors.",
+        "does": "Cover the metal sills and tidy the airflow.",
+        "signs": "Loose clips or scrapes. Look behind them for rust, and never put a jack on them."
+    },
+    "window-rubbers": {
+        "system": "body",
+        "name": "Window outer seals",
+        "where": "Along the bottom edge of each side window.",
+        "does": "Wipe the glass and keep rain out of the door.",
+        "signs": "Squeaks, scratched glass or streaks. Some water inside a door is normal if its drain holes are clear."
+    },
+    "door-hinges": {
+        "system": "body",
+        "name": "Door hinges",
+        "where": "Front edge of each door, two on each.",
+        "does": "Carry the door as it swings.",
+        "signs": "A door that drops as it opens, or creaks. A little grease helps."
+    },
+    "door-check-straps": {
+        "system": "body",
+        "name": "Door check straps",
+        "where": "Between the hinges on each door.",
+        "does": "Hold the door open in steps so it doesn't swing.",
+        "signs": "A click as it opens, or a door that won't stay put."
+    },
+    "rear-top-mounts": {
+        "system": "suspension",
+        "name": "Rear damper top mounts",
+        "where": "Top of each rear damper. The four nuts are inside the boot, behind the side lining.",
+        "does": "Join the rear damper to the body.",
+        "signs": "A knock from the back over small bumps."
+    },
+    "rear-knuckles": {
+        "system": "suspension",
+        "name": "Rear hub carriers",
+        "where": "Inside each rear wheel.",
+        "does": "Hold the wheel bearing and join the rear arms to the wheel.",
+        "signs": "Rarely fail. Seized bolts and worn bushes are the usual trouble."
+    },
+    "hub-nuts": {
+        "system": "suspension",
+        "name": "Rear hub nuts",
+        "where": "Middle of each rear hub, behind the wheel's centre cap.",
+        "does": "Hold the driveshaft tight in the hub.",
+        "signs": "A click when you pull away. Always fit a new nut, and tighten it to the manual's figure."
+    },
+    "bump-stops": {
+        "system": "suspension",
+        "name": "Bump stops",
+        "where": "On each damper rod, under the top mount.",
+        "does": "Foam cushions that soften a big bump.",
+        "signs": "A bang over speed bumps. They crumble with age."
+    },
+    "damper-boots": {
+        "system": "suspension",
+        "name": "Damper dust covers",
+        "where": "Round each damper rod, inside the spring.",
+        "does": "Keep grit off the polished rod.",
+        "signs": "A split cover lets grit in, and the damper soon leaks."
+    },
+    "spring-seats": {
+        "system": "suspension",
+        "name": "Spring seats",
+        "where": "Top and bottom of each coil spring.",
+        "does": "Rubber pads between the spring and its cups.",
+        "signs": "A squeak or creak as the car moves up and down."
+    },
+    "parking-brake-cables": {
+        "system": "brakes",
+        "name": "Parking brake cables",
+        "where": "From the parking brake motor out to each rear caliper.",
+        "does": "Pull the rear brakes on when the motor winds in.",
+        "signs": "One rear wheel that drags or won't hold. Look for a rusty or frayed cable."
+    },
+    "washer-jets": {
+        "system": "electrical",
+        "name": "Windscreen washer jets",
+        "where": "On the wiper arms.",
+        "does": "Spray screenwash just ahead of the blades.",
+        "signs": "Weak or no spray. Clear the jets with a pin, then check the hose along the arm."
+    },
+    "headlight-washers": {
+        "system": "electrical",
+        "name": "Headlight washer jets",
+        "where": "In the front bumper below the headlights.",
+        "does": "Pop out and spray the headlights clean.",
+        "signs": "A cover that stays out or goes missing, or washer fluid that runs out fast."
+    },
+    "coolant-level-sensor": {
+        "system": "cooling",
+        "name": "Coolant level sensor",
+        "where": "In the side of the expansion tank. The side shown is a guess.",
+        "does": "Warns you when the coolant is low.",
+        "signs": "A low coolant message with a full tank points to the sensor or its plug. Check the level cold first."
+    },
+    "interior-mirror": {
+        "system": "body",
+        "name": "Interior mirror",
+        "where": "Top of the windscreen.",
+        "does": "Shows the road behind.",
+        "signs": "A loose mount, or a mirror that no longer dims at night if yours does that on its own."
+    },
+    "door-modules": {
+        "system": "electrical",
+        "name": "Door control units",
+        "where": "Inside the doors. The exact spot isn't confirmed.",
+        "does": "Run the windows, locks and mirrors for their door.",
+        "signs": "Everything in one door stops at once. Check the fuse and the wires in the door hinge first."
+    },
+    "audio-amplifier": {
+        "system": "electrical",
+        "name": "Audio amplifier",
+        "where": "Driver's side of the boot, behind the lining, next to the fuse box. It's the black box with fins, but its label isn't visible, so this isn't certain.",
+        "does": "Powers the speakers.",
+        "signs": "No sound from any speaker while the screen still works. Check its fuse and look for damp."
+    },
+    "subframe-brace": {
+        "system": "suspension",
+        "name": "Rear subframe brace",
+        "where": "Across the car in front of the rear subframe, under the exhaust.",
+        "does": "A flat steel bar that ties the two sides of the subframe together.",
+        "signs": "Surface rust is common. A loose or rusted-through bar can clunk."
+    },
+    "boot-power-box": {
+        "system": "electrical",
+        "name": "Boot power box",
+        "where": "Driver's side of the boot, behind the lining, above the wheel arch.",
+        "does": "Shares out battery power through the thick red cables.",
+        "signs": "Heat marks, or a cable that moves. Disconnect the battery before touching it."
+    },
+    "gateway-module": {
+        "system": "electrical",
+        "name": "Gateway module",
+        "where": "Driver's side of the boot, behind the lining, above the finned box. Its label says GWM.",
+        "does": "Passes messages between the car's control units.",
+        "signs": "Several unrelated warnings at once. Check the battery and look for damp first.",
+        "marked": "CX23-14F681-AE"
     }
 }

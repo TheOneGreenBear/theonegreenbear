@@ -131,7 +131,7 @@ function initGarage(root) {
         const view = document.getElementById(link.hash.slice(1));
         return { item: link.closest('li'), order, strong: wordsIn(`${link.textContent} ${link.dataset.keywords}`), weak: wordsIn(view.textContent) };
     });
-    const partLinks = $$('[data-part-link]').map((link) => ({ link, item: link.closest('li'), words: wordsIn(link.dataset.name) }));
+    const partLinks = $$('[data-part-link]').map((link) => ({ link, item: link.closest('li'), words: wordsIn(`${link.dataset.name} ${link.dataset.numbers}`) }));
     const codeResults = $('[data-code-results]');
     const codeTemplate = $('[data-code-template]');
 

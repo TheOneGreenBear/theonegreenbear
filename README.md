@@ -27,12 +27,18 @@ Flux and Tailwind CSS.
 `/garage` shows the car in 3D next to a fault finder: search a symptom or fault code, then work through
 the checks while the model points at each part. The 3D view is drawn in code with
 [three.js](https://threejs.org), so there are no model files. The body follows
-the scale drawings in Jaguar's handbook to a couple of centimetres. The mechanical parts are simplified
-shapes in roughly the right place, not Jaguar CAD.
+the scale drawings in Jaguar's handbook to a couple of centimetres, and the engine bay, the side of the boot
+and parts of the underside were placed from photos of the car. The mechanical parts are simplified shapes in
+roughly the right place, not Jaguar CAD.
 
 To add to it, edit the JSON in `resources/garage` (the format is described in
 `app/Support/CarManual.php`). Faults and codes need nothing else. A new part also needs a shape with the
-same key in `resources/js/garage/mechanics.js`, `details.js` or `body.js`.
+same key in one of the files in `resources/js/garage`: `body.js`, `trim.js`, `cabin.js`, `mechanics.js`,
+`details.js`, `fittings.js` or `running.js`. If it bolts to the engine and goes in `mechanics.js` or
+`details.js`, add it to the list in `layout.js` too.
+
+Part numbers (`numbers.json`) come from three parts sellers' listings that cover the 2.2 diesel, not from
+Jaguar's own catalogue. A number is left out when the sellers disagree.
 
 ## Accounts
 
