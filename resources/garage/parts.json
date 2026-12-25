@@ -556,7 +556,7 @@
     "air-temp-sensor": {
         "system": "air",
         "name": "Boost air temperature sensor",
-        "where": "In the intake pipe near the engine.",
+        "where": "On the throttle body, where the boost pipe joins it.",
         "does": "Measures how hot the air is after the intercooler.",
         "signs": "Oily soot makes it slow. Usually shows as a code before you feel anything."
     },

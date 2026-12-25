@@ -50,6 +50,27 @@ test('parts show their handbook figures and fuses', function () {
         ->assertSeeInOrder(['id="part-glow-plugs"', 'F18, 60 A (aqua)', 'Engine bay fuse box'], escape: false);
 });
 
+test('part numbers belong to parts that exist and name the sellers that list them', function () {
+    $sellers = ['Rimmer Bros', 'British Parts', 'Jaguar Spares North East'];
+
+    foreach (CarManual::numbers() as $part => $numbers) {
+        expect(CarManual::parts())->toHaveKey($part)
+            ->and(array_unique(array_column($numbers, 'number')))->toHaveCount(count($numbers));
+
+        foreach ($numbers as $number) {
+            expect($number['name'])->not->toBeEmpty()
+                ->and($number['number'])->toMatch('/^[A-Z0-9]{7,8}$/')
+                ->and($number['sellers'])->not->toBeEmpty()
+                ->and(array_diff($number['sellers'], $sellers))->toBeEmpty();
+        }
+    }
+});
+
+test('parts show their Jaguar numbers and can be found by them', function () {
+    $this->get(route('garage'))
+        ->assertSeeInOrder(['data-numbers="C2S43999', 'id="part-oil-filter"', 'Jaguar part numbers', 'C2S43999', 'give the seller your VIN'], escape: false);
+});
+
 test('a drone from the back checks the diff oil first, then the tyres and bearings', function () {
     expect(array_column(CarManual::faults()['rear-drone']['checks'], 'part'))
         ->toBe(['diff', 'diff-seals', 'wheels', 'rear-toe-links', 'diff', 'wheel-hubs', 'prop-coupling']);

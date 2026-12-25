@@ -35,6 +35,9 @@ To add to it, edit the JSON in `resources/garage` (the format is described in
 same key in `resources/js/garage/mechanics.js`, `details.js` or `body.js`. If it bolts to the engine, add it
 to the list in `layout.js` too.
 
+Part numbers (`numbers.json`) come from three parts sellers' listings that cover the 2.2 diesel, not from
+Jaguar's own catalogue. A number is left out when the sellers disagree.
+
 ## Accounts
 
 **Visitors** who register can comment on posts, sign the guestbook, react to posts, save posts,
