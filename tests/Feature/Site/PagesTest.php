@@ -7,10 +7,20 @@ use App\Models\Setting;
 use App\Models\SteamGame;
 use App\Models\UsesItem;
 use App\Models\Workout;
+use App\Support\SitePages;
 
 test('every public page loads for guests', function (string $route) {
     $this->get(route($route))->assertOk();
-})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'garage', 'uses', 'blog.index', 'contact', 'guestbook']);
+})->with(['home', 'about', 'projects', 'games', 'anime', 'gym', 'garage', 'debrief', 'uses', 'station', 'blog.index', 'contact', 'guestbook']);
+
+test('the menu leads to every page', function () {
+    Setting::put('station.enabled', true);
+    $menu = str($this->get(route('about'))->getContent())->betweenFirst('<nav', '</nav>')->value();
+
+    foreach (array_keys(SitePages::all()) as $route) {
+        expect($menu)->toContain('href="'.route($route).'"');
+    }
+});
 
 test('now redirects to the now section of the about page', function () {
     $this->get('/now')->assertRedirect('/about#now');
