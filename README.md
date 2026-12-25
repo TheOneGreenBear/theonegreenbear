@@ -39,8 +39,8 @@ same key in one of the files in `resources/js/garage`: `body.js`, `trim.js`, `ca
 `details.js`, `fittings.js`, `running.js` or `modules.js`. If it bolts to the engine and goes in `mechanics.js` or
 `details.js`, add it to the list in `layout.js` too.
 
-Part numbers (`numbers.json`) come from three parts sellers' listings that cover the 2.2 diesel, not from
-Jaguar's own catalogue. A number is left out when the sellers disagree.
+Part numbers (`numbers.json`) come from sellers' listings that cover the 2.2 diesel: three parts sellers and, for
+a few parts, Jaguar's own parts shop. A number is left out when the sellers disagree.
 
 ## Accounts
 

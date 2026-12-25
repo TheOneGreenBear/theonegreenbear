@@ -401,7 +401,13 @@
                 "part": "engine-mounts",
                 "title": "Check the engine mounts",
                 "how": "If it runs smoothly but the cabin shakes, watch the engine while someone goes from Drive to Reverse with their foot on the brake. Stand to the side, never in front.",
-                "fix": "Replace the mounts."
+                "fix": "Replace the mounts as a pair."
+            },
+            {
+                "part": "mount-valve",
+                "title": "Check the mounts' vacuum",
+                "how": "If it only shakes at idle and smooths out as you rev, the mounts may not be getting vacuum. With the engine off and cool, look for split or loose hoses. Then test each mount with a hand vacuum pump: a good one holds vacuum for at least a minute.",
+                "fix": "Replace the hose or mount that leaks. If they all hold, check the valve's plug, then the valve."
             },
             {
                 "part": "pistons",
@@ -937,7 +943,7 @@
                 "part": "vacuum-pump",
                 "title": "Hard pedal: check the vacuum",
                 "how": "Engine off, pump the pedal until hard, hold it and start the engine. It should sink slightly.",
-                "fix": "Doesn't sink: check the vacuum hose, pump and servo."
+                "fix": "Doesn't sink: check the vacuum hose, pump and servo. The engine mounts share this vacuum, so check their hoses too."
             },
             {
                 "part": "brake-servo",

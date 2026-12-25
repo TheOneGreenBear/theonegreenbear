@@ -195,7 +195,15 @@
             "name": "Mount, two needed",
             "number": "C2Z13435",
             "sellers": [
-                "British Parts"
+                "British Parts",
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Bracket, driver's side",
+            "number": "C2Z13432",
+            "sellers": [
+                "Jaguar"
             ]
         }
     ],
@@ -1891,6 +1899,38 @@
             "number": "C2Z14560",
             "sellers": [
                 "British Parts"
+            ]
+        }
+    ],
+    "mount-valve": [
+        {
+            "name": "Valve with its hose to the brake vacuum pipe",
+            "number": "C2Z13434",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Bracket",
+            "number": "C2Z13436",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Bolt, M6 x 14 mm",
+            "number": "XR848055",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "mount-hoses": [
+        {
+            "name": "Hose from mount to mount",
+            "number": "C2Z13433",
+            "sellers": [
+                "Jaguar"
             ]
         }
     ]
