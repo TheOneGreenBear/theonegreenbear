@@ -833,7 +833,7 @@
                 "part": "diff",
                 "title": "Check the diff oil first",
                 "how": "With the car level and cold, check the level at the fill plug. Let a little oil out into a clean tub and look for metal. Fine grey paste is normal. Flakes or glitter are not.",
-                "fix": "Metal in the oil means don't drive it: have the diff rebuilt or replaced. If it was only low, top up with the oil named in the workshop manual and find the leak."
+                "fix": "Metal in the oil means don't drive it: have the diff rebuilt or replaced. If it was only low, top up with Castrol SAF-XO 75W-90 and find the leak. It holds 0.85 litres, filled until a thin thread runs back out of the hole."
             },
             {
                 "part": "diff-seals",
@@ -972,6 +972,12 @@
                 "title": "Check the rear brakes",
                 "how": "Seized calipers, stiff cables and worn pads make the motor strain.",
                 "fix": "Free or replace the caliper. Use service mode."
+            },
+            {
+                "part": "parking-brake-module",
+                "title": "Check its control unit",
+                "how": "Behind the lining on the driver's side of the boot. With the ignition off, look for damp and loose plugs.",
+                "fix": "Dry it and find where the water gets in. Read the codes before replacing it."
             },
             {
                 "part": "fusebox-cabin",
@@ -1157,6 +1163,40 @@
                 "title": "Look for a drain",
                 "how": "Lock the car and leave it for an hour to go to sleep, then measure the current at the battery. A few hundredths of an amp is normal.",
                 "fix": "If it stays high, pull fuses one at a time until it drops. That circuit has the fault."
+            }
+        ]
+    },
+    "stop-start": {
+        "title": "Stop/start doesn't work",
+        "group": "Electrics",
+        "urgency": "plan",
+        "summary": "This car should have a second, smaller battery just for stop/start. The system switches itself off when either battery is weak, so it's often the first sign of one getting old.",
+        "safety": "Disconnect the main battery before touching the second one. The cables between them carry enough current to weld a spanner.",
+        "keywords": "stop start eco second battery secondary auxiliary small battery dual engine doesnt cut out at lights",
+        "checks": [
+            {
+                "part": "battery-sensor",
+                "title": "Rule out normal reasons",
+                "how": "It also stays off with a cold engine, when the cabin needs a lot of heating or cooling, or if the ECO button has turned it off. Try it after a 20 minute drive in mild weather.",
+                "fix": "If it works then, nothing is wrong."
+            },
+            {
+                "part": "battery",
+                "title": "Test the main battery",
+                "how": "Have it load tested. After a new battery, check that the monitor was reset.",
+                "fix": "Replace it with the same AGM type and have the monitor reset with a diagnostic tool."
+            },
+            {
+                "part": "secondary-battery",
+                "title": "Test the second battery",
+                "how": "Lift the boot floor and find the small battery next to the main one. Have it tested on its own.",
+                "fix": "Replace it with a 14 Ah AGM battery."
+            },
+            {
+                "part": "dual-battery-module",
+                "title": "Read the codes",
+                "how": "Codes starting B13C point at the two-battery system. Check the plugs behind the driver's side lining of the boot for damp.",
+                "fix": "Repair the wiring first. After that, suspect the junction box beside the battery, then this module."
             }
         ]
     },

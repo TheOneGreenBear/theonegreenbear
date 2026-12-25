@@ -15,6 +15,7 @@ import { detailParts } from './details';
 import { fittingsParts } from './fittings';
 import { placed } from './layout';
 import { mechanicalParts } from './mechanics';
+import { modulesParts } from './modules';
 import { runningParts } from './running';
 import { LOOKS } from './shapes';
 import { trimParts } from './trim';
@@ -175,7 +176,7 @@ export function createViewer(stage, { systems, onPick, onHover }) {
 
     const builders = {
         ...placed({ ...bodyParts, ...mechanicalParts, ...detailParts }),
-        ...trimParts, ...cabinParts, ...fittingsParts, ...runningParts,
+        ...trimParts, ...cabinParts, ...fittingsParts, ...runningParts, ...modulesParts,
     };
     const parts = new Map(Object.entries(builders).map(([id, build]) => [id, buildPart(id, build)]));
     parts.forEach((part) => scene.add(part.group));

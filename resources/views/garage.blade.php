@@ -104,7 +104,7 @@
 
                     <div data-part-section class="mt-8">
                         <h3 class="{{ $small }} text-ink/60">{{ __('Parts') }}</h3>
-                        <p class="mt-2 font-mono text-xs leading-relaxed text-ink/70">{{ __(':count parts are ticked. Those are checked on this car, from photos or by working on it. The rest are drawn from the handbook, sellers and how these cars are usually built.', ['count' => $parts->whereNotNull('checked')->count()]) }}</p>
+                        <p class="mt-2 font-mono text-xs leading-relaxed text-ink/70">{{ __(':count parts are ticked. Those are checked on this car, from photos or by working on it. Another :manual have their place checked in Jaguar\'s workshop manual. The rest are drawn from the handbook, sellers and how these cars are usually built.', ['count' => $parts->whereNotNull('checked')->count(), 'manual' => $parts->whereNull('checked')->whereNotNull('manual')->count()]) }}</p>
                         <div class="mt-2 divide-y divide-dashed divide-ink/15 border-y border-ink/15">
                             @foreach ($partsBySystem as $system => $group)
                                 <details data-part-group class="group font-mono text-sm">
@@ -191,6 +191,12 @@
                                     </div>
                                 @endisset
                             @endforeach
+                            @isset($part['manual'])
+                                <div class="border-l-4 border-ink/25 pl-3">
+                                    <dt class="{{ $small }} text-ink/60">{{ __('Checked in the workshop manual') }}</dt>
+                                    <dd class="mt-1">{{ $part['manual'] === 'car' ? __('Yes, its place matches the XF pages.') : __('Yes, for this engine. The manual shows it fitted in a different car.') }}</dd>
+                                </div>
+                            @endisset
                             @foreach ($part['specs'] ?? [] as $spec)
                                 <div class="border-l-4 border-ink/25 pl-3">
                                     <dt class="{{ $small }} text-ink/60">{{ $spec['label'] }}</dt>
@@ -229,7 +235,7 @@
                             <p class="mt-3 text-xs text-ink/70">{{ __('Turn the ignition off first and fit the same rating. If a new fuse blows too, find out why before trying another.') }}</p>
                         @endisset
                         @if (isset($part['specs']) || isset($fuses[$key]) || isset($fusesByPart[$key]))
-                            <p class="mt-3 text-[11px] text-ink/60">{{ __("Figures and fuses are from Jaguar's XF handbook (JJM 10 02 40 132). Check them against the one in your car.") }}</p>
+                            <p class="mt-3 text-[11px] text-ink/60">{{ __("Figures and fuses are from Jaguar's XF handbook (JJM 10 02 40 132) and its 2011 to 2015 workshop manual. Check them against your own car before relying on them.") }}</p>
                         @endif
                         @isset($numbers[$key])
                             <table class="mt-6 w-full text-left text-xs">
