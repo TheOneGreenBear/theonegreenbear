@@ -102,8 +102,7 @@ export const cabinParts = {
     'parcel-shelf': () => {
         const at = (u, v) => { const t = v * 2 - 1; return [mix(-1.33, -1.97, u), 1.048 + Math.abs(t) ** 8 * 0.012 + u ** 6 * 0.008, t * mix(0.74, 0.58, u)]; };
         return one([-0.1, 0.48, 0], sheet('trim', at, 8, 16), box('trim', [0.012, 0.035, 1.46], [-1.327, 1.034, 0]),
-            [0.56, 0.12, -0.56].map((z) => [box('plastic', [0.03, 0.01, 0.075], [-1.372, 1.052, z]), box('belt', [0.01, 0.003, 0.055], [-1.372, 1.0575, z])]),
-            SIDES.map((s) => box('dark', [0.44, 0.006, 0.46], [-1.66, 1.051, 0.33 * s])));
+            [0.56, 0.12, -0.56].map((z) => [box('plastic', [0.03, 0.01, 0.075], [-1.372, 1.052, z]), box('belt', [0.01, 0.003, 0.055], [-1.372, 1.0575, z])]));
     },
     'boot-liner': () => one([-0.3, 0.3, 0],
         sheet('trim', (u, v) => { const [x, z] = BOOT_SIDE[Math.round(u * 7)]; return [x, 0.572 + v * 0.36, z + v ** 3 * 0.02]; }, 7, 5, true),
@@ -190,22 +189,6 @@ export const cabinParts = {
             tilted(0.75, [0.1, 0.335, z + 0.17 * s], box('steel', [0.15, 0.022, 0.006], [0, 0, 0])), tilted(0.75, [-0.15, 0.335, z + 0.17 * s], box('steel', [0.15, 0.022, 0.006], [0, 0, 0])),
             box('dark', [0.44, 0.03, 0.012], [-0.02, 0.388, z + 0.17 * s])]),
         bolts([0.17, -0.17].flatMap((o) => [-0.255, 0.215].map((x) => [x, 0.276, z + o])), 'y', 0.009), [0.17, -0.2].map((x) => cyl('steel', 0.009, 0.34, 'z', [x, 0.386, z], 0.009, 10)))),
-    'seat-motors': () => SIDES.map((s) => piece([0.12, 0.14, 0.2 * s],
-        // Forwards and back, up and down, then the backrest.
-        cyl('dark', 0.021, 0.08, 'z', [0.12, 0.305, 0.38 * s], 0.021, 16), box('plastic', [0.045, 0.045, 0.03], [0.12, 0.305, 0.44 * s]), SIDES.map((e) => cyl('steel', 0.005, 0.12, 'z', [0.12, 0.305, (0.38 + 0.1 * e) * s], 0.005, 8)),
-        cyl('dark', 0.021, 0.09, 'x', [-0.09, 0.33, 0.5 * s], 0.021, 16), box('alloy', [0.03, 0.05, 0.045], [-0.15, 0.335, 0.505 * s]), box('plastic', [0.02, 0.025, 0.02], [-0.035, 0.33, 0.5 * s]),
-        cyl('dark', 0.02, 0.08, 'z', [-0.27, 0.55, 0.42 * s], 0.02, 16), box('alloy', [0.05, 0.05, 0.03], [-0.27, 0.55, 0.475 * s]),
-        // The switches on the outside of the seat, shaped like the seat they move.
-        soft('trim', [0.2, 0.05, 0.01], [0.02, 0.465, 0.634 * s]), soft('alloy', [0.075, 0.014, 0.012], [0.05, 0.46, 0.643 * s]), tilted(0.25, [-0.025, 0.468, 0.643 * s], soft('alloy', [0.014, 0.036, 0.012], [0, 0, 0])),
-        pipe('power', 0.0025, [[0.02, 0.46, 0.625 * s], [0.02, 0.36, 0.56 * s], [0.08, 0.32, 0.46 * s]], 5))),
-    'seat-heaters': () => FRONT_SEATS.map((z) => {
-        // Just under the leather, so they only show when the seat is moved away.
-        const wire = (point) => row(9, (i) => (i % 2 ? [point(i / 8, 0), point(i / 8, 1)] : [point(i / 8, 1), point(i / 8, 0)])).flat();
-        return piece([0.1, 0.62, z * 0.25],
-            box('lamp', [0.34, 0.003, 0.34], [0, 0.531, z]), pipe('copper', 0.0022, wire((a, b) => [-0.15 + a * 0.3, 0.5345, z + (b - 0.5) * 0.3]), 4),
-            box('lamp', [0.003, 0.4, 0.34], [-0.2375, 0.79, z]), pipe('copper', 0.0022, wire((a, b) => [-0.2345, 0.61 + a * 0.36, z + (b - 0.5) * 0.3]), 4),
-            pipe('power', 0.0025, [[-0.15, 0.53, z + 0.12], [-0.19, 0.48, z + 0.12], [-0.17, 0.41, z + 0.12]], 5), box('plastic', [0.024, 0.016, 0.02], [-0.168, 0.405, z + 0.12]));
-    }),
     'rear-seat-belts': () => [[0.56, 0.24], [0.12, -0.12], [-0.56, -0.24]].map(([z, to]) => {
         const lean = Math.sign(to - z);
         return piece([0.12, 0.5, z * 0.35],

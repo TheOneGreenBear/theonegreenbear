@@ -531,9 +531,7 @@
             "amps": 5,
             "colour": "tan",
             "circuit": "Tyre pressure monitoring",
-            "parts": [
-                "tyre-pressure-sensors"
-            ]
+            "parts": []
         },
         {
             "fuse": "F33",

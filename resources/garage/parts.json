@@ -73,7 +73,7 @@
         "system": "body",
         "name": "Front seats",
         "where": "Cabin.",
-        "does": "Front seats, with heating, motors and side airbags depending on trim.",
+        "does": "Front seats, moved by hand, with side airbags.",
         "signs": "An airbag light after moving a seat is often the plug underneath. Leave it to a specialist."
     },
     "dashboard": {
@@ -308,7 +308,8 @@
         "name": "Timing belt",
         "where": "Front of the engine, behind the timing cover.",
         "does": "Keeps the camshafts in step with the crankshaft. It also drives the water pump.",
-        "signs": "It usually gives no warning. If it snaps, the valves hit the pistons."
+        "signs": "It usually gives no warning. If it snaps, the valves hit the pistons.",
+        "done": "Replaced in June 2021."
     },
     "timing-cover": {
         "system": "engine",
@@ -693,7 +694,8 @@
         "name": "Fuel filter",
         "where": "Top of the engine, under the engine cover.",
         "does": "Keeps dirt and water away from the high-pressure pump.",
-        "signs": "Low power, stalling and rail pressure codes. The system needs priming after a change."
+        "signs": "Low power, stalling and rail pressure codes. The system needs priming after a change.",
+        "done": "Replaced."
     },
     "hp-pump": {
         "system": "fuel",
@@ -798,7 +800,8 @@
         "name": "Water pump",
         "where": "Front of the engine, driven by the timing belt.",
         "does": "Pushes coolant round the engine.",
-        "signs": "Weeping coolant, a noisy bearing or overheating. Change it with the timing belt."
+        "signs": "Weeping coolant, a noisy bearing or overheating. Change it with the timing belt.",
+        "done": "Replaced."
     },
     "thermostat": {
         "system": "cooling",
@@ -1014,7 +1017,7 @@
         "specs": [
             {
                 "label": "Bottle size",
-                "value": "5.5 litres with headlight washers, 4.4 litres without"
+                "value": "5.5 litres"
             }
         ]
     },
@@ -1210,7 +1213,8 @@
         "name": "Automatic gearbox",
         "where": "Behind the engine, under the centre console.",
         "does": "Eight-speed automatic.",
-        "signs": "Jerky, late or missing gears. Check fluid condition and codes before condemning it."
+        "signs": "Jerky, late or missing gears. Check fluid condition and codes before condemning it.",
+        "done": "Gearbox oil changed."
     },
     "torque-converter": {
         "system": "drivetrain",
@@ -1252,7 +1256,8 @@
         "name": "Rear differential",
         "where": "Between the rear wheels.",
         "does": "Splits drive between the rear wheels.",
-        "signs": "A whine that changes when you lift off, or oil leaks at the seals."
+        "signs": "A whine that changes when you lift off, or oil leaks at the seals.",
+        "done": "Oil changed."
     },
     "driveshafts": {
         "system": "drivetrain",
@@ -1474,7 +1479,8 @@
         "name": "Front suspension arms",
         "where": "From the front subframe to each wheel hub.",
         "does": "Locate the front wheels.",
-        "signs": "Worn bushes and ball joints knock over bumps and wear tyres."
+        "signs": "Worn bushes and ball joints knock over bumps and wear tyres.",
+        "done": "Curved lower arms (banana arms) replaced."
     },
     "anti-roll-bars": {
         "system": "suspension",
@@ -1781,7 +1787,7 @@
         "system": "body",
         "name": "Parcel shelf",
         "where": "Behind the rear seat, under the back window.",
-        "does": "Covers the front of the boot. Cars with a better sound system may have speakers in it.",
+        "does": "Covers the front of the boot.",
         "signs": "Rattles, or fading from the sun."
     },
     "boot-liner": {
@@ -1857,7 +1863,7 @@
     "shift-paddles": {
         "system": "electrical",
         "name": "Gear paddles",
-        "where": "Behind the steering wheel, if fitted.",
+        "where": "Behind the steering wheel.",
         "does": "Change gear by hand: one side up, the other down.",
         "signs": "No response from one side. Check it isn't the whole wheel losing its connection."
     },
@@ -1902,20 +1908,6 @@
         "where": "Under each front seat, bolted to the floor.",
         "does": "Let the seat slide back and forth, and lock it in place.",
         "signs": "A seat that rocks or jams. Look for coins and grit in the rails."
-    },
-    "seat-motors": {
-        "system": "electrical",
-        "name": "Seat motors and switches",
-        "where": "Under the front seats, with switches on the outer side.",
-        "does": "Move electric seats.",
-        "signs": "One direction that won't work. Check the fuse first. Leave the plugs under the seat to a specialist, because one is for the airbag."
-    },
-    "seat-heaters": {
-        "system": "electrical",
-        "name": "Seat heaters",
-        "where": "Under the covers of the front seats, if fitted.",
-        "does": "Thin wires that warm the seat.",
-        "signs": "Half a seat that stays cold, or a hot spot. Switch a seat with a hot spot off."
     },
     "rear-seat-belts": {
         "system": "body",
@@ -2354,7 +2346,7 @@
     "headlight-washers": {
         "system": "electrical",
         "name": "Headlight washer jets",
-        "where": "In the front bumper below the headlights, if fitted.",
+        "where": "In the front bumper below the headlights.",
         "does": "Pop out and spray the headlights clean.",
         "signs": "A cover that stays out or goes missing, or washer fluid that runs out fast."
     },
@@ -2382,15 +2374,8 @@
     "audio-amplifier": {
         "system": "electrical",
         "name": "Audio amplifier",
-        "where": "In the boot, behind the side lining. The exact spot isn't confirmed.",
+        "where": "In the boot, behind the side lining, if fitted. The exact spot isn't confirmed.",
         "does": "Powers the speakers.",
         "signs": "No sound from any speaker while the screen still works. Check its fuse and look for damp."
-    },
-    "tyre-pressure-sensors": {
-        "system": "suspension",
-        "name": "Tyre pressure sensors",
-        "where": "Inside each wheel, on the back of the valve, if fitted.",
-        "does": "Measure the tyre pressure and send it to the car by radio.",
-        "signs": "A tyre pressure warning with good tyres. Their batteries wear out and can't be changed."
     }
 }
