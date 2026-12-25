@@ -2,6 +2,7 @@ import './BrokenImages';
 import './CodeBlocks';
 import { initCrosshair, initScramble } from './Hud';
 import './Garage';
+import './NightSwitch';
 import { initParallax } from './Parallax';
 import './Passkeys';
 import './QuickSearch';

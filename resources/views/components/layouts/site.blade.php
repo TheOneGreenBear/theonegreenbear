@@ -14,7 +14,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        @include('partials.head', ['forceDark' => true])
+        @include('partials.head', ['nightVision' => true])
         @stack('head')
     </head>
     {{-- Same framed look as the home page: a fog-paper window over the drifting fog, navbar on top, grain over everything. --}}

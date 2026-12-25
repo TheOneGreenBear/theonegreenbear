@@ -9,6 +9,7 @@
         <title>{{ __('Something broke') }} · {{ config('app.name') }}</title>
         <link rel="icon" href="/favicon.ico" sizes="any">
         @vite(['resources/css/app.css'])
+        @include('partials.night-vision')
     </head>
     <body class="theme-greenbear flex min-h-screen items-center justify-center bg-paper p-6 text-center text-ink antialiased">
         <main class="max-w-xl">

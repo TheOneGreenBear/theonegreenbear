@@ -9,7 +9,10 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('feed') }}">
 
+        <meta name="theme-color" content="#d8dad1">
+
         @include('partials.assets')
+        @include('partials.night-vision')
     </head>
     
 <body class="grain antialiased h-screen w-full relative overflow-hidden bg-sand text-ink">
