@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Sync\SiteSync;
+use App\Models\CarDeadline;
 use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\GuestbookEntry;
@@ -31,6 +32,7 @@ new #[Layout('components.layouts.app')] #[Title('Admin')] class extends Componen
                 ['count' => GuestbookEntry::pending()->count(), 'label' => __('guestbook notes to review'), 'href' => route('admin.moderation', ['tab' => 'guestbook'])],
                 ['count' => Recommendation::where('status', 'pending')->count(), 'label' => __('new recommendations'), 'href' => route('admin.recommendations')],
                 ['count' => ContactMessage::unread()->count(), 'label' => __('unread messages'), 'href' => route('admin.messages')],
+                ['count' => CarDeadline::near()->count(), 'label' => __('car dates coming up or gone by'), 'href' => route('admin.garage')],
                 ['count' => collect(SiteSync::providers())->filter(fn (string $provider) => SyncRun::latestFor($provider)?->failed())->count(), 'label' => __('failing syncs'), 'href' => route('admin.integrations')],
             ], fn ($item) => $item['count'] > 0),
             'drafts' => Post::whereNull('published_at')->orWhere('published_at', '>', now())->latest('updated_at')->limit(5)->get(),

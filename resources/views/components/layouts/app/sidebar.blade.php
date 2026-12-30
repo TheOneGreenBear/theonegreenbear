@@ -17,6 +17,7 @@
                     'moderation' => \App\Models\Comment::pending()->count() + \App\Models\GuestbookEntry::pending()->count(),
                     'recommendations' => \App\Models\Recommendation::where('status', 'pending')->count(),
                     'messages' => \App\Models\ContactMessage::unread()->count(),
+                    'garage' => \App\Models\CarDeadline::near()->count(),
                 ];
             @endphp
 
@@ -28,7 +29,7 @@
                 <flux:navlist.group :heading="__('Write')" class="grid">
                     <flux:navlist.item icon="pencil-square" :href="route('admin.posts.index')" :current="request()->routeIs('admin.posts.*')" wire:navigate>{{ __('Blog posts') }}</flux:navlist.item>
                     <flux:navlist.item icon="bolt" :href="route('admin.gym')" :current="request()->routeIs('admin.gym')" wire:navigate>{{ __('Gym log') }}</flux:navlist.item>
-                    <flux:navlist.item icon="wrench-screwdriver" :href="route('admin.garage')" :current="request()->routeIs('admin.garage')" wire:navigate>{{ __('Car logbook') }}</flux:navlist.item>
+                    <flux:navlist.item icon="wrench-screwdriver" :href="route('admin.garage')" :current="request()->routeIs('admin.garage')" :badge="$pending['garage'] ?: null" wire:navigate>{{ __('Car logbook') }}</flux:navlist.item>
                     <flux:navlist.item icon="computer-desktop" :href="route('admin.uses')" :current="request()->routeIs('admin.uses')" wire:navigate>{{ __('Uses') }}</flux:navlist.item>
                     <flux:navlist.item icon="star" :href="route('admin.curation')" :current="request()->routeIs('admin.curation')" wire:navigate>{{ __('Curation') }}</flux:navlist.item>
                 </flux:navlist.group>

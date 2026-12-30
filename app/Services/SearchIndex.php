@@ -31,7 +31,7 @@ class SearchIndex
         'admin.posts.create' => ['Write a post', null],
         'admin.posts.index' => ['Manage posts', null],
         'admin.gym' => ['Log a workout', null],
-        'admin.garage' => ['Car logbook', null],
+        'admin.garage' => ['Car logbook', 'Log work on the car, and when the MOT and insurance run out'],
         'admin.moderation' => ['Moderation', 'Comments and guestbook entries'],
         'admin.messages' => ['Messages', 'The contact form inbox'],
         'admin.recommendations' => ['Recommendations', null],

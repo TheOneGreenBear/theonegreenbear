@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\CarDeadline;
 use App\Models\LogbookEntry;
 use App\Models\Setting;
 use App\Support\CarManual;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -27,12 +29,19 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
     /** @var list<string> Keys from the car manual. */
     public array $parts = [];
 
+    /** For an MOT or a service: when the next one is due. Empty leaves that date as it is. */
+    public string $next_due = '';
+
+    /** @var array<string, string> Deadline name => date. */
+    public array $deadlines = [];
+
     public string $plate = '';
 
     public bool $showCosts = false;
 
     public function mount(): void
     {
+        $this->loadDeadlines();
         $this->plate = (string) Setting::get('garage.plate');
         $this->showCosts = (bool) Setting::get('garage.show_costs');
     }
@@ -42,6 +51,7 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
         $this->resetForm();
         $this->done_on = now()->toDateString();
         $this->showForm = true;
+        $this->suggestNextDue();
     }
 
     public function edit(int $id): void
@@ -61,6 +71,25 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
         $this->showForm = true;
     }
 
+    public function updated(string $property): void
+    {
+        if (in_array($property, ['kind', 'done_on'], true) && ! $this->editing) {
+            $this->suggestNextDue();
+        }
+    }
+
+    private function suggestNextDue(): void
+    {
+        $day = Carbon::canBeCreatedFromFormat($this->done_on, 'Y-m-d') ? Carbon::parse($this->done_on) : null;
+
+        $this->next_due = $day && $this->hasDeadline() ? (string) CarDeadline::nextAfter($this->kind, $day)?->toDateString() : '';
+    }
+
+    private function hasDeadline(): bool
+    {
+        return array_key_exists($this->kind, CarDeadline::NAMES);
+    }
+
     public function save(): void
     {
         $validated = $this->validate([
@@ -74,7 +103,8 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
             'private_notes' => ['nullable', 'string', 'max:3000'],
             'parts' => ['array', 'max:50'],
             'parts.*' => ['distinct', Rule::in(array_keys(CarManual::parts()))],
-        ], attributes: ['done_on' => __('date')]);
+            'next_due' => ['nullable', 'date_format:Y-m-d', 'after:done_on', 'before:+10 years'],
+        ], attributes: ['done_on' => __('date'), 'next_due' => __('next one')]);
 
         $entry = $this->editing ? LogbookEntry::findOrFail($this->editing) : new LogbookEntry;
         $entry->fill([
@@ -87,6 +117,11 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
             'private_notes' => trim($this->private_notes) ?: null,
             'parts' => array_values($this->parts),
         ])->save();
+
+        if ($this->next_due !== '' && $this->hasDeadline()) {
+            CarDeadline::updateOrCreate(['name' => $this->kind], ['due_on' => $this->next_due]);
+            $this->loadDeadlines();
+        }
 
         $this->resetForm();
         session()->flash('garage_status', __('Saved to the logbook.'));
@@ -106,6 +141,23 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
         $this->resetForm();
     }
 
+    public function saveDeadlines(): void
+    {
+        $this->validate(
+            ['deadlines.*' => ['nullable', 'date_format:Y-m-d', 'after:2000-01-01', 'before:+10 years']],
+            attributes: collect(CarDeadline::NAMES)->mapWithKeys(fn (string $label, string $name) => ["deadlines.{$name}" => __($label)])->all(),
+        );
+
+        foreach (array_keys(CarDeadline::NAMES) as $name) {
+            ($this->deadlines[$name] ?? '') !== ''
+                ? CarDeadline::updateOrCreate(['name' => $name], ['due_on' => $this->deadlines[$name]])
+                : CarDeadline::whereKey($name)->delete();
+        }
+
+        $this->loadDeadlines();
+        session()->flash('garage_deadlines', __('Dates saved.'));
+    }
+
     public function savePublic(): void
     {
         $this->plate = mb_strtoupper(trim(preg_replace('/\s+/', ' ', $this->plate)));
@@ -115,9 +167,19 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
         session()->flash('garage_public', __('Saved.'));
     }
 
+    private function loadDeadlines(): void
+    {
+        $saved = CarDeadline::all()->keyBy('name');
+        $this->deadlines = array_map(fn () => '', CarDeadline::NAMES);
+
+        foreach ($saved as $name => $deadline) {
+            $this->deadlines[$name] = $deadline->due_on->toDateString();
+        }
+    }
+
     private function resetForm(): void
     {
-        $this->reset('editing', 'showForm', 'done_on', 'kind', 'title', 'notes', 'mileage', 'cost', 'private_notes', 'parts');
+        $this->reset('editing', 'showForm', 'done_on', 'kind', 'title', 'notes', 'mileage', 'cost', 'private_notes', 'parts', 'next_due');
         $this->resetValidation();
     }
 
@@ -131,9 +193,11 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
                 __('This year') => (int) LogbookEntry::whereYear('done_on', now()->year)->sum('cost_pence'),
                 __('In total') => (int) LogbookEntry::sum('cost_pence'),
             ],
+            'saved' => CarDeadline::all()->keyBy('name'),
             'library' => $this->showForm
                 ? collect(CarManual::parts())->map(fn (array $part, string $key) => ['key' => $key, 'name' => $part['name'], 'system' => $systems[$part['system']]])->values()->all()
                 : [],
+            'emails' => config('site.owner_email') && ! in_array(config('mail.default'), ['log', 'array'], true),
         ];
     }
 }; ?>
@@ -158,8 +222,8 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
             <flux:heading size="lg" level="2">{{ $editing ? __('Edit entry') : __('New entry') }}</flux:heading>
 
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <flux:input type="date" wire:model="done_on" :label="__('Date')" required />
-                <flux:select wire:model="kind" :label="__('Kind')">
+                <flux:input type="date" wire:model.live="done_on" :label="__('Date')" required />
+                <flux:select wire:model.live="kind" :label="__('Kind')">
                     @foreach (LogbookEntry::KINDS as $key => $label)
                         <option value="{{ $key }}">{{ __($label) }}</option>
                     @endforeach
@@ -231,12 +295,41 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
             <flux:textarea wire:model="notes" :label="__('Notes')" :description="__('Shown on the Garage page.')" rows="3" />
             <flux:textarea wire:model="private_notes" :label="__('Private notes')" :description="__('Only you see these: the garage, invoice numbers, the warranty.')" rows="2" />
 
+            @if (array_key_exists($kind, CarDeadline::NAMES))
+                <flux:input type="date" class="max-w-xs" wire:model="next_due" :label="__('Next one due')" :description="__('Changes the date below that you get reminders for. Leave it empty to keep that date as it is.')" />
+            @endif
+
             <div class="flex gap-2">
                 <flux:button type="submit" variant="primary">{{ __('Save entry') }}</flux:button>
                 <flux:button type="button" variant="ghost" wire:click="cancel">{{ __('Cancel') }}</flux:button>
             </div>
         </form>
     @endif
+
+    <form wire:submit="saveDeadlines" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+        <div>
+            <flux:heading size="lg" level="2">{{ __('What runs out when') }}</flux:heading>
+            <flux:text size="sm" class="mt-1">{{ $emails
+                ? __('You get an email 30 days, 7 days and 1 day before each date, and one when it has gone by. Visitors never see these.')
+                : __('Email isn\'t set up on this site, so watch the to-do list in the overview: a date appears there 30 days ahead. Visitors never see these.') }}</flux:text>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach (CarDeadline::NAMES as $name => $label)
+                <div>
+                    <flux:input type="date" wire:model="deadlines.{{ $name }}" :label="__($label)" />
+                    @isset($saved[$name])
+                        <flux:text size="sm" class="mt-1 {{ $saved[$name]->daysLeft() <= 7 ? 'font-medium text-red-600 dark:text-red-400' : '' }}">{{ ucfirst($saved[$name]->when()) }}</flux:text>
+                    @endisset
+                </div>
+            @endforeach
+        </div>
+
+        <div class="flex items-center gap-3">
+            <flux:button type="submit">{{ __('Save dates') }}</flux:button>
+            @if (session('garage_deadlines')) <flux:text size="sm" role="status">{{ session('garage_deadlines') }}</flux:text> @endif
+        </div>
+    </form>
 
     <ul class="flex flex-col gap-3">
         @forelse ($entries as $entry)

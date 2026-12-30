@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\CarDeadline;
 use App\Models\ContactMessage;
 use App\Models\Discovery;
 use App\Models\Favourite;
@@ -29,6 +30,7 @@ class PageCache
 
     /** Models whose changes never show on a cached page, so saving them needn't clear it. */
     public const IGNORED_MODELS = [
+        CarDeadline::class,
         ContactMessage::class,
         Discovery::class,
         Favourite::class,
