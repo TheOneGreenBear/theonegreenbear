@@ -161,7 +161,7 @@
                 </p>
 
                 @php
-                    $tags = ['post' => 'Blog', 'game' => 'Steam', 'anime' => 'Anime', 'code' => 'GitHub', 'gym' => 'Gym', 'record' => 'PB'];
+                    $tags = ['post' => 'Blog', 'game' => 'Steam', 'anime' => 'Anime', 'code' => 'GitHub', 'gym' => 'Gym', 'record' => 'PB', 'car' => 'Garage'];
                 @endphp
                 <ol class="mt-10 border-t border-ink/15 font-mono">
                     @foreach ($activity as $event)

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\AnimeEntry;
 use App\Models\DayLog;
 use App\Models\GithubRepo;
+use App\Models\LogbookEntry;
 use App\Models\Post;
 use App\Models\SteamGame;
 use App\Models\Workout;
@@ -15,7 +16,7 @@ use Illuminate\Support\Collection;
 
 /**
  * One timeline of recent activity across the site's sources: blog posts, Steam, MyAnimeList,
- * GitHub, the gym log and new personal bests. Hidden (curated-out) items are left out.
+ * GitHub, the gym log, new personal bests and work on the car. Hidden (curated-out) items are left out.
  */
 class ActivityFeed
 {
@@ -33,6 +34,7 @@ class ActivityFeed
             ->merge($this->code($limit))
             ->merge($this->workouts($limit))
             ->merge($this->records($limit))
+            ->merge($this->car($limit))
             // Same moment: keep a stable, sensible order (a record before the session it came from).
             ->sortBy([['at', 'desc'], ['order', 'asc']])
             ->take($limit)
@@ -59,6 +61,7 @@ class ActivityFeed
             ->merge($this->code(null, $dates))
             ->merge($this->workouts(null, $dates))
             ->merge($this->records(null, $dates))
+            ->merge($this->car(null, $dates))
             // The daily log and the latest state can both know about the same day; once is enough.
             ->unique(fn (array $event) => $event['type'].'|'.$event['title'].'|'.$event['at']->toDateString())
             ->sortBy([['at', 'asc'], ['order', 'asc']])
@@ -131,6 +134,15 @@ class ActivityFeed
             ->when($dates, fn (Collection $records) => $records->filter(fn (array $record) => $record['at']->between(...$dates)))
             ->sortByDesc('at')
             ->take($limit);
+    }
+
+    private function car(?int $limit, ?array $dates = null): Collection
+    {
+        return $this->within($dates, 'done_on', LogbookEntry::query())->newestFirst()->take($limit)->get()->map(fn (LogbookEntry $entry) => $this->event(
+            type: 'car', verb: __('Worked on the car'), title: $entry->title,
+            detail: $entry->kindLabel(),
+            url: route('garage')."#log-{$entry->id}", at: $entry->done_on, dateOnly: true,
+        ));
     }
 
     /** Shows by the day they were finished (the feed itself goes by when the list last changed). */

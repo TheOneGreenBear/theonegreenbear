@@ -3,6 +3,7 @@
 use App\Models\LogbookEntry;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\ActivityFeed;
 use Livewire\Volt\Volt;
 
 function logged(array $attributes = []): LogbookEntry
@@ -50,6 +51,16 @@ test('an entry about a part that has left the car manual still works', function 
 
     expect($entry->partNames())->toHaveCount(1)->toHaveKey('turbo');
     $this->get(route('garage'))->assertOk()->assertDontSee('href="#part-gone-part"', escape: false);
+});
+
+test('work on the car is in the activity log, the debrief and quick search', function () {
+    $this->travelTo('2026-11-20 12:00:00');
+    $entry = logged();
+
+    expect(app(ActivityFeed::class)->latest()->first())->toMatchArray(['type' => 'car', 'title' => 'Front discs and pads', 'url' => route('garage')."#log-{$entry->id}"])
+        ->and(collect($this->get(route('search'))->json())->pluck('items', 'name')['Car logbook'][0])->toMatchArray(['title' => 'Front discs and pads', 'detail' => '3 Nov 2026 · Repair', 'url' => "/garage#log-{$entry->id}"]);
+    $this->get(route('home'))->assertOk()->assertSeeInOrder(['Garage', 'Worked on the car', 'Front discs and pads']);
+    $this->get(route('debrief', 2026))->assertOk()->assertSee('Front discs and pads');
 });
 
 /*
