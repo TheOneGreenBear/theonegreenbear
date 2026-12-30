@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 class SearchIndex
 {
     private const ACCOUNT_PAGES = [
-        'dashboard' => ['Your file', 'Favourites, comments and recommendations'],
+        'dashboard' => ['Your file', 'Your clearance, favourites and comments'],
         'recommend' => ['Recommend', 'Something I should watch, play or listen to'],
         'profile.edit' => ['Account settings', 'Name, email, password and your data'],
     ];
@@ -48,9 +48,10 @@ class SearchIndex
      */
     public function groupsFor(?User $user): array
     {
+        $isOwner = $user?->can('site-owner') ?? false;
         $groups = [
-            $this->group(__('Pages'), $this->pages(SitePages::all() + ($user ? self::ACCOUNT_PAGES : [])), start: true),
-            $this->group(__('Admin'), $this->pages($user?->can('site-owner') ? self::ADMIN_PAGES : []), start: true),
+            $this->group(__('Pages'), $this->pages(SitePages::all() + ($user ? self::ACCOUNT_PAGES : []), $isOwner), start: true),
+            $this->group(__('Admin'), $this->pages($isOwner ? self::ADMIN_PAGES : []), start: true),
             $this->group(__('Posts'), $this->posts()),
             $this->group(__('Projects'), $this->projects()),
             $this->group(__('Games'), $this->games()),
@@ -72,9 +73,12 @@ class SearchIndex
     }
 
     /** @param  array<string, array{string, ?string}>  $pages */
-    private function pages(array $pages): Collection
+    private function pages(array $pages, bool $forOwner = false): Collection
     {
-        return collect($pages)->map(fn (array $page, string $route) => $this->item(__($page[0]), [__($page[1])], route($route, absolute: false)));
+        // The owner has to ask for their own file: without that, they end up in the admin area.
+        $extra = fn (string $route) => $forOwner && $route === 'dashboard' ? ['own' => 1] : [];
+
+        return collect($pages)->map(fn (array $page, string $route) => $this->item(__($page[0]), [__($page[1])], route($route, $extra($route), absolute: false)));
     }
 
     private function posts(): Collection

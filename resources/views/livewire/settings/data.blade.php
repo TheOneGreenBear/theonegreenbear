@@ -16,6 +16,7 @@ new #[Layout('components.layouts.site')] #[Title('Your data')] class extends Com
                 __('Favourites') => $user->favourites()->count(),
                 __('Reactions') => $user->reactions()->count(),
                 __('Recommendations') => $user->recommendations()->count(),
+                __('Discoveries') => $user->discoveries()->count(),
                 __('Contact messages') => $user->contactMessages()->count(),
             ],
         ];

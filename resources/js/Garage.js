@@ -5,6 +5,7 @@
 // codes, and opening something points it out on the car. The 3D code is big, so it loads separately
 // (garage/viewer.js), and the rest works while it loads or if the browser can't run it.
 
+import { found } from './Discoveries';
 import { lenisFor } from './SmoothScroll';
 
 const CODE = /\b[PCBU][0-9A-F]{4}\b/gi;
@@ -202,6 +203,7 @@ function initGarage(root) {
         $$('[data-body]').forEach((input) => input.addEventListener('change', () => viewer.setBody(input.value)));
         $$('[data-system-toggle]').forEach((box) => box.addEventListener('change', () => viewer.setSystem(box.value, box.checked)));
         $('[data-explode]').addEventListener('input', (event) => viewer.setExplode(Number(event.target.value) / 100));
+        $('[data-explode]').addEventListener('change', (event) => event.target.value === event.target.max && found('bolts'));
         $$('[data-camera]').forEach((button) => button.addEventListener('click', () => viewer.setView(button.dataset.camera)));
         $$('[data-zoom]').forEach((button) => button.addEventListener('click', () => viewer.zoom(Number(button.dataset.zoom))));
         $('[data-only-none]').addEventListener('click', () => {

@@ -73,6 +73,7 @@ new class extends Component {
                 <li wire:key="comment-{{ $comment->id }}" class="border-l-2 {{ $comment->isApproved() ? 'border-ink/20' : 'border-dashed border-azuki/60' }} pl-4">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-ink/50">
                         <span class="text-ink">{{ $comment->user->name }}</span>
+                        <x-owner-mark :user="$comment->user" />
                         <time datetime="{{ $comment->created_at->toIso8601String() }}">{{ $comment->created_at->diffForHumans() }}</time>
                         @unless ($comment->isApproved())
                             <span class="text-azuki">{{ __('Pending review') }}</span>

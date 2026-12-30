@@ -48,6 +48,9 @@
             <flux:spacer />
 
             <flux:navlist variant="outline">
+                <flux:navlist.item icon="finger-print" :href="route('dashboard', ['own' => 1])">
+                {{ __('Your own file') }}
+                </flux:navlist.item>
                 <flux:navlist.item icon="arrow-top-right-on-square" :href="route('home')">
                 {{ __('View site') }}
                 </flux:navlist.item>

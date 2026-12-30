@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\Clearance;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -29,6 +30,7 @@ class DataExportController extends Controller
     /** @return array<string, mixed> */
     public static function for(User $user): array
     {
+        $clearance = Clearance::of($user);
         $user->load(['passkeys', 'comments.commentable', 'guestbookEntries', 'favourites.favouritable', 'reactions.reactable', 'recommendations', 'contactMessages']);
 
         return [
@@ -39,6 +41,16 @@ class DataExportController extends Controller
                 'email_verified_at' => $user->email_verified_at?->toIso8601String(),
                 'two_factor_enabled' => $user->two_factor_confirmed_at !== null,
                 'created_at' => $user->created_at?->toIso8601String(),
+            ],
+            'clearance' => [
+                'level' => $clearance->level,
+                'name' => $clearance->name(),
+                // Hidden finds are among these.
+                'entries' => $clearance->entries()->whereNotNull('since')->values()->map(fn (array $entry) => [
+                    'name' => $entry['name'],
+                    'text' => $entry['text'],
+                    'since' => $entry['since']->toIso8601String(),
+                ]),
             ],
             'devices' => $user->sessions()->orderByDesc('last_activity')->get()->map(fn (object $session) => [
                 'browser' => $session->user_agent,

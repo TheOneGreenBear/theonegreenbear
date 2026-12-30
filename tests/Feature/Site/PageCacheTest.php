@@ -2,6 +2,7 @@
 
 use App\Models\GithubRepo;
 use App\Models\Post;
+use App\Models\Recommendation;
 use App\Models\SyncRun;
 use App\Models\User;
 use App\Models\UsesItem;
@@ -53,6 +54,22 @@ test('deleting content clears the cache', function () {
     $item->delete();
 
     $this->get(route('uses'))->assertDontSee('Test Keyboard');
+});
+
+test('saving, reacting and sending a tip leave the cache alone', function () {
+    $user = User::factory()->create();
+    $post = Post::factory()->create();
+    $this->get(route('blog.index'));
+    $version = PageCache::version();
+
+    $post->favourites()->create(['user_id' => $user->id])->delete();
+    $post->reactions()->create(['user_id' => $user->id, 'type' => 'like'])->delete();
+    Recommendation::create(['user_id' => $user->id, 'category' => 'music', 'title' => 'Test Album', 'status' => 'pending']);
+    $user->discoveries()->create(['name' => 'cable']);
+    expect(PageCache::version())->toBe($version);
+
+    $post->comments()->create(['user_id' => $user->id, 'body' => 'Hello']);
+    expect(PageCache::version())->not->toBe($version);
 });
 
 test('a successful sync clears the cache', function () {

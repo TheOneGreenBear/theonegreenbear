@@ -84,7 +84,7 @@ new #[Layout('components.layouts.site', ['description' => 'Leave a note. Say hi,
                 </form>
             @else
                 <div class="border border-dashed border-ink/20 p-5 font-mono text-xs leading-relaxed text-ink/60">
-                    <p>{{ __('You need an account to sign.') }}</p>
+                    <p>{{ __('You need an account to sign. The bear will open a file on you, and your clearance is for your eyes only.') }}</p>
                     <div class="mt-4 flex gap-2 uppercase tracking-[0.2em]">
                         <a href="{{ route('login') }}" class="border border-ink/20 px-3 py-2 text-ink transition hover:bg-ink hover:text-paper">{{ __('Log in') }}</a>
                         <a href="{{ route('register') }}" class="bg-azuki px-3 py-2 text-paper transition hover:bg-azuki-dark">{{ __('Register') }}</a>
@@ -106,6 +106,7 @@ new #[Layout('components.layouts.site', ['description' => 'Leave a note. Say hi,
                             <p class="flex-1 whitespace-pre-line text-sm leading-relaxed text-ink/80">&ldquo;{{ $entry->body }}&rdquo;</p>
                             <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-ink/15 pt-3 text-[10px] uppercase tracking-wider text-ink/50">
                                 <span class="text-ink">{{ $entry->user->name }}</span>
+                                <x-owner-mark :user="$entry->user" />
                                 <time datetime="{{ $entry->created_at->toIso8601String() }}">{{ $entry->created_at->format('j M Y') }}</time>
                                 @unless ($entry->isApproved())
                                     <span class="text-azuki">{{ __('Pending review') }}</span>

@@ -3,6 +3,10 @@
 namespace App\Support;
 
 use App\Models\ContactMessage;
+use App\Models\Discovery;
+use App\Models\Favourite;
+use App\Models\Reaction;
+use App\Models\Recommendation;
 use App\Models\ServiceToken;
 use App\Models\StationReading;
 use App\Models\SyncRun;
@@ -26,7 +30,11 @@ class PageCache
     /** Models whose changes never show on a cached page, so saving them needn't clear it. */
     public const IGNORED_MODELS = [
         ContactMessage::class,
+        Discovery::class,
+        Favourite::class,
         Passkey::class,
+        Reaction::class,
+        Recommendation::class,
         ServiceToken::class,
         // One arrives every few minutes; the station page catches up when its stored copy runs out.
         StationReading::class,

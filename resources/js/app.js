@@ -1,5 +1,6 @@
 import './BrokenImages';
 import './CodeBlocks';
+import './Discoveries';
 import { initCrosshair, initScramble } from './Hud';
 import './Garage';
 import './Navbar';

@@ -25,6 +25,21 @@ class Recommendation extends Model
 
     protected $fillable = ['user_id', 'category', 'title', 'url', 'note', 'status', 'reply'];
 
+    protected function casts(): array
+    {
+        return ['done_at' => 'datetime'];
+    }
+
+    protected static function booted(): void
+    {
+        // Not the same as updated_at, which also moves when the owner edits their reply.
+        static::saving(function (Recommendation $recommendation) {
+            if ($recommendation->isDirty('status')) {
+                $recommendation->done_at = $recommendation->status === 'done' ? now() : null;
+            }
+        });
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

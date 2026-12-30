@@ -8,6 +8,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\DebriefController;
+use App\Http\Controllers\DiscoveryController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GamesController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpotifyController;
 use App\Http\Controllers\StationController;
 use App\Http\Controllers\UsesController;
+use App\Services\Clearance;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
@@ -38,7 +40,6 @@ Route::middleware('page-cache')->group(function () {
     Route::get('games', GamesController::class)->name('games');
     Route::get('anime', AnimeController::class)->name('anime');
     Route::get('spotify', [SpotifyController::class, 'show'])->name('spotify');
-    Route::get('gym', GymController::class)->name('gym');
     Route::get('garage', GarageController::class)->name('garage');
     Route::get('uses', UsesController::class)->name('uses');
     Route::get('station', StationController::class)->name('station');
@@ -81,6 +82,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereNumber('id')
         ->middleware('throttle:community')
         ->name('favourites.toggle');
+
+    Route::post('discoveries/{name}', [DiscoveryController::class, 'store'])
+        ->whereIn('name', Clearance::DISCOVERIES)
+        ->middleware('throttle:20,1,discoveries')
+        ->name('discoveries.store');
+    Route::delete('discoveries', [DiscoveryController::class, 'destroy'])->name('discoveries.destroy');
 });
 
 Route::middleware(['auth'])->group(function () {
