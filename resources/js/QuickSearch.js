@@ -5,17 +5,19 @@
 // A few words do something other than search. They're not written down anywhere else.
 
 import { switchNight } from './NightSwitch';
-import { glitch, releaseBear } from './Tricks';
+import { callTheBears, glitch, releaseBear } from './Tricks';
 
 const MAX_PER_GROUP = 6;
 
 const tricks = new Map([
     ['bear', { title: 'Release the bear', detail: 'at your own risk', run: releaseBear }],
     ['sudo', { title: 'Permission denied', detail: 'the bear has been told', run: releaseBear }],
+    ['root', { title: 'Permission denied', detail: 'the bear has been told', run: releaseBear }],
     ['glitch', { title: 'Shake the signal', detail: 'briefly', run: glitch }],
     ['dark', { title: 'Feed the bear', detail: 'it eats light', run: switchNight }],
     ['night', { title: 'Feed the bear', detail: 'it eats light', run: switchNight }],
     ['light', { title: 'Feed the bear', detail: 'or have it cough something up', run: switchNight }],
+    ['honey', { title: 'Put out some honey', detail: 'they can smell it', run: callTheBears }],
 ]);
 
 /** Lowercase and without accents, so "pokemon" finds "Pokémon". */
