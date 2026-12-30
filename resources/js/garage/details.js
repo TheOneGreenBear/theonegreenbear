@@ -140,7 +140,9 @@ export const detailParts = {
         const x = -1.4 - i * 0.07;
         return pipe('copper', 0.0018, [0.72, 0.85, 1].map((f) => skin.house(x, f)).concat([0.85, 0.72].map((f) => { const [a, b, c] = skin.house(x, f); return [a, b, -c]; })), 4);
     })),
-    'outside-temp-sensor': () => one([0.6, -0.05, -0.1], cyl('plastic', 0.007, 0.04, 'x', [2.32, 0.36, -0.2]), plug(2.29, 0.36, -0.2)),
+    // In the bottom of the left door mirror, its tip over a hole in the casing (workshop manual).
+    'outside-temp-sensor': () => one([0, -0.2, -0.5], cyl('plastic', 0.005, 0.02, 'y', [0.6, 0.976, -0.9], 0.005, 10), ball('dark', 0.004, [0.6, 0.964, -0.9]),
+        pipe('dark', 0.002, [[0.6, 0.986, -0.9], [0.59, 1.0, -0.885], [0.575, 1.005, -0.87]])),
     'fuse-relays': () => one([0, 0.68, 0.32], Array.from({ length: 6 }, (_, i) => box('dark', [0.026, 0.03, 0.026], [1.64 + (i % 3) * 0.034, 0.86, 0.405 + Math.floor(i / 3) * 0.03], 0.003))),
     // ---------------------------------------------------------------------------------- Gearbox and drive
     'gearbox-control': () => one([-0.18, -0.24, -0.4], box('alloy', [0.34, 0.035, 0.18], [0.66, 0.325, 0], 0.005), Array.from({ length: 7 }, (_, i) => cyl('copper', 0.012, 0.035, 'z', [0.53 + i * 0.042, 0.325, 0.1])), box('plastic', [0.1, 0.012, 0.14], [0.66, 0.35, 0], 0.003)),

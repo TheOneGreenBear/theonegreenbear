@@ -175,6 +175,9 @@ export const cabinParts = {
     // Puddle lights: Jaguar's manual reaches them by taking the mirror glass out, so they sit in the bottom of the housing.
     'puddle-lights': () => SIDES.map((s) => piece([0.05, -0.15, 0.6 * s], box('dark', [0.045, 0.014, 0.03], [0.56, 0.975, 0.98 * s], 0.003),
         box('lamp', [0.038, 0.004, 0.022], [0.56, 0.967, 0.98 * s], 0.0015))),
+    // Heated glass that darkens when the interior mirror tells it to, with the heater pad behind it.
+    'mirror-glass': () => SIDES.map((s) => piece([-0.05, 0.2, 0.7 * s], box('glass', [0.004, 0.105, 0.155], [0.506, 1.035, 0.925 * s], 0.002),
+        box('copper', [0.002, 0.095, 0.145], [0.5095, 1.035, 0.925 * s]))),
     'mirror-motors': () => SIDES.map((s) => piece([0.02, 0.3, 0.75 * s],
         // The motor that tilts the glass, then the one that folds the mirror in.
         cyl('dark', 0.036, 0.024, 'x', [0.535, 1.035, 0.93 * s], 0.036, 24), ring('steel', 0.029, 0.002, 'x', [0.521, 1.035, 0.93 * s]), cyl('steel', 0.006, 0.008, 'x', [0.519, 1.035, 0.93 * s], 0.006, 10),
@@ -204,7 +207,9 @@ export const cabinParts = {
 
     // ---------------------------------------------------------------------------------- Mirror and electronics
     'interior-mirror': () => one([0.05, 0.75, 0], box('trim', [0.03, 0.07, 0.22], [0.36, 1.2, 0], 0.02), box('glass', [0.005, 0.055, 0.2], [0.343, 1.2, 0]),
-        pipe('dark', 0.008, [[0.372, 1.205, 0], [0.4, 1.225, 0], [0.425, 1.24, 0]]), box('dark', [0.004, 0.006, 0.02], [0.344, 1.168, 0])),
+        pipe('dark', 0.008, [[0.372, 1.205, 0], [0.4, 1.225, 0], [0.425, 1.24, 0]]), box('dark', [0.004, 0.006, 0.02], [0.344, 1.168, 0]),
+        // Its light sensors: one looks back past the glass, one looks forward through the windscreen.
+        cyl('dark', 0.006, 0.004, 'x', [0.377, 1.19, 0.05], 0.006, 12)),
     // Two of the boxes ahead of the boot fuse box, placed from a photo with the side lining off.
     // The third, with fins, is `dual-battery-module` in modules.js.
     'boot-power-box': () => one([0.1, 0.3, 0.4], box('dark', [0.17, 0.14, 0.05], [-1.69, 0.83, 0.655], 0.008), box('trim', [0.15, 0.12, 0.004], [-1.69, 0.83, 0.629]),

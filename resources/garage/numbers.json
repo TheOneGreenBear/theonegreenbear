@@ -901,7 +901,8 @@
             "number": "C2Z5465",
             "sellers": [
                 "Rimmer Bros",
-                "British Parts"
+                "British Parts",
+                "Jaguar"
             ]
         }
     ],
@@ -2146,6 +2147,42 @@
             "sellers": [
                 "Jaguar"
             ]
+        }
+    ],
+    "mirror-glass": [
+        {
+            "name": "Right-hand glass",
+            "number": "C2C37095",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "For mirrors without blind spot warning lights"
+        },
+        {
+            "name": "Left-hand glass",
+            "number": "C2C37096",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "For mirrors without blind spot warning lights"
+        }
+    ],
+    "interior-mirror": [
+        {
+            "name": "Mirror with High Beam Assist",
+            "number": "C2Z22367",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Match the number on the old one"
+        },
+        {
+            "name": "Mirror without High Beam Assist",
+            "number": "C2D16252",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Match the number on the old one"
         }
     ]
 }

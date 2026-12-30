@@ -199,7 +199,7 @@
         "system": "body",
         "name": "Door mirrors",
         "where": "Front of each front door.",
-        "does": "Rear view, with heating, indicators and puddle lights.",
+        "does": "Rear view, with heated self-dimming glass, indicators and puddle lights.",
         "signs": "A mirror that won't fold or heat is often a broken wire in the door hinge.",
         "specs": [
             {
@@ -1693,9 +1693,10 @@
     "outside-temp-sensor": {
         "system": "electrical",
         "name": "Outside temperature sensor",
-        "where": "Front of the car.",
-        "does": "Used by the climate control and the dash.",
-        "signs": "Reads minus 40 when it's unplugged or broken."
+        "where": "In the bottom of the left-hand door mirror, with its tip over a small hole.",
+        "does": "Reads the outside temperature for the climate control and the dash. It is wired to the engine computer.",
+        "signs": "Reads minus 40 when it's unplugged or broken.",
+        "manual": "car"
     },
     "fuse-relays": {
         "system": "electrical",
@@ -2672,6 +2673,14 @@
         "does": "Tilt the glass and fold the mirror in, if fitted.",
         "signs": "Whirring with no movement, or a mirror that won't fold."
     },
+    "mirror-glass": {
+        "system": "electrical",
+        "name": "Door mirror glass",
+        "where": "In each door mirror. It unclips from the motor behind it.",
+        "does": "Heated to clear mist and frost, and darkens on its own when the interior mirror sees bright lights behind.",
+        "signs": "Glass that won't clear or won't dim. Brown or bubbly patches mean the dimming layer has leaked, and the glass needs replacing.",
+        "manual": "car"
+    },
     "puddle-lights": {
         "system": "electrical",
         "name": "Puddle lights",
@@ -3239,8 +3248,9 @@
         "system": "body",
         "name": "Interior mirror",
         "where": "Top of the windscreen.",
-        "does": "Shows the road behind.",
-        "signs": "A loose mount, or a mirror that no longer dims at night if yours does that on its own."
+        "does": "Shows the road behind and dims itself when lights behind are bright. It has a light sensor facing forwards and one facing back, and tells both door mirrors to dim too.",
+        "signs": "If it stops dimming, the door mirrors stop too. Check nothing covers either sensor, then its plug.",
+        "manual": "car"
     },
     "door-modules": {
         "system": "electrical",
