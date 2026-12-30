@@ -54,8 +54,8 @@ test('the overview lists what needs attention', function () {
     ContactMessage::create(['name' => 'Test', 'email' => 'test@example.com', 'subject' => 'Hi', 'body' => 'Hello there']);
 
     $this->actingAs(siteOwner())->get(route('admin.overview'))
-        ->assertSee('comments to review')
-        ->assertSee('unread messages');
+        ->assertSee('comment to review')
+        ->assertSee('unread message');
 });
 
 /*
