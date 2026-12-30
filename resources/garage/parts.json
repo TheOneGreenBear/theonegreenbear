@@ -107,7 +107,7 @@
         "system": "body",
         "name": "Rear lights",
         "where": "Rear corners.",
-        "does": "Rear, brake, fog and indicator lights.",
+        "does": "Tail, brake, indicator and reversing lights. The fog lights are on the boot lid.",
         "signs": "Water inside can upset other electrics in the boot.",
         "specs": [
             {
@@ -119,6 +119,14 @@
                 "value": "3 Nm"
             }
         ]
+    },
+    "boot-lid-lights": {
+        "system": "body",
+        "name": "Boot lid lights",
+        "where": "On the boot lid, either side of the chrome strip.",
+        "does": "The rear fog lights and a second pair of tail lights.",
+        "signs": "Water inside, or a fog light that has stopped working. They are LED units, replaced as a whole.",
+        "manual": "car"
     },
     "engine-undertray": {
         "system": "body",
@@ -932,6 +940,14 @@
         "does": "Reads the fuel level and helps supply the engine.",
         "signs": "Burnt pins in its plug can cause odd fuel gauge readings and starting faults."
     },
+    "fuel-pump-module": {
+        "system": "fuel",
+        "name": "Fuel pump module",
+        "where": "Left-hand rear corner of the boot, behind the lining, on a bracket.",
+        "does": "Powers the pump in the fuel tank, at the speed the engine computer asks for.",
+        "signs": "Cranks but won't start, or cuts out, with fuel pump codes. Damp in the boot can get into its plug.",
+        "manual": "car"
+    },
     "fuel-filter": {
         "system": "fuel",
         "name": "Fuel filter",
@@ -1181,6 +1197,20 @@
         "does": "Cools the refrigerant.",
         "signs": "Stone damage lets the gas out."
     },
+    "receiver-drier": {
+        "system": "cooling",
+        "name": "Receiver drier",
+        "where": "Inside the right-hand end of the air con condenser, at the front of the car.",
+        "does": "Filters the refrigerant and soaks up any moisture in it.",
+        "signs": "It should be renewed whenever the system has been opened for a repair. A spent one can leave the air con weak.",
+        "specs": [
+            {
+                "label": "Retaining screw",
+                "value": "4 Nm"
+            }
+        ],
+        "manual": "car"
+    },
     "fan-module": {
         "system": "cooling",
         "name": "Fan control unit",
@@ -1194,6 +1224,13 @@
         "where": "From the engine to the bulkhead.",
         "does": "Carry hot coolant to the heater.",
         "signs": "Leaks at the plastic connectors by the bulkhead."
+    },
+    "heater-pump": {
+        "system": "cooling",
+        "name": "Heater coolant pump",
+        "where": "On the heater hoses in the engine bay, in a rubber mount on a bracket.",
+        "does": "An electric pump that keeps hot coolant flowing through the heater while stop/start has the engine stopped.",
+        "signs": "The heater going cool when the engine stops at lights. A worn pump can hum or whine."
     },
     "gearbox-cooler": {
         "system": "cooling",
@@ -1409,6 +1446,14 @@
         "checked": "owner",
         "manual": "car"
     },
+    "washer-level-sensor": {
+        "system": "electrical",
+        "name": "Washer level sensor",
+        "where": "Low down in the washer bottle, behind the front wheel on the driver's side.",
+        "does": "Warns when the screenwash is low. The headlight washers won't run while it reads low.",
+        "signs": "A low screenwash warning with a full bottle. Its rubber grommet can weep.",
+        "manual": "car"
+    },
     "battery-terminals": {
         "system": "electrical",
         "name": "Battery terminals",
@@ -1437,6 +1482,14 @@
         "where": "Middle of the dashboard.",
         "does": "Radio, climate, sat nav and settings.",
         "signs": "Slow or blank screens often come back after a proper battery reset."
+    },
+    "nav-module": {
+        "system": "electrical",
+        "name": "Sat nav unit",
+        "where": "Under the front passenger seat, with the screen's video box beside it.",
+        "does": "Works out the route and sends the map to the touchscreen. Map updates load from a USB stick.",
+        "signs": "No map, or the car shown in the wrong place. Check the roof aerial and its lead before blaming the unit.",
+        "manual": "car"
     },
     "start-button": {
         "system": "electrical",
@@ -1468,7 +1521,20 @@
         "specs": [
             {
                 "label": "Bolts",
-                "value": "Lifting frame 7 Nm, motor 2 Nm"
+                "value": "Motor 2 Nm"
+            }
+        ]
+    },
+    "window-regulators": {
+        "system": "body",
+        "name": "Window regulators",
+        "where": "Inside each door, behind the door card.",
+        "does": "The rails and cables that lift the glass. The motor bolts on to them.",
+        "signs": "Glass that drops, tilts or crunches while the motor still whirrs.",
+        "specs": [
+            {
+                "label": "Bolts",
+                "value": "Lifting frame 7 Nm"
             }
         ]
     },
@@ -1787,6 +1853,13 @@
                 "value": "Drain 8 Nm, level 35 Nm (26 lb ft)"
             }
         ]
+    },
+    "gearbox-breather": {
+        "system": "drivetrain",
+        "name": "Gearbox breather",
+        "where": "A small pipe from the top of the gearbox.",
+        "does": "Lets air in and out as the gearbox oil warms and cools.",
+        "signs": "If it is kinked or blocked, pressure can build and push oil out past the seals."
     },
     "gearbox-connector": {
         "system": "drivetrain",
@@ -2571,6 +2644,13 @@
         "signs": "No response from one side. Check it isn't the whole wheel losing its connection.",
         "checked": "owner"
     },
+    "wheel-switches": {
+        "system": "electrical",
+        "name": "Steering wheel buttons",
+        "where": "On the spokes of the steering wheel.",
+        "does": "Work the radio, phone, trip computer and cruise control without letting go of the wheel.",
+        "signs": "If they all stop with the horn, suspect the coiled cable behind the wheel."
+    },
     "steering-lock": {
         "system": "electrical",
         "name": "Electric steering lock",
@@ -3346,6 +3426,19 @@
         "signs": "The buttons only work close to the car, with either key.",
         "manual": "car"
     },
+    "smart-key": {
+        "system": "electrical",
+        "name": "Smart key",
+        "where": "With you. The car finds it in a pocket or bag. Drawn here on the centre console.",
+        "does": "Locks and unlocks the car and lets the start button work. A metal key slides out of it for the driver's door if the battery dies.",
+        "signs": "Buttons that only work close up, or a key not found message. A new battery is the usual fix.",
+        "specs": [
+            {
+                "label": "Battery",
+                "value": "CR2032 coin cell"
+            }
+        ]
+    },
     "yaw-sensor": {
         "system": "brakes",
         "name": "Yaw sensor",
@@ -3420,6 +3513,14 @@
         "where": "Behind the roof console, by the front lights.",
         "does": "Uses ultrasound to notice movement inside the locked car.",
         "signs": "False alarms. A window left open or something hanging from the mirror can set it off.",
+        "manual": "car"
+    },
+    "bonnet-switch": {
+        "system": "electrical",
+        "name": "Bonnet switch",
+        "where": "On the bonnet catch on the driver's side, at the front of the engine bay.",
+        "does": "Tells the car when the bonnet is open. The alarm uses it, and stop/start stays off while the bonnet is open.",
+        "signs": "A bonnet open warning with the bonnet shut, the alarm going off by itself, or stop/start never working. A dirty or dry catch is the usual cause.",
         "manual": "car"
     },
     "microphone": {

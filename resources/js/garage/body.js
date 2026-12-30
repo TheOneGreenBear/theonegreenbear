@@ -278,6 +278,10 @@ export const bodyParts = {
         strip('lampRed', -2.497, -2.06, TAIL_LIGHT.low, TAIL_LIGHT.high, 0.005),
         trimLine('alloy', 0.005, [[-2.49, 0.898], [-2.4, 0.9], [-2.28, 0.9], [-2.16, 0.895]].map(([x, y]) => sidePoint(x, y, 0.008))))],
 
+    // The rear fogs and a second pair of tail lights, in units on the boot lid either side of the chrome strip.
+    'boot-lid-lights': () => SIDES.map((s) => piece([-0.6, 0.2, 0.15 * s],
+        face('lampRed', 0.46 * s, 0.11, 0.86, 0.95, 0.006, -1), face('lamp', 0.42 * s, 0.035, 0.885, 0.91, 0.009, -1))),
+
     chassis: () => [piece([0, -0.12, 0],
         box('dark', [1.95, 0.02, 0.62], [-0.05, 0.215, 0.5]), box('dark', [1.95, 0.02, 0.62], [-0.05, 0.215, -0.5]),
         box('dark', [1.95, 0.02, 0.36], [-0.05, 0.47, 0]),
