@@ -228,8 +228,7 @@ export const bodyParts = {
             const out = round(Math.cos(a)) * size;
             return [0.5 + v * 0.17 - Math.max(0, out) * 0.03, 1.035 + round(Math.sin(a)) * size * (0.072 - out * 0.014), (0.935 + out * 0.1) * s];
         }, 32, 12),
-        pipe('trim', 0.018, [[0.6, 0.985, 0.915 * s], [0.62, 0.968, 0.88 * s], [0.63, 0.962, 0.85 * s]]),
-        box('steel', [0.006, 0.105, 0.155], [0.508, 1.035, 0.925 * s], 0.002))),
+        pipe('trim', 0.018, [[0.6, 0.985, 0.915 * s], [0.62, 0.968, 0.88 * s], [0.63, 0.962, 0.85 * s]]))),
     'door-handles': () => SIDES.map((s) => piece([0, 0.1, 0.95 * s],
         [[-0.035, 0.893], [-1.01, 0.922]].map(([x, y]) => {
             const z = sidePoint(x, y)[2];
