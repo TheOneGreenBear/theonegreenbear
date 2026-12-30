@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LogbookEntry;
+use App\Models\Setting;
 use App\Support\CarManual;
 use Illuminate\View\View;
 
@@ -14,6 +16,7 @@ class GarageController extends Controller
         $codes = collect(CarManual::codes());
 
         $fuses = collect(CarManual::fuses());
+        $logbook = LogbookEntry::newestFirst()->get();
 
         return view('garage', [
             'systems' => CarManual::systems(),
@@ -38,6 +41,11 @@ class GarageController extends Controller
             'faultsByPart' => $parts->map(fn (array $part, string $key) => $faults
                 ->filter(fn (array $fault) => in_array($key, array_column($fault['checks'], 'part'), true))
                 ->map(fn (array $fault) => $fault['title'])),
+            'logbook' => $logbook,
+            // Part key => the entries about it.
+            'logbookByPart' => $parts->map(fn (array $part, string $key) => $logbook->filter(fn (LogbookEntry $entry) => in_array($key, $entry->parts, true))),
+            'plate' => Setting::get('garage.plate'),
+            'showCosts' => (bool) Setting::get('garage.show_costs'),
         ]);
     }
 }

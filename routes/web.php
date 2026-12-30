@@ -137,6 +137,7 @@ Route::middleware(['auth', 'verified', 'can:site-owner'])->prefix('admin')->name
 
     Volt::route('curation', 'admin.curation')->name('curation');
     Volt::route('gym', 'admin.gym')->name('gym');
+    Volt::route('garage', 'admin.garage')->name('garage');
     Volt::route('uses', 'admin.uses')->name('uses');
     Volt::route('settings', 'admin.settings')->name('settings');
 

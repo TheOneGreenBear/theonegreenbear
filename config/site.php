@@ -82,6 +82,9 @@ return [
         'recommendations.enabled' => true,
         // The page about the computer the site runs on; its readings also stop when this is off.
         'station.enabled' => true,
+        // The garage page's logbook: the number plate and the costs only show if the owner wants that.
+        'garage.plate' => null,
+        'garage.show_costs' => false,
     ],
 
     /* Social networks the settings page offers, in display order. */

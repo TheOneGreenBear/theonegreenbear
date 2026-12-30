@@ -16,7 +16,7 @@ use Livewire\Volt\Volt;
 
 dataset('admin pages', [
     'admin.overview', 'admin.posts.index', 'admin.posts.create', 'admin.moderation', 'admin.recommendations',
-    'admin.messages', 'admin.users', 'admin.curation', 'admin.gym', 'admin.uses', 'admin.settings', 'admin.integrations',
+    'admin.messages', 'admin.users', 'admin.curation', 'admin.gym', 'admin.garage', 'admin.uses', 'admin.settings', 'admin.integrations',
 ]);
 
 test('guests are sent to log in from admin pages', function (string $route) {
@@ -126,7 +126,7 @@ test('admin components refuse anyone but the owner even outside their routes', f
     Volt::actingAs(User::factory()->create())->test($component)->assertForbidden();
 })->with([
     'admin.overview', 'admin.posts.index', 'admin.posts.edit', 'admin.moderation', 'admin.recommendations',
-    'admin.messages', 'admin.users', 'admin.curation', 'admin.gym', 'admin.uses', 'admin.settings',
+    'admin.messages', 'admin.users', 'admin.curation', 'admin.gym', 'admin.garage', 'admin.uses', 'admin.settings',
 ]);
 
 /*

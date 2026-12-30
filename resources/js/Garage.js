@@ -1,4 +1,4 @@
-// The garage page: the fault finder and parts list beside the 3D car (markup in garage.blade.php).
+// The garage page: the fault finder, parts list and logbook beside the 3D car (markup in garage.blade.php).
 //
 // Everything is already on the page as plain sections with real links between them, so it reads fine
 // without JavaScript. With it, one section shows at a time, the search ranks faults and explains fault
@@ -35,7 +35,12 @@ function initGarage(root) {
 
     // ------------------------------------------------------------------------------ Sections
     const checksOf = (view) => $$('[data-check]', view);
-    const partsOf = (view) => (view.dataset.part ? [view.dataset.part] : checksOf(view).map((check) => check.dataset.check));
+    const partsOf = (view) => {
+        if (view.dataset.part) return [view.dataset.part];
+        // The logbook and its entries. A part can leave the car manual after it was logged.
+        if (view.dataset.parts !== undefined) return view.dataset.parts.split(' ').filter((id) => names[id]);
+        return checksOf(view).map((check) => check.dataset.check);
+    };
 
     /** Point the 3D view at whatever the open section is about. */
     const showOnCar = (view) => {
