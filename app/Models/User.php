@@ -140,6 +140,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasMany(Reaction::class);
     }
 
+    public function discoveries(): HasMany
+    {
+        return $this->hasMany(Discovery::class);
+    }
+
     public function recommendations(): HasMany
     {
         return $this->hasMany(Recommendation::class);

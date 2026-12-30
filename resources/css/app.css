@@ -1006,7 +1006,8 @@ a:focus-visible .dither::after {
 }
 
 /* ---------------------------------------------------------------------------------------------
- * Clearance: the level and entries on a visitor's own file (components/clearance)
+ * Clearance: the level and entries on a visitor's own file (components/clearance), and the slip for
+ * something they found (components/discoveries, JS in Discoveries.js)
  * ------------------------------------------------------------------------------------------- */
 
 /* The border is what's left of the bar in high-contrast modes, which drop backgrounds. */
@@ -1050,6 +1051,10 @@ a:focus-visible .dither::after {
         transform-origin: right;
         animation: declassify 700ms cubic-bezier(0.7, 0, 0.2, 1) 900ms backwards;
     }
+
+    .discovery-slip {
+        animation: slip-in 250ms ease-out;
+    }
 }
 
 @keyframes stamp-down {
@@ -1062,6 +1067,13 @@ a:focus-visible .dither::after {
 @keyframes declassify {
     from {
         transform: scaleX(1);
+    }
+}
+
+@keyframes slip-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
     }
 }
 

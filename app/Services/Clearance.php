@@ -13,7 +13,8 @@ use Illuminate\Support\Collection;
  * How far the bear trusts a visitor: a level, and the entries on their file that got them there.
  *
  * Both are worked out from what is on file right now, so nothing has to be handed out or taken back:
- * when a comment goes, the entry it earned goes too.
+ * when a comment goes, the entry it earned goes too. Only discoveries are kept for this, because those
+ * happen in the browser and leave no other trace.
  *
  * Nobody but the visitor gets to see any of it. In public, a level can give someone away: a missing
  * entry may mean that their account has no two-factor log-in.
@@ -23,10 +24,10 @@ class Clearance
     /** Level => [entries needed, name, what the bear says about you, what you may read about the bear]. */
     public const LEVELS = [
         1 => [0, 'Walk-in', 'You came in off the street. The bear has opened a folder.', 'Subject is a bear. Green. It has declined to say why.'],
-        2 => [1, 'Known associate', 'You keep coming up in the paperwork.', 'Lives in a computer the size of a sandwich and calls it a cave.'],
-        3 => [3, 'Field agent', 'You can be sent out alone, and you come back with things.', 'Is not the only one. If you ever need more of them, say "honey" to the search box.'],
-        4 => [5, 'Handler', 'You are in charge of the bear now. On paper.', 'Reads every guestbook note twice. Will deny it.'],
-        5 => [7, 'Friend of the bear', 'There is no level 6. Stop looking.', 'There was never a handler. It was the bear all along.'],
+        2 => [3, 'Known associate', 'You keep coming up in the paperwork.', 'Lives in a computer the size of a sandwich and calls it a cave.'],
+        3 => [6, 'Field agent', 'You can be sent out alone, and you come back with things.', 'Is not the only one. If you ever need more of them, say "honey" to the search box.'],
+        4 => [9, 'Handler', 'You are in charge of the bear now. On paper.', 'Reads every guestbook note twice. Will deny it.'],
+        5 => [12, 'Friend of the bear', 'There is no level 6. Stop looking.', 'There was never a handler. It was the bear all along.'],
     ];
 
     /** Entry => [name, what you did, the clue until then]. Names stay on the server until they're earned. */
@@ -40,7 +41,16 @@ class Clearance
         'locks' => ['Double-locked', 'A passkey or two-factor log-in on your account. Bears respect a good door.', 'Your own front door could be better.'],
         'hibernation' => ['Hibernation', 'You went quiet for three months, then came back and wrote something.', 'Go quiet for a season. Then come back and say so.'],
         'pinned' => ['Pinned to the wall', 'The bear put your note up where it can see it.', 'This one is up to the bear.'],
+        'gate' => ['Left the gate open', 'You let the bear out. It came back by itself.', 'Say its name to the search box.'],
+        'root' => ['Not in the sudoers file', 'You asked for root. This incident was reported. This is the report.', 'Ask the search box for more power than you have.'],
+        'cable' => ['Loose cable', 'You shook the signal. It was like that when you got here.', 'The picture could be worse. The search box can arrange it.'],
+        'fed' => ['Feeding time', 'You fed the bear by name. It eats light.', 'It eats light, and it takes orders at the search box.'],
+        'bolts' => ['Bolts left over', 'You took the whole car apart. Nobody saw you put it back.', 'The car comes apart further than you think.'],
+        'honey' => ['Honey', 'You said the word. All of them came.', 'The bear shares this word with people it trusts.'],
     ];
+
+    /** The entries that a visitor finds rather than earns; resources/js/Discoveries.js reports them by these names. */
+    public const DISCOVERIES = ['gate', 'root', 'cable', 'fed', 'bolts', 'honey'];
 
     /** What has to be switched on in Admin > Site settings (any one of these) before an entry can be earned. */
     private const NEEDS = [
@@ -130,6 +140,7 @@ class Clearance
         $comments = $user->comments()->approved()->oldest('approved_at')->get(['commentable_type', 'commentable_id', 'approved_at', 'created_at']);
         $reactions = $user->reactions()->groupBy('type')->selectRaw('type, min(created_at) as since')->pluck('since', 'type')->only(array_keys(Reaction::TYPES));
         $favourites = $user->favourites()->groupBy('favouritable_type')->selectRaw('favouritable_type, min(created_at) as since')->pluck('since')->sort()->values();
+        $discoveries = $user->discoveries()->whereIn('name', self::DISCOVERIES)->pluck('created_at', 'name');
 
         return [
             'note' => $notes->first()?->approved_at,
@@ -141,6 +152,7 @@ class Clearance
             'locks' => collect([$user->passkeys()->min('created_at'), $user->two_factor_confirmed_at])->filter()->map(fn ($date) => Carbon::make($date))->min(),
             'hibernation' => self::backAfterMonthsAway($notes->concat($comments)),
             'pinned' => $notes->where('is_pinned', true)->min('updated_at'),
+            ...$discoveries->all(),
         ];
     }
 

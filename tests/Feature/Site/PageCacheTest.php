@@ -65,6 +65,7 @@ test('saving, reacting and sending a tip leave the cache alone', function () {
     $post->favourites()->create(['user_id' => $user->id])->delete();
     $post->reactions()->create(['user_id' => $user->id, 'type' => 'like'])->delete();
     Recommendation::create(['user_id' => $user->id, 'category' => 'music', 'title' => 'Test Album', 'status' => 'pending']);
+    $user->discoveries()->create(['name' => 'cable']);
     expect(PageCache::version())->toBe($version);
 
     $post->comments()->create(['user_id' => $user->id, 'body' => 'Hello']);

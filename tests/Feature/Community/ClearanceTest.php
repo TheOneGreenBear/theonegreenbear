@@ -168,28 +168,27 @@ test('something counts as new for two weeks', function () {
 | Levels
 */
 test('each level needs its number of entries, and the last one needs the bear to have approved of something', function () {
-    $user = newcomer();
-    $levels = [Clearance::of($user)->level];
-
-    $user->forceFill(['two_factor_confirmed_at' => now()])->save(); // 1
-    $levels[] = Clearance::of($user)->level;
+    $user = User::factory()->create(); // Two-factor log-in: 1.
     foreach (array_keys(Reaction::TYPES) as $type) {
         Post::factory()->create()->reactions()->create(['user_id' => $user->id, 'type' => $type]); // 2
     }
     foreach (['post', 'game', 'anime'] as $type) {
         $user->favourites()->make()->forceFill(['favouritable_type' => $type, 'favouritable_id' => 1])->save(); // 3
     }
-    $levels[] = Clearance::of($user)->level;
-    note($user); // 4
-    $levels[] = Clearance::of($user)->level;
-    foreach (range(1, 3) as $i) {
-        comment($user); // 5, and 6 with the third
+    $levels = [Clearance::of($user)->level];
+
+    foreach (Clearance::DISCOVERIES as $name) {
+        $user->discoveries()->create(['name' => $name]); // 4 to 9
+        $levels[] = Clearance::of($user)->level;
     }
+    note($user); // 10
+    comment($user); // 11
     $levels[] = Clearance::of($user)->level;
-    Recommendation::create(['user_id' => $user->id, 'category' => 'music', 'title' => 'Test Album', 'status' => 'done']); // 7
+    comment($user);
+    comment($user); // 12
     $clearance = Clearance::of($user);
 
-    expect($levels)->toBe([1, 2, 3, 3, 4])
+    expect($levels)->toBe([2, 2, 2, 3, 3, 3, 4, 4])
         ->and($clearance->level)->toBe(5)
         ->and($clearance->untilNext())->toBeNull();
 });
@@ -226,10 +225,10 @@ test('your file shows your level, what is on file and what comes next', function
 
     $this->actingAs($user)->get(route('dashboard'))
         ->assertOk()
-        ->assertSee('Known associate')
+        ->assertSee('Walk-in')
         ->assertSee('For the record')
-        ->assertSee('1 of 9 entries on file')
-        ->assertSee('2 more entries for level 3')
+        ->assertSee('1 of 15 entries on file')
+        ->assertSee('2 more entries for level 2')
         ->assertSee('Subject is a bear.');
 });
 
@@ -238,7 +237,7 @@ test('what is still classified never reaches the page', function () {
     comment($user);
     $html = $this->actingAs($user)->get(route('dashboard'))->assertOk()->getContent();
 
-    foreach (['Handler', 'There was never a handler', 'say &quot;honey&quot;', 'Paw print', 'Magpie'] as $secret) {
+    foreach (['Handler', 'There was never a handler', 'say &quot;honey&quot;', 'Paw print', 'Not in the sudoers file', 'Bolts left over', 'You fed the bear'] as $secret) {
         expect($html)->not->toContain($secret);
     }
 });
@@ -248,6 +247,9 @@ test('a level is never shown to anyone else', function () {
     $post = Post::factory()->create();
     comment($user, $post);
     note($user);
+    foreach (Clearance::DISCOVERIES as $name) {
+        $user->discoveries()->create(['name' => $name]);
+    }
     $level = Clearance::of($user)->name();
 
     foreach ([null, newcomer(), siteOwner()] as $reader) {
@@ -271,11 +273,77 @@ test('the owner can look at a file of their own', function () {
 test('the data download has the level and the entries, and the privacy notice explains them', function () {
     $user = newcomer();
     comment($user);
-    note($user);
+    $user->discoveries()->create(['name' => 'cable']);
     $clearance = json_decode(json_encode(DataExportController::for($user)), true)['clearance'];
 
-    expect($clearance['level'])->toBe(2)
-        ->and(array_column($clearance['entries'], 'name'))->toEqualCanonicalizing(['For the record', 'Paw print']);
+    expect($clearance['level'])->toBe(1)
+        ->and(array_column($clearance['entries'], 'name'))->toEqualCanonicalizing(['For the record', 'Loose cable']);
 
-    $this->get(route('privacy'))->assertSee('Your clearance');
+    $this->get(route('privacy'))->assertSee('Your clearance')->assertSee('when you press the button');
+});
+
+/*
+| Discoveries
+*/
+test('a discovery goes on file once, and only then says what it is called', function () {
+    $user = newcomer();
+    $this->actingAs($user);
+    $this->get(route('about'))->assertSee('Put it on file')->assertDontSee('Loose cable');
+
+    foreach (range(1, 2) as $i) {
+        $this->postJson(route('discoveries.store', 'cable'))->assertOk()->assertExactJson([
+            'name' => 'Loose cable',
+            'text' => 'You shook the signal. It was like that when you got here.',
+            'raised' => null,
+        ]);
+    }
+
+    expect($user->discoveries()->count())->toBe(1);
+    $this->get(route('about'))->assertSee('data-on-file="cable"', escape: false);
+});
+
+test('a discovery that raises the level says so', function () {
+    $this->actingAs($user = newcomer());
+    $this->postJson(route('discoveries.store', 'cable'));
+    $this->postJson(route('discoveries.store', 'root'));
+
+    $this->postJson(route('discoveries.store', 'gate'))->assertJson(['raised' => 'Clearance raised to level 2: Known associate.']);
+});
+
+test('only known discoveries by confirmed visitors go on file', function () {
+    $this->postJson(route('discoveries.store', 'cable'))->assertUnauthorized();
+    $this->actingAs($unconfirmed = User::factory()->unverified()->create())->postJson(route('discoveries.store', 'cable'))->assertForbidden();
+    $this->actingAs($user = newcomer())->postJson('/discoveries/moon-landing')->assertNotFound();
+
+    expect($unconfirmed->discoveries()->count() + $user->discoveries()->count())->toBe(0);
+});
+
+test('discoveries can be shredded, without touching those of others', function () {
+    [$user, $other] = [newcomer(), newcomer()];
+    $user->discoveries()->create(['name' => 'cable']);
+    $other->discoveries()->create(['name' => 'cable']);
+
+    $this->actingAs($user)->get(route('dashboard'))->assertSee('Shred what I found');
+    $this->delete(route('discoveries.destroy'))->assertRedirect();
+
+    expect($user->discoveries()->count())->toBe(0)
+        ->and($other->discoveries()->count())->toBe(1);
+    $this->get(route('dashboard'))->assertDontSee('Shred what I found');
+});
+
+test('discoveries go with the account', function () {
+    $user = newcomer();
+    $user->discoveries()->create(['name' => 'cable']);
+    $user->delete();
+
+    $this->assertDatabaseEmpty('discoveries');
+});
+
+test('logged-out visitors are only invited, and the slip holds nothing about them', function () {
+    $this->get(route('about'))->assertSee('you are not on file')->assertSee(route('register'))->assertDontSee('Put it on file')->assertDontSee('data-on-file');
+
+    Setting::put('registration.enabled', false);
+    $this->get(route('about'))->assertSee('you are not on file')->assertDontSee(route('register'));
+
+    $this->actingAs(User::factory()->unverified()->create())->get(route('about'))->assertSee(route('verification.notice'))->assertDontSee('Put it on file');
 });

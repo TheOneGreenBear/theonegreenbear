@@ -4,27 +4,28 @@
 //
 // A few words do something other than search. They're not written down anywhere else.
 
+import { found } from './Discoveries';
 import { switchNight } from './NightSwitch';
 import { callTheBears, glitch, releaseBear } from './Tricks';
 
 const MAX_PER_GROUP = 6;
 
 const tricks = new Map([
-    ['bear', { title: 'Release the bear', detail: 'at your own risk', run: releaseBear }],
-    ['sudo', { title: 'Permission denied', detail: 'the bear has been told', run: releaseBear }],
-    ['root', { title: 'Permission denied', detail: 'the bear has been told', run: releaseBear }],
-    ['glitch', { title: 'Shake the signal', detail: 'briefly', run: glitch }],
-    ['dark', { title: 'Feed the bear', detail: 'it eats light', run: switchNight }],
-    ['night', { title: 'Feed the bear', detail: 'it eats light', run: switchNight }],
-    ['light', { title: 'Feed the bear', detail: 'or have it cough something up', run: switchNight }],
-    ['honey', { title: 'Put out some honey', detail: 'they can smell it', run: callTheBears }],
+    ['bear', { title: 'Release the bear', detail: 'at your own risk', run: releaseBear, joke: 'gate' }],
+    ['sudo', { title: 'Permission denied', detail: 'the bear has been told', run: releaseBear, joke: 'root' }],
+    ['root', { title: 'Permission denied', detail: 'the bear has been told', run: releaseBear, joke: 'root' }],
+    ['glitch', { title: 'Shake the signal', detail: 'briefly', run: glitch, joke: 'cable' }],
+    ['dark', { title: 'Feed the bear', detail: 'it eats light', run: switchNight, joke: 'fed' }],
+    ['night', { title: 'Feed the bear', detail: 'it eats light', run: switchNight, joke: 'fed' }],
+    ['light', { title: 'Feed the bear', detail: 'or have it cough something up', run: switchNight, joke: 'fed' }],
+    ['honey', { title: 'Put out some honey', detail: 'they can smell it', run: callTheBears, joke: 'honey' }],
 ]);
 
 /** Lowercase and without accents, so "pokemon" finds "Pokémon". */
 const plain = (text) => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 let groups; // A promise of the whole list, once it has been asked for.
-const actions = new WeakMap(); // Results that run something instead of opening a page.
+const actions = new WeakMap(); // The tricks: results that run something instead of opening a page.
 
 async function load(url) {
     const response = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -100,7 +101,7 @@ function draw(box, results, limit) {
             option.href = item.url ?? '#';
             option.querySelector('[data-search-title]').textContent = item.title;
             option.querySelector('[data-search-detail]').textContent = item.detail ?? '';
-            if (item.run) actions.set(option, item.run);
+            if (item.run) actions.set(option, item);
             list.append(option);
         });
 
@@ -197,6 +198,8 @@ document.addEventListener('click', (event) => {
 
     if (actions.has(option)) {
         event.preventDefault();
-        actions.get(option)();
+        const { run, joke } = actions.get(option);
+        run();
+        found(joke);
     }
 });

@@ -1,4 +1,4 @@
-@props(['clearance'])
+@props(['clearance', 'canShred' => false])
 
 @php
     $entries = $clearance->entries();
@@ -67,5 +67,14 @@
         @endforeach
     </ul>
 
-    <p class="mt-4 text-[11px] leading-relaxed text-ink/60">{{ __('Worked out from what is on your file right now: take something away and its entry goes too. Nobody else gets to see your clearance.') }}</p>
+    <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[11px] leading-relaxed text-ink/60">
+        <p>{{ __('Worked out from what is on your file right now: take something away and its entry goes too. Nobody else gets to see your clearance.') }}</p>
+        @if ($canShred)
+            <form method="POST" action="{{ route('discoveries.destroy') }}">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="cursor-pointer underline underline-offset-4 hover:text-azuki">{{ __('Shred what I found') }}</button>
+            </form>
+        @endif
+    </div>
 </section>

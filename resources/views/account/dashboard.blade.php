@@ -21,7 +21,7 @@
             ]"
         />
 
-        <x-clearance :clearance="$clearance" class="mb-12" />
+        <x-clearance :clearance="$clearance" :can-shred="$user->discoveries()->exists()" class="mb-12" />
 
         <div class="grid gap-10 lg:grid-cols-[1fr_22rem]">
             <div class="min-w-0 space-y-12">

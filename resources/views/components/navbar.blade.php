@@ -138,4 +138,8 @@
       </div>
     </div>
   </div>
+
+  @if ($knowsVisitor)
+    <x-discoveries />
+  @endif
 </nav>

@@ -45,6 +45,7 @@ class DataExportController extends Controller
             'clearance' => [
                 'level' => $clearance->level,
                 'name' => $clearance->name(),
+                // Hidden finds are among these.
                 'entries' => $clearance->entries()->whereNotNull('since')->values()->map(fn (array $entry) => [
                     'name' => $entry['name'],
                     'text' => $entry['text'],
