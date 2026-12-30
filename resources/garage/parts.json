@@ -872,8 +872,8 @@
     },
     "silencers": {
         "system": "exhaust",
-        "name": "Silencers and tailpipes",
-        "where": "Under the back of the car.",
+        "name": "Silencers and tailpipe",
+        "where": "Under the floor, with the rear box and the only tailpipe on the driver's side.",
         "does": "Cut the noise.",
         "signs": "Rust holes and rattles from loose baffles.",
         "checked": "photo"

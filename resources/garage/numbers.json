@@ -554,14 +554,16 @@
             "name": "Sensor with a grey plug",
             "number": "C2Z13015",
             "sellers": [
-                "British Parts"
+                "British Parts",
+                "Jaguar"
             ]
         },
         {
-            "name": "Sensor",
+            "name": "Sensor with a green plug",
             "number": "C2Z13016",
             "sellers": [
-                "Jaguar Spares North East"
+                "Jaguar Spares North East",
+                "Jaguar"
             ],
             "note": "Match the number on the old one"
         },
@@ -576,10 +578,25 @@
     ],
     "exhaust-hangers": [
         {
-            "name": "Rear mounting",
+            "name": "Rear rubber, heart shaped",
             "number": "C2C32948",
             "sellers": [
-                "British Parts"
+                "British Parts",
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Rear rubber, oval",
+            "number": "C2Z14245",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Rear box bracket",
+            "number": "C2Z21928",
+            "sellers": [
+                "Jaguar"
             ]
         }
     ],
@@ -1929,6 +1946,63 @@
         {
             "name": "Hose from mount to mount",
             "number": "C2Z13433",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "silencers": [
+        {
+            "name": "Rear box and tailpipe, with DPF",
+            "number": "C2Z26264",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2Z16511"
+        }
+    ],
+    "exhaust-pipe": [
+        {
+            "name": "Middle section",
+            "number": "C2Z23852",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2Z16510"
+        }
+    ],
+    "dpf": [
+        {
+            "name": "Front pipe with the DPF",
+            "number": "C2Z29474",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2Z18046"
+        }
+    ],
+    "catalytic-converter": [
+        {
+            "name": "Catalytic converter",
+            "number": "C2Z16348",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "oxygen-sensor": [
+        {
+            "name": "Oxygen sensor",
+            "number": "C2Z16070",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "dpf-pressure-sensor": [
+        {
+            "name": "Sensor pipe",
+            "number": "C2Z13154",
             "sellers": [
                 "Jaguar"
             ]
