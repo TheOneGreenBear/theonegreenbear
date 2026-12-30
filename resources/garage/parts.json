@@ -1693,9 +1693,10 @@
     "outside-temp-sensor": {
         "system": "electrical",
         "name": "Outside temperature sensor",
-        "where": "Front of the car.",
-        "does": "Used by the climate control and the dash.",
-        "signs": "Reads minus 40 when it's unplugged or broken."
+        "where": "In the bottom of the left-hand door mirror, with its tip over a small hole.",
+        "does": "Reads the outside temperature for the climate control and the dash. It is wired to the engine computer.",
+        "signs": "Reads minus 40 when it's unplugged or broken.",
+        "manual": "car"
     },
     "fuse-relays": {
         "system": "electrical",
