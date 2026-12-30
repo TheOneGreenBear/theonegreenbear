@@ -6,6 +6,7 @@ use App\Actions\Sync\SiteSync;
 use App\Models\Setting;
 use App\Models\StationReading;
 use App\Models\SyncRun;
+use App\Support\Release;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -16,8 +17,6 @@ class StationController extends Controller
     /** Each point on the chart is the average over this many minutes. */
     private const MINUTES_PER_POINT = 30;
 
-    private const SYNC_LABELS = ['steam' => 'Steam', 'mal' => 'MyAnimeList', 'spotify' => 'Spotify', 'github' => 'GitHub'];
-
     public function __invoke(): View
     {
         abort_unless(Setting::get('station.enabled'), 404);
@@ -25,9 +24,9 @@ class StationController extends Controller
         return view('station', [
             'latest' => StationReading::latest('id')->first(),
             'temperatures' => $this->temperatures(),
-            'updatedAt' => $this->updatedAt(),
+            'updatedAt' => Release::updatedAt(),
             'syncs' => collect(SiteSync::providers())
-                ->mapWithKeys(fn (string $provider) => [self::SYNC_LABELS[$provider] => SyncRun::latestFor($provider, SyncRun::SUCCEEDED)?->created_at])
+                ->mapWithKeys(fn (string $provider) => [SiteSync::LABELS[$provider] => SyncRun::latestFor($provider, SyncRun::SUCCEEDED)?->created_at])
                 ->filter(),
         ]);
     }
@@ -53,13 +52,5 @@ class StationController extends Controller
             'at' => Carbon::createFromTimestamp($slot * $step),
             'value' => $averages->get($slot),
         ]);
-    }
-
-    /** When the running version of the site was put in place; the deploy script leaves this file behind. */
-    private function updatedAt(): ?Carbon
-    {
-        $time = @filemtime(base_path('REVISION'));
-
-        return $time ? Carbon::createFromTimestamp($time) : null;
     }
 }

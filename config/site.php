@@ -9,6 +9,12 @@ return [
     'owner_email' => env('SITE_OWNER_EMAIL'),
 
     /*
+    | Where the owner is. The site's own clock runs on UTC; this one is for
+    | greeting them and for knowing which day it is there.
+    */
+    'timezone' => 'Europe/London',
+
+    /*
     | Where new contact-form messages are emailed. Messages are always kept in
     | the admin inbox; leave empty to skip the email.
     */
