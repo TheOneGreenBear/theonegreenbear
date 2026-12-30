@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AnimeEntry;
 use App\Models\GithubRepo;
+use App\Models\LogbookEntry;
 use App\Models\Post;
 use App\Models\SteamGame;
 use App\Models\User;
@@ -30,6 +31,7 @@ class SearchIndex
         'admin.posts.create' => ['Write a post', null],
         'admin.posts.index' => ['Manage posts', null],
         'admin.gym' => ['Log a workout', null],
+        'admin.garage' => ['Car logbook', 'Log work on the car, and when the MOT and insurance run out'],
         'admin.moderation' => ['Moderation', 'Comments and guestbook entries'],
         'admin.messages' => ['Messages', 'The contact form inbox'],
         'admin.recommendations' => ['Recommendations', null],
@@ -57,6 +59,7 @@ class SearchIndex
             $this->group(__('Games'), $this->games()),
             $this->group(__('Anime'), $this->anime()),
             $this->group(__('Uses'), $this->uses()),
+            $this->group(__('Car logbook'), $this->logbook()),
         ];
 
         return array_values(array_filter($groups, fn (array $group) => $group['items'] !== []));
@@ -122,6 +125,15 @@ class SearchIndex
                 [__(AnimeEntry::STATUSES[$entry->status]), $entry->score ? "★ {$entry->score}" : null],
                 route('anime', ['status' => $entry->status], absolute: false)."#anime-{$entry->id}",
             ));
+    }
+
+    private function logbook(): Collection
+    {
+        return LogbookEntry::newestFirst()->get()->map(fn (LogbookEntry $entry) => $this->item(
+            $entry->title,
+            [$entry->done_on->format('j M Y'), $entry->kindLabel()],
+            route('garage', absolute: false)."#log-{$entry->id}",
+        ));
     }
 
     private function uses(): Collection

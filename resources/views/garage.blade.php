@@ -18,6 +18,10 @@
             :stats="[__('Parts') => $parts->count(), __('Faults') => $faults->count(), __('Codes') => $codes->count()]"
         />
 
+        @if ($plate)
+            <p class="-mt-4 mb-6 inline-block border-2 border-ink bg-sand px-3 py-1 font-mono text-lg font-semibold tracking-[0.15em] text-ink"><span class="sr-only">{{ __('Number plate') }}: </span>{{ $plate }}</p>
+        @endif
+
         {{-- Behaviour in resources/js/Garage.js, styles under "Garage" in app.css. --}}
         <div data-garage class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
             <div class="max-lg:contents lg:sticky lg:top-20">
@@ -69,6 +73,13 @@
             <div data-panel class="min-w-0">
                 {{-- Search, faults and parts --}}
                 <section data-view id="garage-home" class="is-open">
+                    @if ($logbook->isNotEmpty())
+                        <a href="#garage-logbook" class="mb-6 block border border-ink/25 bg-sand p-3 font-mono text-sm text-ink transition hover:border-azuki hover:text-azuki focus-visible:outline-2 focus-visible:outline-azuki">
+                            <span class="{{ $small }} flex justify-between gap-3"><span>{{ __('Logbook') }}</span><span aria-hidden="true">&rarr;</span></span>
+                            <span class="mt-1 block break-words text-xs text-ink/70">{{ __('Last: :title, :date', ['title' => $logbook->first()->title, 'date' => $logbook->first()->done_on->format('j M Y')]) }}</span>
+                        </a>
+                    @endif
+
                     <h2 data-view-title tabindex="-1" class="font-display text-2xl uppercase text-ink outline-none">{{ __("What's it doing?") }}</h2>
 
                     <form data-search-form role="search" class="garage-live-only mt-3">
@@ -124,6 +135,10 @@
                         </div>
                     </div>
                 </section>
+
+                @if ($logbook->isNotEmpty())
+                    <x-logbook :entries="$logbook" :show-costs="$showCosts" />
+                @endif
 
                 {{-- One section per fault --}}
                 @foreach ($faults as $key => $fault)
@@ -191,6 +206,14 @@
                                     </div>
                                 @endisset
                             @endforeach
+                            @if ($logbookByPart[$key]->isNotEmpty())
+                                <div class="border-l-4 border-azuki pl-3">
+                                    <dt class="{{ $small }} text-ink/60">{{ __('In the logbook') }}</dt>
+                                    @foreach ($logbookByPart[$key] as $entry)
+                                        <dd class="mt-1"><a href="#log-{{ $entry->id }}" class="text-azuki underline underline-offset-4">{{ $entry->title }}</a>, {{ $entry->done_on->format('F Y') }}</dd>
+                                    @endforeach
+                                </div>
+                            @endif
                             @isset($part['manual'])
                                 <div class="border-l-4 border-ink/25 pl-3">
                                     <dt class="{{ $small }} text-ink/60">{{ __('Checked in the workshop manual') }}</dt>

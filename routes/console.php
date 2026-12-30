@@ -1,5 +1,7 @@
 <?php
 
+use App\Mail\CarReminder;
+use App\Models\CarDeadline;
 use App\Models\ContactMessage;
 use App\Models\Setting;
 use App\Models\StationReading;
@@ -7,6 +9,7 @@ use App\Services\Machine;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
@@ -25,6 +28,24 @@ Artisan::command('site:read-gauges', function (Machine $machine) {
 })->purpose('Store how the computer the site runs on is doing, for the field station page');
 
 Schedule::command('site:read-gauges')->cron('*/'.StationReading::EVERY_MINUTES.' * * * *')->when(fn () => Setting::get('station.enabled'));
+
+Artisan::command('site:car-reminders', function () {
+    $due = CarDeadline::orderBy('due_on')->get()->filter(fn (CarDeadline $deadline) => $deadline->reminderDue() !== null)->values();
+
+    if ($due->isEmpty() || ! config('site.owner_email')) {
+        $this->info('Nothing to remind the owner of.');
+
+        return;
+    }
+
+    Mail::to(config('site.owner_email'))->send(new CarReminder($due));
+    // Only once it has gone out: when sending fails, the next run tries again.
+    $due->each(fn (CarDeadline $deadline) => $deadline->update(['reminded_at' => $deadline->reminderDue()]));
+    $this->info($due->map->label()->implode(', ').': reminder sent.');
+})->purpose('Email the owner before the MOT, service, road tax or insurance of the car runs out');
+
+// Every hour of the day, so a reminder still goes out when the site was down in the morning.
+Schedule::command('site:car-reminders')->hourly()->timezone('Europe/London')->between('8:00', '20:00')->withoutOverlapping();
 
 Artisan::command('site:forget-ip-addresses', function () {
     $this->info(ContactMessage::forgetOldIpAddresses().' IP addresses removed.');

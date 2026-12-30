@@ -59,6 +59,6 @@ final class CarManual
 
     private static function read(string $file): array
     {
-        return json_decode((string) file_get_contents(resource_path("garage/{$file}.json")), true, flags: JSON_THROW_ON_ERROR);
+        return once(fn () => json_decode((string) file_get_contents(resource_path("garage/{$file}.json")), true, flags: JSON_THROW_ON_ERROR));
     }
 }
