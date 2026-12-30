@@ -530,6 +530,84 @@ a:focus-visible .dither::after {
     --color-accent-foreground: var(--color-paper);
 }
 
+/* ---------------------------------------------------------------------------------------------
+ * The den: the owner's side of the site (layouts/app/sidebar). Its pages are built from Flux, which
+ * draws everything in greys and white; giving those the site's own colours turns all of them at once.
+ * The night versions are in night.css. Corners are square, as on the public pages.
+ * ------------------------------------------------------------------------------------------- */
+.den {
+    --color-white: #f1f2ec;
+    --color-zinc-50: #e3e4dd;
+    --color-zinc-100: #dfe1d9;
+    --color-zinc-200: #bcbfb3;
+    --color-zinc-300: #a9ad9f;
+    --color-zinc-400: #6b6e63;
+    --color-zinc-500: #54574d;
+    --color-zinc-600: #43463d;
+    --color-zinc-700: #30322b;
+    --color-zinc-800: #1c1d19;
+    --color-zinc-900: #141414;
+    --color-red-600: #b01c1c;
+    --color-red-700: #8f1515;
+
+    /* The page numbers under a list come from Livewire, which uses this grey. */
+    --color-gray-300: var(--color-zinc-300);
+    --color-gray-400: var(--color-zinc-400);
+    --color-gray-500: var(--color-zinc-500);
+    --color-gray-600: var(--color-zinc-600);
+    --color-gray-700: var(--color-zinc-700);
+    --color-gray-800: var(--color-zinc-800);
+
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+}
+
+/* The moving film grain is for looking at, not for working in. */
+.den.grain::after {
+    content: none;
+}
+
+.den h1[data-flux-heading] {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
+    font-weight: 500;
+    line-height: 0.95;
+    margin-bottom: 0.625rem;
+    text-transform: uppercase;
+}
+
+.den h2[data-flux-heading] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.den [data-flux-navlist-item][data-current] {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.den [data-flux-navlist-badge] {
+    background: var(--color-azuki);
+    color: var(--color-paper);
+}
+
+@layer components {
+    .panel {
+        position: relative; /* Hidden labels in a table that scrolls sideways stay inside it. */
+        border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+        background: var(--color-sand);
+    }
+
+    .panel-empty {
+        border: 1px dashed color-mix(in srgb, var(--color-ink) 30%, transparent);
+    }
+}
+
 #parallax-logo {
     will-change: transform;
 }

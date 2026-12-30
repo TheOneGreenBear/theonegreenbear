@@ -45,7 +45,7 @@ Artisan::command('site:car-reminders', function () {
 })->purpose('Email the owner before the MOT, service, road tax or insurance of the car runs out');
 
 // Every hour of the day, so a reminder still goes out when the site was down in the morning.
-Schedule::command('site:car-reminders')->hourly()->timezone('Europe/London')->between('8:00', '20:00')->withoutOverlapping();
+Schedule::command('site:car-reminders')->hourly()->timezone(config('site.timezone'))->between('8:00', '20:00')->withoutOverlapping();
 
 Artisan::command('site:forget-ip-addresses', function () {
     $this->info(ContactMessage::forgetOldIpAddresses().' IP addresses removed.');

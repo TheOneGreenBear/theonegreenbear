@@ -82,7 +82,7 @@ new #[Layout('components.layouts.app')] #[Title('Messages')] class extends Compo
     </div>
 
     <div class="grid gap-4 lg:grid-cols-[22rem_1fr]">
-        <ul class="flex flex-col divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-zinc-700 dark:border-zinc-700">
+        <ul class="panel flex flex-col divide-y divide-zinc-200 overflow-hidden dark:divide-zinc-700">
             @forelse ($messages as $message)
                 <li wire:key="msg-{{ $message->id }}">
                     <button type="button" wire:click="show({{ $message->id }})" class="block w-full p-4 text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-800 {{ $open === $message->id ? 'bg-zinc-100 dark:bg-zinc-800' : '' }}">
@@ -101,7 +101,7 @@ new #[Layout('components.layouts.app')] #[Title('Messages')] class extends Compo
             @endforelse
         </ul>
 
-        <section class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700">
+        <section class="panel p-6">
             @if ($current)
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>

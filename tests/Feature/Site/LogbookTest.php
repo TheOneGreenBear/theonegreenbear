@@ -209,10 +209,10 @@ test('dates that are close are on the to-do list', function () {
     $this->travelTo('2026-12-01 09:00:00');
     CarDeadline::create(['name' => 'mot', 'due_on' => '2027-01-15']);
     $owner = siteOwner();
-    $this->actingAs($owner)->get(route('admin.overview'))->assertDontSee('car dates coming up');
+    $this->actingAs($owner)->get(route('admin.overview'))->assertDontSee('coming up or gone by');
 
     CarDeadline::create(['name' => 'tax', 'due_on' => '2026-12-31']);
-    $this->get(route('admin.overview'))->assertSeeInOrder(['1', 'car dates coming up or gone by']);
+    $this->get(route('admin.overview'))->assertSeeInOrder(['1', 'car date coming up or gone by']);
 });
 
 test('the reminders are on the schedule', function () {

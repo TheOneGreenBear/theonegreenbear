@@ -218,7 +218,7 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
     @endif
 
     @if ($showForm)
-        <form wire:submit="save" class="flex flex-col gap-5 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+        <form wire:submit="save" class="panel flex flex-col gap-5 p-5">
             <flux:heading size="lg" level="2">{{ $editing ? __('Edit entry') : __('New entry') }}</flux:heading>
 
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -306,7 +306,7 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
         </form>
     @endif
 
-    <form wire:submit="saveDeadlines" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="saveDeadlines" class="panel flex flex-col gap-4 p-5">
         <div>
             <flux:heading size="lg" level="2">{{ __('What runs out when') }}</flux:heading>
             <flux:text size="sm" class="mt-1">{{ $emails
@@ -333,7 +333,7 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
 
     <ul class="flex flex-col gap-3">
         @forelse ($entries as $entry)
-            <li wire:key="entry-{{ $entry->id }}" class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+            <li wire:key="entry-{{ $entry->id }}" class="panel p-4">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
@@ -357,7 +357,7 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
                 </div>
             </li>
         @empty
-            <li class="rounded-xl border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">{{ __('Nothing logged yet.') }}</li>
+            <li class="panel-empty p-10 text-center text-sm text-zinc-500">{{ __('Nothing logged yet.') }}</li>
         @endforelse
     </ul>
 
@@ -371,7 +371,7 @@ new #[Layout('components.layouts.app')] #[Title('Car logbook')] class extends Co
         </dl>
     @endif
 
-    <form wire:submit="savePublic" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="savePublic" class="panel flex flex-col gap-4 p-5">
         <div>
             <flux:heading size="lg" level="2">{{ __('What visitors see') }}</flux:heading>
             <flux:text size="sm" class="mt-1">{{ __('Dates, mileage, notes and parts always show on the Garage page. These only if you want them to.') }}</flux:text>

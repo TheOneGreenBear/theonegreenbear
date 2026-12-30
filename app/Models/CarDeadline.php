@@ -103,6 +103,6 @@ class CarDeadline extends Model
     /** The date where the car is: the site's own clock runs on UTC. */
     private static function today(): Carbon
     {
-        return Carbon::parse(now('Europe/London')->toDateString());
+        return Carbon::parse(now(config('site.timezone'))->toDateString());
     }
 }

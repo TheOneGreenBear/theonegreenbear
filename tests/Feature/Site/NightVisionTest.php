@@ -32,9 +32,8 @@ test('error pages stay dark for someone who chose the dark', function () {
     $this->get('/no-such-page')->assertNotFound()->assertSee(nightVisionScript(), escape: false);
 });
 
-test('the admin area keeps its own light and dark setting', function () {
+test('the admin area has night vision too', function () {
     $this->actingAs(siteOwner())->get(route('admin.overview'))->assertOk()
-        ->assertDontSee('data-night-switch', escape: false)
-        ->assertDontSee(nightVisionScript(), escape: false)
-        ->assertSee('flux.appearance');
+        ->assertSee('data-night-switch', escape: false)
+        ->assertSee(nightVisionScript(), escape: false);
 });

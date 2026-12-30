@@ -15,20 +15,20 @@ use Illuminate\View\View;
 
 class IntegrationsController extends Controller
 {
-    /** Provider name => [label, client used to check its config]. */
-    private const PROVIDERS = [
-        'steam' => ['Steam', SteamClient::class],
-        'mal' => ['MyAnimeList', MyAnimeListClient::class],
-        'spotify' => ['Spotify', SpotifyClient::class],
-        'github' => ['GitHub', GitHubClient::class],
+    /** Provider name => client used to check its config. */
+    private const CLIENTS = [
+        'steam' => SteamClient::class,
+        'mal' => MyAnimeListClient::class,
+        'spotify' => SpotifyClient::class,
+        'github' => GitHubClient::class,
     ];
 
     public function show(): View
     {
         $providers = collect(SiteSync::providers())->map(fn (string $name) => [
             'name' => $name,
-            'label' => self::PROVIDERS[$name][0],
-            'configured' => app(self::PROVIDERS[$name][1])->isConfigured(),
+            'label' => SiteSync::LABELS[$name],
+            'configured' => app(self::CLIENTS[$name])->isConfigured(),
             'lastRun' => SyncRun::latestFor($name),
             'lastSuccess' => SyncRun::latestFor($name, SyncRun::SUCCEEDED),
         ]);
@@ -43,7 +43,7 @@ class IntegrationsController extends Controller
     public function sync(string $provider, SiteSync $sync): RedirectResponse
     {
         $run = $sync->run($provider);
-        $label = self::PROVIDERS[$provider][0];
+        $label = SiteSync::LABELS[$provider];
 
         return to_route('admin.integrations')->with(...match ($run->status) {
             SyncRun::SUCCEEDED => ['sync_status', __(':provider synced :count :items.', [

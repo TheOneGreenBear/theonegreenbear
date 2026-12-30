@@ -33,8 +33,8 @@
 <?php elseif ($heading): ?>
 
 <div {{ $attributes->class('block space-y-[2px]') }}>
-    <div class="px-1 py-2">
-        <div class="text-xs leading-none text-zinc-400">{{ $heading }}</div>
+    <div class="px-3 pt-4 pb-2">
+        <div class="font-mono text-[10px] leading-none uppercase tracking-[0.2em] text-ink/70">{{ $heading }}</div>
     </div>
 
     <div>

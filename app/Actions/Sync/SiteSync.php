@@ -19,6 +19,9 @@ class SiteSync
         'github' => SyncGitHubRepos::class,
     ];
 
+    /** What each provider is called on the site. */
+    public const LABELS = ['steam' => 'Steam', 'mal' => 'MyAnimeList', 'spotify' => 'Spotify', 'github' => 'GitHub'];
+
     /** @return list<string> */
     public static function providers(): array
     {

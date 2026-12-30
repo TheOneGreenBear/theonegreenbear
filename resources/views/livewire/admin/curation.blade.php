@@ -110,7 +110,7 @@ new #[Layout('components.layouts.app')] #[Title('Curation')] class extends Compo
         </flux:select>
     </div>
 
-    <ul class="flex flex-col divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-700 dark:border-zinc-700">
+    <ul class="panel flex flex-col divide-y divide-zinc-200 dark:divide-zinc-700">
         @forelse ($items as $item)
             <li wire:key="{{ $tab }}-{{ $item->id }}" class="p-4 {{ $item->is_hidden ? 'opacity-60' : '' }}">
                 <div class="flex flex-wrap items-center justify-between gap-3">

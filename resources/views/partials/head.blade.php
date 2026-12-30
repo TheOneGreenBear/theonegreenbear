@@ -9,9 +9,4 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 @include('partials.assets')
-{{-- Public pages have night vision (the switch in the navbar); the admin area has Flux's own light/dark setting. --}}
-@if ($nightVision ?? false)
-    @include('partials.night-vision')
-@else
-    @fluxAppearance
-@endif
+@include('partials.night-vision')
