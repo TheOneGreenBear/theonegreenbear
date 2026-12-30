@@ -172,6 +172,9 @@ export const cabinParts = {
             [0.325, 0.375].flatMap((x) => SIDES.map((s) => [box('plastic', [0.034, 0.012, 0.022], [x, 0.678, 0.75 + 0.014 * s]), box('steel', [0.004, 0.004, 0.018], [x + 0.014, 0.684, 0.75 + 0.014 * s])])),
             cyl('plastic', 0.011, 0.014, 'y', [0.428, 0.68, 0.75], 0.009, 14), ring('steel', 0.0135, 0.0015, 'y', [0.428, 0.675, 0.75]), box('plastic', [0.02, 0.01, 0.04], [0.28, 0.677, 0.75])),
         ...[[0.36, -1], [-0.52, 1], [-0.52, -1]].map(([x, s]) => piece([0, 0.42, 0.28 * s], box('dark', [0.08, 0.01, 0.05], [x, 0.669, 0.75 * s]), box('plastic', [0.034, 0.012, 0.024], [x, 0.678, 0.75 * s]), box('steel', [0.004, 0.004, 0.02], [x + 0.014, 0.684, 0.75 * s])))],
+    // Puddle lights: Jaguar's manual reaches them by taking the mirror glass out, so they sit in the bottom of the housing.
+    'puddle-lights': () => SIDES.map((s) => piece([0.05, -0.15, 0.6 * s], box('dark', [0.045, 0.014, 0.03], [0.56, 0.975, 0.98 * s], 0.003),
+        box('lamp', [0.038, 0.004, 0.022], [0.56, 0.967, 0.98 * s], 0.0015))),
     'mirror-motors': () => SIDES.map((s) => piece([0.02, 0.3, 0.75 * s],
         // The motor that tilts the glass, then the one that folds the mirror in.
         cyl('dark', 0.036, 0.024, 'x', [0.535, 1.035, 0.93 * s], 0.036, 24), ring('steel', 0.029, 0.002, 'x', [0.521, 1.035, 0.93 * s]), cyl('steel', 0.006, 0.008, 'x', [0.519, 1.035, 0.93 * s], 0.006, 10),

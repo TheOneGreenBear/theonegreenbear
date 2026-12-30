@@ -199,7 +199,7 @@
         "system": "body",
         "name": "Door mirrors",
         "where": "Front of each front door.",
-        "does": "Rear view, with heating and indicators.",
+        "does": "Rear view, with heating, indicators and puddle lights.",
         "signs": "A mirror that won't fold or heat is often a broken wire in the door hinge.",
         "specs": [
             {
@@ -2671,6 +2671,14 @@
         "where": "Inside each door mirror, behind the glass.",
         "does": "Tilt the glass and fold the mirror in, if fitted.",
         "signs": "Whirring with no movement, or a mirror that won't fold."
+    },
+    "puddle-lights": {
+        "system": "electrical",
+        "name": "Puddle lights",
+        "where": "In the bottom of each door mirror.",
+        "does": "Light the ground by the front doors when you unlock the car.",
+        "signs": "One out is usually the lamp. Taking the mirror glass off reaches it.",
+        "manual": "car"
     },
     "accessory-sockets": {
         "system": "electrical",

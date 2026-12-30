@@ -2131,5 +2131,21 @@
             ],
             "note": "Two types are listed. Match the old one"
         }
+    ],
+    "puddle-lights": [
+        {
+            "name": "Right-hand light",
+            "number": "C2C37089",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Left-hand light",
+            "number": "C2C37090",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
     ]
 }
