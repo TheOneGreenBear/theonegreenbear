@@ -554,14 +554,16 @@
             "name": "Sensor with a grey plug",
             "number": "C2Z13015",
             "sellers": [
-                "British Parts"
+                "British Parts",
+                "Jaguar"
             ]
         },
         {
-            "name": "Sensor",
+            "name": "Sensor with a green plug",
             "number": "C2Z13016",
             "sellers": [
-                "Jaguar Spares North East"
+                "Jaguar Spares North East",
+                "Jaguar"
             ],
             "note": "Match the number on the old one"
         },
@@ -576,10 +578,25 @@
     ],
     "exhaust-hangers": [
         {
-            "name": "Rear mounting",
+            "name": "Rear rubber, heart shaped",
             "number": "C2C32948",
             "sellers": [
-                "British Parts"
+                "British Parts",
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Rear rubber, oval",
+            "number": "C2Z14245",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Rear box bracket",
+            "number": "C2Z21928",
+            "sellers": [
+                "Jaguar"
             ]
         }
     ],
@@ -806,15 +823,6 @@
     ],
     "washer-pump": [
         {
-            "name": "Washer level sensor",
-            "number": "C2S4061",
-            "sellers": [
-                "Rimmer Bros",
-                "British Parts",
-                "Jaguar Spares North East"
-            ]
-        },
-        {
             "name": "Windscreen washer pump",
             "number": "C2Z30987",
             "sellers": [
@@ -839,46 +847,6 @@
         }
     ],
     "window-motors": [
-        {
-            "name": "Front right regulator",
-            "number": "C2Z31200",
-            "sellers": [
-                "Rimmer Bros",
-                "British Parts",
-                "Jaguar Spares North East"
-            ],
-            "note": "Ask whether the motor is included"
-        },
-        {
-            "name": "Front left regulator",
-            "number": "C2Z31201",
-            "sellers": [
-                "Rimmer Bros",
-                "British Parts",
-                "Jaguar Spares North East"
-            ],
-            "note": "Ask whether the motor is included"
-        },
-        {
-            "name": "Rear right regulator",
-            "number": "C2Z26991",
-            "sellers": [
-                "Rimmer Bros",
-                "British Parts",
-                "Jaguar Spares North East"
-            ],
-            "note": "Ask whether the motor is included"
-        },
-        {
-            "name": "Rear left regulator",
-            "number": "C2Z26992",
-            "sellers": [
-                "Rimmer Bros",
-                "British Parts",
-                "Jaguar Spares North East"
-            ],
-            "note": "Ask whether the motor is included"
-        },
         {
             "name": "Front right motor",
             "number": "C2Z17883",
@@ -1340,6 +1308,13 @@
                 "Jaguar Spares North East"
             ],
             "note": "Rimmer Bros lists T4N33551 instead"
+        },
+        {
+            "name": "Locking nut set, chrome",
+            "number": "C2D42934",
+            "sellers": [
+                "Jaguar"
+            ]
         }
     ],
     "front-knuckles": [
@@ -1929,6 +1904,211 @@
         {
             "name": "Hose from mount to mount",
             "number": "C2Z13433",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "silencers": [
+        {
+            "name": "Rear box and tailpipe, with DPF",
+            "number": "C2Z26264",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2Z16511"
+        }
+    ],
+    "exhaust-pipe": [
+        {
+            "name": "Middle section",
+            "number": "C2Z23852",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2Z16510"
+        }
+    ],
+    "dpf": [
+        {
+            "name": "Front pipe with the DPF",
+            "number": "C2Z29474",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2Z18046"
+        }
+    ],
+    "catalytic-converter": [
+        {
+            "name": "Catalytic converter",
+            "number": "C2Z16348",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "oxygen-sensor": [
+        {
+            "name": "Oxygen sensor",
+            "number": "C2Z16070",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "dpf-pressure-sensor": [
+        {
+            "name": "Sensor pipe",
+            "number": "C2Z13154",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "window-regulators": [
+        {
+            "name": "Front right regulator",
+            "number": "C2Z31200",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Front left regulator",
+            "number": "C2Z31201",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Rear right regulator",
+            "number": "C2Z26991",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        },
+        {
+            "name": "Rear left regulator",
+            "number": "C2Z26992",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ],
+            "note": "Ask whether the motor is included"
+        }
+    ],
+    "washer-level-sensor": [
+        {
+            "name": "Washer level sensor",
+            "number": "C2S4061",
+            "sellers": [
+                "Rimmer Bros",
+                "British Parts",
+                "Jaguar Spares North East"
+            ]
+        }
+    ],
+    "bonnet-switch": [
+        {
+            "name": "Switch",
+            "number": "C2Z25004",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Replaces C2C30007"
+        }
+    ],
+    "receiver-drier": [
+        {
+            "name": "Drier, with seals, bracket and screw",
+            "number": "C2Z25582",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "heater-pump": [
+        {
+            "name": "Pump",
+            "number": "C2P9527",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Rubber mount",
+            "number": "C2Z16976",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "fuel-pump-module": [
+        {
+            "name": "Module",
+            "number": "C2C35672",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "boot-lid-lights": [
+        {
+            "name": "Right-hand unit",
+            "number": "C2Z12876",
+            "sellers": [
+                "Jaguar"
+            ]
+        },
+        {
+            "name": "Left-hand unit",
+            "number": "C2Z12877",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "smart-key": [
+        {
+            "name": "Blank key, 433 MHz",
+            "number": "C2P17156",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "A dealer or locksmith cuts and codes it to the car"
+        },
+        {
+            "name": "Battery",
+            "number": "JLM20930",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "wheel-switches": [
+        {
+            "name": "Audio buttons",
+            "number": "C2Z13443",
+            "sellers": [
+                "Jaguar"
+            ]
+        }
+    ],
+    "gearbox-breather": [
+        {
+            "name": "Breather pipe",
+            "number": "C2Z18909",
             "sellers": [
                 "Jaguar"
             ]
