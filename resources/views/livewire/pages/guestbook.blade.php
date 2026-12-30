@@ -106,6 +106,7 @@ new #[Layout('components.layouts.site', ['description' => 'Leave a note. Say hi,
                             <p class="flex-1 whitespace-pre-line text-sm leading-relaxed text-ink/80">&ldquo;{{ $entry->body }}&rdquo;</p>
                             <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-ink/15 pt-3 text-[10px] uppercase tracking-wider text-ink/50">
                                 <span class="text-ink">{{ $entry->user->name }}</span>
+                                <x-owner-mark :user="$entry->user" />
                                 <time datetime="{{ $entry->created_at->toIso8601String() }}">{{ $entry->created_at->format('j M Y') }}</time>
                                 @unless ($entry->isApproved())
                                     <span class="text-azuki">{{ __('Pending review') }}</span>

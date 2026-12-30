@@ -347,3 +347,22 @@ test('logged-out visitors are only invited, and the slip holds nothing about the
 
     $this->actingAs(User::factory()->unverified()->create())->get(route('about'))->assertSee(route('verification.notice'))->assertDontSee('Put it on file');
 });
+
+/*
+| The owner's mark
+*/
+test('the owner is marked on comments and notes, and a namesake is not', function () {
+    $owner = siteOwner(['name' => 'Test Owner']);
+    $namesake = newcomer(['name' => 'Test Owner']);
+    $post = Post::factory()->create();
+
+    comment($namesake, $post);
+    note($namesake);
+    $this->get(route('blog.show', $post))->assertSee('Test Owner')->assertDontSee('Site owner');
+    $this->get(route('guestbook'))->assertSee('Test Owner')->assertDontSee('Site owner');
+
+    comment($owner, $post);
+    note($owner);
+    $this->get(route('blog.show', $post))->assertSeeInOrder(['Test Owner', 'Site owner', 'The bear']);
+    $this->get(route('guestbook'))->assertSeeInOrder(['Test Owner', 'Site owner', 'The bear']);
+});
