@@ -1006,6 +1006,66 @@ a:focus-visible .dither::after {
 }
 
 /* ---------------------------------------------------------------------------------------------
+ * Clearance: the level and entries on a visitor's own file (components/clearance)
+ * ------------------------------------------------------------------------------------------- */
+
+/* The border is what's left of the bar in high-contrast modes, which drop backgrounds. */
+.redacted {
+    display: inline-block;
+    height: 0.9em;
+    border: 1px solid var(--color-ink);
+    background: var(--color-ink);
+    vertical-align: middle;
+}
+
+/* By night the ink is light, and a page full of it would drown out what has been found. */
+.night .redacted {
+    border-color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+
+.clearance-stamp {
+    border: 3px double currentColor;
+    padding: 0.6rem 0.9rem;
+    color: var(--color-azuki);
+    transform: rotate(-6deg);
+}
+
+/* A new entry starts as a black bar, which is then wiped away. */
+.declassified {
+    position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .clearance-stamp {
+        animation: stamp-down 350ms cubic-bezier(0.5, 0, 0.9, 0.6) 300ms backwards;
+    }
+
+    .declassified::after {
+        content: '';
+        position: absolute;
+        inset: 0 -0.25em;
+        background: var(--color-ink);
+        transform: scaleX(0);
+        transform-origin: right;
+        animation: declassify 700ms cubic-bezier(0.7, 0, 0.2, 1) 900ms backwards;
+    }
+}
+
+@keyframes stamp-down {
+    from {
+        opacity: 0;
+        transform: rotate(-6deg) scale(1.8);
+    }
+}
+
+@keyframes declassify {
+    from {
+        transform: scaleX(1);
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
  * Garage: 3D car and fault finder (markup in garage.blade.php, JS in Garage.js)
  * ------------------------------------------------------------------------------------------- */
 

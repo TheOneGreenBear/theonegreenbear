@@ -84,7 +84,7 @@ new #[Layout('components.layouts.site', ['description' => 'Leave a note. Say hi,
                 </form>
             @else
                 <div class="border border-dashed border-ink/20 p-5 font-mono text-xs leading-relaxed text-ink/60">
-                    <p>{{ __('You need an account to sign.') }}</p>
+                    <p>{{ __('You need an account to sign. The bear will open a file on you, and your clearance is for your eyes only.') }}</p>
                     <div class="mt-4 flex gap-2 uppercase tracking-[0.2em]">
                         <a href="{{ route('login') }}" class="border border-ink/20 px-3 py-2 text-ink transition hover:bg-ink hover:text-paper">{{ __('Log in') }}</a>
                         <a href="{{ route('register') }}" class="bg-azuki px-3 py-2 text-paper transition hover:bg-azuki-dark">{{ __('Register') }}</a>

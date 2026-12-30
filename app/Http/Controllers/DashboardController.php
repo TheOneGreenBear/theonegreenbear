@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Clearance;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Where everyone lands after logging in. Visitors get their own file (favourites, comments,
- * recommendations); the owner goes straight to the admin area.
+ * Where everyone lands after logging in. Visitors get their own file (clearance, favourites, comments,
+ * recommendations). The owner goes straight to the admin area, unless they ask for theirs (?own=1).
  */
 class DashboardController extends Controller
 {
@@ -16,7 +17,7 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        if ($user->isOwner()) {
+        if ($user->isOwner() && ! $request->boolean('own')) {
             return to_route('admin.overview');
         }
 
@@ -26,6 +27,7 @@ class DashboardController extends Controller
 
         return view('account.dashboard', [
             'user' => $user,
+            'clearance' => Clearance::of($user),
             'favourites' => $favourites,
             'comments' => $user->comments()->with('commentable')->latest()->limit(10)->get(),
             'guestbookEntries' => $user->guestbookEntries()->latest()->limit(5)->get(),
