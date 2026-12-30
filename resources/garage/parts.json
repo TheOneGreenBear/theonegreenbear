@@ -873,16 +873,16 @@
     "exhaust-pipe": {
         "system": "exhaust",
         "name": "Exhaust pipe",
-        "where": "Under the car.",
+        "where": "Under the car, from the DPF back to the rear silencer. A plain pipe with no box.",
         "does": "Carries exhaust gas to the back.",
         "signs": "Blowing joints and broken rubber hangers.",
         "checked": "photo"
     },
     "silencers": {
         "system": "exhaust",
-        "name": "Silencers and tailpipe",
-        "where": "Under the floor, with the rear box and the only tailpipe on the driver's side.",
-        "does": "Cut the noise.",
+        "name": "Rear silencer and tailpipe",
+        "where": "Under the back of the car on the driver's side. It's the only silencer box. The pipe ahead of it is plain.",
+        "does": "Cuts the noise.",
         "signs": "Rust holes and rattles from loose baffles.",
         "checked": "photo"
     },

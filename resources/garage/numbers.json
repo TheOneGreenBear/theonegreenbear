@@ -2113,5 +2113,23 @@
                 "Jaguar"
             ]
         }
+    ],
+    "exhaust-clamps": [
+        {
+            "name": "Clamp",
+            "number": "C2Z20730",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Two types are listed. Match the old one"
+        },
+        {
+            "name": "Clamp",
+            "number": "C2Z18041",
+            "sellers": [
+                "Jaguar"
+            ],
+            "note": "Two types are listed. Match the old one"
+        }
     ]
 }
