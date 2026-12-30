@@ -95,7 +95,7 @@ new #[Layout('components.layouts.app')] #[Title('Uses')] class extends Component
         <flux:text class="mt-1">{{ __('Your setup, grouped by category, on the public Uses page.') }}</flux:text>
     </div>
 
-    <form wire:submit="save" class="grid gap-4 rounded-xl border border-zinc-200 p-5 sm:grid-cols-2 lg:grid-cols-[12rem_1fr_1fr_1fr_auto] lg:items-end dark:border-zinc-700">
+    <form wire:submit="save" class="panel grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-[12rem_1fr_1fr_1fr_auto] lg:items-end">
         <flux:input wire:model="category" :label="__('Category')" list="uses-categories" :placeholder="__('Desk')" required />
         <datalist id="uses-categories">
             @foreach ($categories as $name)
@@ -116,7 +116,7 @@ new #[Layout('components.layouts.app')] #[Title('Uses')] class extends Component
     @forelse ($groups as $category => $items)
         <section>
             <flux:heading size="lg" level="2" class="mb-2">{{ $category }}</flux:heading>
-            <ul class="divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-700 dark:border-zinc-700">
+            <ul class="panel divide-y divide-zinc-200 dark:divide-zinc-700">
                 @foreach ($items as $item)
                     <li wire:key="uses-{{ $item->id }}" class="flex items-center justify-between gap-3 p-3 {{ $editing === $item->id ? 'bg-zinc-50 dark:bg-zinc-800' : '' }}">
                         <div class="min-w-0">
@@ -136,6 +136,6 @@ new #[Layout('components.layouts.app')] #[Title('Uses')] class extends Component
             </ul>
         </section>
     @empty
-        <div class="rounded-xl border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">{{ __('Nothing listed yet. Add your first item above.') }}</div>
+        <div class="panel-empty p-10 text-center text-sm text-zinc-500">{{ __('Nothing listed yet. Add your first item above.') }}</div>
     @endforelse
 </div>

@@ -216,7 +216,7 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
     @endif
 
     @if ($showForm)
-        <form wire:submit="save" class="flex flex-col gap-5 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+        <form wire:submit="save" class="panel flex flex-col gap-5 p-5">
             <flux:heading size="lg" level="2">{{ $editing ? __('Edit workout') : __('New workout') }}</flux:heading>
 
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -257,7 +257,7 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
                                     @endif
                                     <flux:button type="button" size="sm" variant="ghost" icon="x-mark" wire:click="removeRow({{ $i }})" :aria-label="__('Remove :name', ['name' => $row['exercise']])" />
                                 </div>
-                                @error("rows.$i.*") <flux:text size="sm" class="mt-1 text-red-600">{{ $message }}</flux:text> @enderror
+                                @error("rows.$i.*") <flux:text size="sm" class="mt-1 text-red-600 dark:text-red-400">{{ $message }}</flux:text> @enderror
                             </li>
                         @endforeach
                     </ol>
@@ -343,7 +343,7 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
 
     <ul class="flex flex-col gap-3">
         @forelse ($workouts as $workout)
-            <li wire:key="workout-{{ $workout->id }}" class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+            <li wire:key="workout-{{ $workout->id }}" class="panel p-4">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
@@ -369,7 +369,7 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
                 </div>
             </li>
         @empty
-            <li class="rounded-xl border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">{{ __('No workouts logged yet.') }}</li>
+            <li class="panel-empty p-10 text-center text-sm text-zinc-500">{{ __('No workouts logged yet.') }}</li>
         @endforelse
     </ul>
 

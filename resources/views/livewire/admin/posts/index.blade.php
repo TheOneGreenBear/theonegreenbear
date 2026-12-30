@@ -63,7 +63,7 @@ new #[Layout('components.layouts.app')] #[Title('Blog posts')] class extends Com
         </flux:select>
     </div>
 
-    <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
+    <div class="panel overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead class="border-b border-zinc-200 text-xs uppercase text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
                 <tr>

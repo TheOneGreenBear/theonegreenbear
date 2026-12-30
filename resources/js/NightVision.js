@@ -12,5 +12,5 @@ try {
     // The browser keeps nothing for this site: it stays day.
 }
 
-// Without this, Flux throws away the light/dark setting of the admin area on every public page.
+// Flux would otherwise go by the device's own light or dark setting, and undo the visitor's choice.
 window.Flux ??= { applyAppearance() {} };

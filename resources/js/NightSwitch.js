@@ -1,4 +1,4 @@
-// Night vision: the switch in the navbar. Going dark, the bear swallows the colour and the light of the
+// Night vision: the switch in the navbar and the admin area's sidebar. Going dark, the bear swallows the colour and the light of the
 // page; going light, it lets them out again. NightVision.js applies the saved choice on the next page.
 // Styles are in night.css.
 
@@ -31,7 +31,7 @@ function remember(night) {
     }
 }
 
-/** Show the saved choice. The admin area has no switch and is left alone. */
+/** Show the saved choice. */
 function apply() {
     const buttons = switches();
     if (buttons.length === 0) return;

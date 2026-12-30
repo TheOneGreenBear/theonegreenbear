@@ -102,7 +102,7 @@ new #[Layout('components.layouts.app')] #[Title('Recommendations')] class extend
 
     <ul class="flex flex-col gap-3">
         @forelse ($recommendations as $rec)
-            <li wire:key="rec-{{ $rec->id }}" class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+            <li wire:key="rec-{{ $rec->id }}" class="panel p-4">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
@@ -150,7 +150,7 @@ new #[Layout('components.layouts.app')] #[Title('Recommendations')] class extend
                 @endif
             </li>
         @empty
-            <li class="rounded-xl border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">{{ __('No recommendations here.') }}</li>
+            <li class="panel-empty p-10 text-center text-sm text-zinc-500">{{ __('No recommendations here.') }}</li>
         @endforelse
     </ul>
 

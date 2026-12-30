@@ -137,7 +137,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     </div>
 
     <!-- Profile -->
-    <form wire:submit="saveProfile" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="saveProfile" class="panel flex flex-col gap-4 p-5">
         <flux:heading size="lg" level="2">{{ __('About me') }}</flux:heading>
         <flux:input wire:model="tagline" :label="__('Tagline')" :description="__('One line, used on the home page, About page and in search results.')" />
         <div class="grid gap-4 sm:grid-cols-2">
@@ -154,7 +154,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     </form>
 
     <!-- Now -->
-    <form wire:submit="saveNow" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="saveNow" class="panel flex flex-col gap-4 p-5">
         <flux:heading size="lg" level="2">{{ __('Now') }}</flux:heading>
         <flux:text>{{ __('What you\'re focused on at the moment. Saving stamps today\'s date on it.') }}</flux:text>
         <flux:textarea wire:model="nowBody" :label="__('Now (Markdown)')" rows="6" class="font-mono text-sm" />
@@ -165,7 +165,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     </form>
 
     <!-- Socials -->
-    <form wire:submit="saveSocials" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="saveSocials" class="panel flex flex-col gap-4 p-5">
         <flux:heading size="lg" level="2">{{ __('Social links') }}</flux:heading>
         <flux:text>{{ __('Shown on the home page, About and Contact. Leave a box empty to hide that network.') }}</flux:text>
         <div class="grid gap-4 sm:grid-cols-2">
@@ -180,7 +180,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     </form>
 
     <!-- Privacy -->
-    <form wire:submit="savePrivacy" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="savePrivacy" class="panel flex flex-col gap-4 p-5">
         <flux:heading size="lg" level="2">{{ __('Privacy notice') }}</flux:heading>
         <flux:text>{{ __('The notice describes what the site actually does and quotes the retention periods from config. Fill in who runs the site, then save: saving stamps today\'s date as "last reviewed".') }}</flux:text>
         <flux:input wire:model="privacyController" :label="__('Who runs the site')" :description="__('Your name or trading name. UK GDPR requires the data controller to be named.')" />
@@ -194,7 +194,7 @@ new #[Layout('components.layouts.app')] #[Title('Site settings')] class extends 
     </form>
 
     <!-- Switches -->
-    <form wire:submit="saveSwitches" class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+    <form wire:submit="saveSwitches" class="panel flex flex-col gap-4 p-5">
         <flux:heading size="lg" level="2">{{ __('Switches') }}</flux:heading>
         <flux:switch wire:model="registration" :label="__('Allow new registrations')" align="left" />
         <flux:switch wire:model="comments" :label="__('Allow blog comments')" align="left" />

@@ -1,8 +1,8 @@
 /*
  * Night vision. The bear has swallowed the light and every colour with it: the page is dark, and the
  * only colour left is the bear's own green. "night" is on the <html> element (NightVision.js puts it
- * there before anything is drawn), next to the "dark" that Flux goes by. The admin area has its own
- * light/dark setting and never gets "night". Printing uses the colours of the day.
+ * there before anything is drawn), next to the "dark" that Flux goes by. Printing uses the colours of
+ * the day.
  */
 @media screen {
     .night {
@@ -31,6 +31,23 @@
     }
 }
 
+/* The owner's side (see "The den" in app.css). Flux uses white as its ink here, and dark greys as paper. */
+@media screen {
+    .night .den {
+        --color-white: #d5e5d1;
+        --color-zinc-50: #eef6eb;
+        --color-zinc-100: #e2eede;
+        --color-zinc-200: #d5e5d1;
+        --color-zinc-300: #bccdb7;
+        --color-zinc-400: #9fb39a;
+        --color-zinc-500: #8da388;
+        --color-zinc-600: #3b4b3d;
+        --color-zinc-700: #28352a;
+        --color-zinc-800: #18211a;
+        --color-zinc-900: #111812;
+    }
+}
+
 .night .bg-fog {
     background-color: #040604;
     background-image:
@@ -53,6 +70,11 @@
         repeating-linear-gradient(to bottom, rgb(80 224 40 / 0.045) 0 1px, transparent 1px 3px);
     background-size: auto;
     mix-blend-mode: normal;
+}
+
+/* The dark corners are left out where there is work to do: they dim the text in them. */
+.night .den.grain::before {
+    background-image: repeating-linear-gradient(to bottom, rgb(80 224 40 / 0.03) 0 1px, transparent 1px 3px);
 }
 
 /* The bear glows from what it ate: by day its ghost is a grey shadow, by night it is light. */

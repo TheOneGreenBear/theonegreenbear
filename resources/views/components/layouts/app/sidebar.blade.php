@@ -1,15 +1,29 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky stashable class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+    {{-- The owner's side of the site. "den" gives Flux the colours and shapes of the public pages (see app.css). --}}
+    <body class="den theme-greenbear grain min-h-screen bg-paper text-ink antialiased">
+        <flux:sidebar sticky stashable class="border-e border-ink/15 bg-sand">
             <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
-            <a href="{{ route('admin.overview') }}" class="me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
-                <x-app-logo />
+            <a href="{{ route('admin.overview') }}" class="flex items-center gap-3" wire:navigate>
+                <x-bear class="h-11 w-auto shrink-0" />
+                <span class="min-w-0">
+                    <span class="block truncate font-display text-lg uppercase leading-none text-ink">{{ __('The den') }}<span class="text-azuki">.</span></span>
+                    <span class="mt-1 block truncate font-mono text-[10px] text-ink/70">{{ config('app.name') }}</span>
+                </span>
             </a>
+
+            <div class="flex gap-1.5">
+                <button type="button" data-search-open class="flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 border border-ink/20 px-2.5 font-mono text-xs text-ink/70 transition hover:border-ink/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-azuki">
+                    <flux:icon.magnifying-glass variant="micro" />
+                    <span class="flex-1 text-start">{{ __('Search') }}</span>
+                    <kbd class="font-mono text-[10px] text-ink/70" aria-hidden="true">Ctrl K</kbd>
+                </button>
+                <x-night-switch class="h-9 w-9 border border-ink/20 hover:border-ink/50" />
+            </div>
 
             @php
                 // Items waiting on the owner, shown as badges next to their section.
@@ -71,9 +85,9 @@
                     <flux:menu.radio.group>
                         <div class="p-0 text-sm font-normal">
                             <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                                <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
+                                <span class="relative flex h-8 w-8 shrink-0 overflow-hidden">
                                     <span
-                                        class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
+                                        class="flex h-full w-full items-center justify-center bg-ink font-mono text-paper"
                                     >
                                         {{ auth()->user()->initials() }}
                                     </span>
@@ -111,6 +125,12 @@
 
             <flux:spacer />
 
+            <a href="{{ route('admin.overview') }}" wire:navigate><x-bear class="h-9 w-auto" :alt="__('Overview')" /></a>
+
+            <flux:spacer />
+
+            <x-night-switch class="size-10" />
+
             <flux:dropdown position="top" align="end">
                 <flux:profile
                     :initials="auth()->user()->initials()"
@@ -121,9 +141,9 @@
                     <flux:menu.radio.group>
                         <div class="p-0 text-sm font-normal">
                             <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                                <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
+                                <span class="relative flex h-8 w-8 shrink-0 overflow-hidden">
                                     <span
-                                        class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
+                                        class="flex h-full w-full items-center justify-center bg-ink font-mono text-paper"
                                     >
                                         {{ auth()->user()->initials() }}
                                     </span>
@@ -156,6 +176,8 @@
         </flux:header>
 
         {{ $slot }}
+
+        <x-quick-search />
 
         @fluxScripts
     </body>

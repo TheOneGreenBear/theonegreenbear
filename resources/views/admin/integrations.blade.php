@@ -20,7 +20,7 @@
                     $needsConnect = $provider['name'] === 'spotify' && $provider['configured'] && ! $spotifyConnected;
                 @endphp
 
-                <section class="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700" data-provider="{{ $provider['name'] }}">
+                <section class="panel flex flex-col gap-4 p-5" data-provider="{{ $provider['name'] }}">
                     <div class="flex items-start justify-between gap-3">
                         <flux:heading size="lg" level="2">{{ $provider['label'] }}</flux:heading>
 
