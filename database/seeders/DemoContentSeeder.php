@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\GuestbookEntry;
+use App\Models\GymGoal;
 use App\Models\Post;
 use App\Models\Recommendation;
 use App\Models\Tag;
@@ -120,5 +121,9 @@ class DemoContentSeeder extends Seeder
                 ]);
             }
         }
+
+        GymGoal::create(['exercise' => 'Deadlift', 'target_kg' => 140]);
+        GymGoal::create(['exercise' => 'Bench press', 'target_kg' => 100]);
+        GymGoal::create(['exercise' => 'Squat', 'target_kg' => 110]);
     }
 }

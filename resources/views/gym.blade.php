@@ -38,6 +38,18 @@
                         </div>
                     </section>
 
+                    <!-- Goals: a weight to lift one day, and how far along it is. -->
+                    @if ($goals->isNotEmpty())
+                        <section aria-labelledby="goals-heading" class="mt-12">
+                            <h2 id="goals-heading" class="mb-4 font-mono text-sm uppercase tracking-wider text-ink">{{ __('Goals') }}</h2>
+                            <ul class="grid gap-3 sm:grid-cols-2">
+                                @foreach ($goals as $standing)
+                                    <x-gym-goal :$standing />
+                                @endforeach
+                            </ul>
+                        </section>
+                    @endif
+
                     <!-- Progress: best lift over time for the most-trained exercises. -->
                     @if ($progress->isNotEmpty())
                         <section aria-labelledby="progress-heading" class="mt-12">
