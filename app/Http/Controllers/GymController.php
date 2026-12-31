@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GymGoal;
 use App\Models\Workout;
 use App\Models\WorkoutSet;
 use Illuminate\Support\Carbon;
@@ -11,6 +12,9 @@ class GymController extends Controller
 {
     /** How many lifts get a progress chart. */
     private const CHARTED_LIFTS = 6;
+
+    /** How many reached goals stay on show. */
+    private const REACHED_GOALS = 4;
 
     public function __invoke(): View
     {
@@ -29,15 +33,19 @@ class GymController extends Controller
             ];
         });
 
+        $progress = WorkoutSet::progress();
+        [$reached, $open] = GymGoal::board($progress)->partition(fn (array $standing) => $standing['reached_on'] !== null);
+
         return view('gym', [
             'workouts' => $workouts,
             'personalBests' => WorkoutSet::personalBests()->take(8),
             // Progress charts: the most-trained lifts with at least two sessions to compare.
-            'progress' => WorkoutSet::progress()
+            'progress' => $progress
                 ->filter(fn (array $lift) => $lift['points']->count() >= 2)
                 ->sortByDesc(fn (array $lift) => $lift['points']->count())
                 ->take(self::CHARTED_LIFTS)
                 ->values(),
+            'goals' => $open->concat($reached->take(self::REACHED_GOALS)),
             'weeks' => $weeks,
             'maxPerWeek' => max(1, $weeks->max('count')),
             'total' => Workout::count(),

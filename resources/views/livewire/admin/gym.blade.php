@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\GymGoal;
 use App\Models\Workout;
 use App\Models\WorkoutSet;
 use App\Support\ExerciseCatalogue;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
@@ -29,6 +31,9 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
      * @var list<array{exercise: string, kind: string, sets: int|string|null, reps: int|string|null, weight_kg: float|string|null, duration_minutes: int|string|null, distance_km: float|string|null}>
      */
     public array $rows = [];
+
+    public string $goal_exercise = '';
+    public string $goal_kg = '';
 
     public function create(): void
     {
@@ -145,8 +150,36 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
             }
         });
 
+        // The best kind of message to get after a session.
+        $reached = GymGoal::board()
+            ->filter(fn (array $standing) => $standing['reached_on']?->isSameDay(Carbon::parse($this->performed_on)))
+            ->map(fn (array $standing) => $standing['goal']->exercise.' '.WorkoutSet::trimNumber($standing['goal']->target_kg).' kg');
+
         $this->resetForm();
-        session()->flash('gym_status', __('Workout saved.'));
+        session()->flash('gym_status', $reached->isEmpty() ? __('Workout saved.') : __('Workout saved. Goal reached: :goals. The bear is impressed.', ['goals' => $reached->implode(', ')]));
+    }
+
+    /** A goal is for a lift that is in the log already, so its name always matches, and has to be a step up. */
+    public function addGoal(): void
+    {
+        $best = WorkoutSet::progress()->mapWithKeys(fn (array $lift) => [$lift['exercise'] => $lift['points']->max('kg')]);
+
+        $this->validate([
+            'goal_exercise' => ['required', Rule::in($best->keys())],
+            'goal_kg' => ['bail', 'required', 'numeric', 'decimal:0,2', 'max:1000', 'gt:'.$best->get($this->goal_exercise, 0)],
+        ], [
+            'goal_kg.gt' => __('Your best is :value kg already. Aim higher.'),
+        ], ['goal_exercise' => __('exercise'), 'goal_kg' => __('goal')]);
+
+        GymGoal::firstOrCreate(['exercise' => $this->goal_exercise, 'target_kg' => (float) $this->goal_kg]);
+
+        $this->reset('goal_exercise', 'goal_kg');
+        session()->flash('gym_status', __('Goal set.'));
+    }
+
+    public function deleteGoal(int $id): void
+    {
+        GymGoal::findOrFail($id)->delete();
     }
 
     public function delete(int $id): void
@@ -193,7 +226,11 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
 
     public function with(): array
     {
+        $progress = WorkoutSet::progress();
+
         return [
+            'goals' => GymGoal::board($progress),
+            'lifts' => $progress->map(fn (array $lift) => ['name' => $lift['exercise'], 'best' => $lift['points']->max('kg')])->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE),
             'workouts' => Workout::with('sets')->latest('performed_on')->latest('id')->paginate(15),
             'library' => $this->showForm ? $this->library() : [],
         ];
@@ -339,6 +376,46 @@ new #[Layout('components.layouts.app')] #[Title('Gym log')] class extends Compon
                 <flux:button type="button" variant="ghost" wire:click="cancel">{{ __('Cancel') }}</flux:button>
             </div>
         </form>
+    @endif
+
+    @if ($lifts->isNotEmpty())
+        <section class="panel p-5" aria-labelledby="goals-heading">
+            <flux:heading size="lg" level="2" id="goals-heading">{{ __('Goals') }}</flux:heading>
+            <flux:text size="sm" class="mt-1">{{ __('A weight to lift one day. The Gym page shows how close you are and roughly when you will get there. Reaching one goes by the log, so there is nothing to tick off.') }}</flux:text>
+
+            @if ($goals->isNotEmpty())
+                <ul class="mt-4 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-700 dark:border-zinc-700">
+                    @foreach ($goals as $standing)
+                        <li wire:key="goal-{{ $standing['goal']->id }}" class="flex items-center justify-between gap-3 py-2.5">
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-medium">{{ $standing['goal']->exercise }} {{ WorkoutSet::trimNumber($standing['goal']->target_kg) }} kg <span class="font-normal text-zinc-500">&middot; {{ $standing['share'] }}%</span></p>
+                                <flux:text size="sm">{{ $standing['outlook'] }}</flux:text>
+                            </div>
+                            <flux:button size="sm" variant="ghost" icon="trash" wire:click="deleteGoal({{ $standing['goal']->id }})" wire:confirm="{{ __('Delete this goal?') }}" :tooltip="__('Delete')" />
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            <form wire:submit="addGoal" class="mt-4 grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_10rem_auto]">
+                <flux:field>
+                    <flux:label>{{ __('Exercise') }}</flux:label>
+                    <flux:select wire:model="goal_exercise">
+                        <option value="">{{ __('Pick a lift') }}</option>
+                        @foreach ($lifts as $lift)
+                            <option value="{{ $lift['name'] }}">{{ $lift['name'] }} ({{ __('best :kg kg', ['kg' => WorkoutSet::trimNumber($lift['best'])]) }})</option>
+                        @endforeach
+                    </flux:select>
+                    <flux:error name="goal_exercise" />
+                </flux:field>
+                <flux:field>
+                    <flux:label>{{ __('Goal in kg') }}</flux:label>
+                    <flux:input type="number" min="0" max="1000" step="any" wire:model="goal_kg" />
+                    <flux:error name="goal_kg" />
+                </flux:field>
+                <flux:button type="submit" class="sm:mt-[25px]">{{ __('Set goal') }}</flux:button>
+            </form>
+        </section>
     @endif
 
     <ul class="flex flex-col gap-3">
