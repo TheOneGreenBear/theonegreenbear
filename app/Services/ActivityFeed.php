@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\AnimeEntry;
 use App\Models\DayLog;
 use App\Models\GithubRepo;
+use App\Models\GymGoal;
 use App\Models\LogbookEntry;
 use App\Models\Post;
 use App\Models\SteamGame;
@@ -124,9 +125,13 @@ class ActivityFeed
 
     private function records(?int $limit, ?array $dates = null): Collection
     {
-        return WorkoutSet::progress()
-            ->flatMap(fn (array $lift) => $lift['points']->where('record', true)->map(fn (array $point) => $this->event(
-                type: 'record', verb: __('New PB'),
+        $progress = WorkoutSet::progress();
+        $goals = GymGoal::board($progress)->groupBy('key');
+
+        return $progress
+            ->flatMap(fn (array $lift, string $key) => $lift['points']->where('record', true)->map(fn (array $point) => $this->event(
+                type: 'record',
+                verb: $goals->get($key)?->contains(fn (array $standing) => $standing['reached_on']?->eq($point['date'])) ? __('Goal reached') : __('New PB'),
                 title: __(':exercise :kg kg', ['exercise' => $lift['exercise'], 'kg' => rtrim(rtrim(number_format($point['kg'], 2), '0'), '.')]),
                 detail: trans_choice(':count rep|:count reps', $point['reps']),
                 url: route('gym'), at: $point['date'], dateOnly: true, order: 0,

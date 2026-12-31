@@ -3,6 +3,7 @@
 use App\Models\GymGoal;
 use App\Models\User;
 use App\Models\Workout;
+use App\Services\ActivityFeed;
 use Livewire\Volt\Volt;
 
 beforeEach(fn () => $this->travelTo('2026-12-31 12:00:00'));
@@ -79,6 +80,16 @@ test('the gym page has no goals section without goals', function () {
     lifted('Deadlift', ['2026-12-01' => 100]);
 
     $this->get(route('gym'))->assertOk()->assertDontSee('goals-heading');
+});
+
+test('reaching a goal is in the activity log instead of the personal best', function () {
+    lifted('Deadlift', ['2026-12-01' => 120, '2026-12-10' => 130, '2026-12-20' => 140]);
+    goal('Deadlift', 140);
+
+    $records = app(ActivityFeed::class)->latest(10)->where('type', 'record');
+
+    expect($records->map(fn (array $event) => $event['verb'].' '.$event['title'])->values()->all())
+        ->toBe(['Goal reached Deadlift 140 kg', 'New PB Deadlift 130 kg']);
 });
 
 test('the owner sets a goal and it shows on the gym page at once', function () {
